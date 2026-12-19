@@ -173,7 +173,6 @@ export default function DiscoveryMap({
       element.className = `discovery-map-marker ${facility.isDemo ? "is-demo" : "is-verified"}${selectedId === facility.id ? " is-selected" : ""}`;
       element.setAttribute("aria-label", `Select ${facility.displayName}`);
       element.title = facility.displayName;
-      element.textContent = facility.isDemo ? "D" : "P";
       element.addEventListener("click", () => onSelect(facility.id));
 
       const marker = new window.maplibregl.Marker({ element, anchor: "bottom" })
