@@ -89,7 +89,7 @@ export default function IntelligencePage() {
           <div className={styles.analysisGrid}>
             <section className={styles.mapCard}>
               <div className={styles.mapToolbar}><div><strong>{studyArea}</strong><span>· LIVE STREET MAP</span></div><div><button>＋</button><button>−</button><button>⌖</button><button>⤢</button></div></div>
-              <MapLibreMap showParking={activeLayers.includes("parking")} />
+              <MapLibreMap showParking={activeLayers.includes("parking")} studyArea={studyArea} />
               <div className={styles.mapFooter}><span><i className={styles.legendParking}/> OSM-mapped parking</span><span><i className={styles.legendCandidate}/> Potential candidate</span><span><i className={styles.legendRoad}/> Road network</span><span className={styles.mapDisclaimer}>© OpenStreetMap contributors</span></div>
             </section>
 
