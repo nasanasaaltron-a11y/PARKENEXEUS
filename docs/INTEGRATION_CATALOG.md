@@ -7,7 +7,7 @@
 | OpenStreetMap | Road network, POIs and contextual geography | Evaluate first | Follow ODbL attribution/share-alike obligations; verify derived database use. |
 | MapLibre GL JS | Interactive vector/raster map rendering | Integrated in the intelligence preview via pinned browser bundle | Requires a separately licensed/operated tile source; MapLibre is not a tile provider. |
 | OpenFreeMap | OSM-derived vector basemap tiles | Initial preview basemap | Public instance is free and permits commercial use, but has no SLA; review current terms and plan self-hosted/contracted service for production. |
-| Overpass API | Query community-mapped OSM parking features | Cached read-only Nagpur pilot endpoint | Public service has fair-use expectations; cache results, avoid repeated queries, and migrate to a managed/self-hosted extract for scale. |
+| OpenMapTiles schema | Parking POIs and mapped parking land-use polygons | Rendered directly from OpenFreeMap vector tiles in the preview | OSM-derived map features are community-mapped, not field-verified; verify provider schema and freshness before relying on counts. |
 | ISRO Bhuvan | Thematic maps, land-use/land-cover and geospatial context | Coverage evaluation | Confirm dataset-specific terms, attribution, service stability and Nagpur coverage. |
 | ISRO Bhoonidhi | Satellite imagery discovery/access | Research phase | Confirm resolution, acquisition date, access and reuse rights per scene. |
 | NMC / development-plan records | Ward boundaries, land-use/zoning, public assets and constraints | Official request/research | Obtain authoritative records and written reuse conditions. |
