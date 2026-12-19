@@ -1,6 +1,6 @@
 # OpenCode — Five-Agent Task Briefs
 
-These are independent role prompts for the PARKENEXEUS first vertical slice. Run agents in separate worktrees. The architect/integrator coordinates interfaces and merges. Do not let all agents edit the same files.
+These are independent role prompts for the PARKENEXEUS first vertical slice. ChatGPT owns all frontend implementation and integration. OpenCode agents work in separate worktrees with non-overlapping ownership.
 
 ## Shared context for every agent
 
@@ -13,31 +13,22 @@ Before coding:
 4. Do not edit files outside your assigned ownership.
 5. Do not commit secrets or use real personal/location data.
 6. If a key architecture choice is unresolved, propose options and stop before building against an incompatible assumption.
+7. Coordinate API/schema/map contracts with ChatGPT before freezing interfaces.
 
 Definition of done: implementation, tests, docs, lint/typecheck/build evidence, and a concise report of changed files, commands run, failures and remaining risks. Never claim a command passed unless you ran it.
 
 ---
 
-## Agent 1 — Frontend/UI Engineer
+## ChatGPT — Frontend Owner & Integrator
 
-**Branch:** `feat/ui-driver-shell`
-**Owns:** `app/**`, `components/**`, `public/**`, frontend-specific styles and tests only.
+**Owns:** `app/**`, `components/**`, `public/**`, frontend styles, frontend tests, UI architecture and final integration.
 
-Build the driver-facing responsive discovery experience for the first vertical slice:
-- accessible desktop/mobile layout with map/list split view;
-- search input and basic filters (distance, price range, vehicle compatibility, verified status);
-- facility cards and detail panel/page showing entrance, hours, restrictions, pricing, verification status and availability freshness;
-- loading, empty, error and unknown/stale states;
-- no invented real listings; use clearly labeled synthetic fixtures until API is connected.
+ChatGPT builds the complete product frontend: driver discovery, map/list experience, facility details, operator submission and availability workflows, admin verification screens, responsive design system, accessibility, loading/error/empty/unknown states and API integration. OpenCode agents must not edit frontend-owned paths unless explicitly coordinated. ChatGPT also reviews agent PRs and integrates contracts.
 
-Do not implement backend authorization or create a second source of truth. Define typed frontend interfaces and coordinate them with Agent 2/3. Use map placeholder only until Agent 4's provider decision is accepted. Preserve current brand direction but improve accessibility, keyboard navigation and responsive behavior.
-
-Acceptance: keyboard usable, semantic labels, responsive, no fake live claims, component tests where practical, lint/typecheck/build pass.
-
-## Agent 2 — Backend/API Engineer
+## Agent 1 — Backend/API Engineer
 
 **Branch:** `feat/api-facilities`
-**Owns:** `services/api/**` (or the agreed API location), API contract docs and API tests only.
+**Owns:** `services/api/**` (or agreed API location), API contract docs and API tests only.
 
 Design/implement the first API slice after confirming the API runtime ADR:
 - facility submission and read endpoints;
@@ -48,54 +39,42 @@ Design/implement the first API slice after confirming the API runtime ADR:
 - consistent error envelope, pagination and bounded spatial search;
 - OpenAPI documentation.
 
-Pending/rejected/suspended/expired facilities must never leak into public discovery. Never trust a role supplied by the client. Add tests for forbidden access and invalid data. Do not add payments, booking or CV/IoT ingestion in this phase.
+Pending/rejected/suspended/expired facilities must never leak into public discovery. Never trust a role supplied by the client. Add tests for forbidden access and invalid data. Do not add payments, booking or CV/IoT ingestion in this phase. Send ChatGPT the proposed request/response contracts before finalizing.
 
-## Agent 3 — Database Engineer
+## Agent 2 — Database Engineer
 
 **Branch:** `feat/db-postgis-schema`
 **Owns:** `database/**`, migration tooling and schema documentation only.
 
-Propose and implement a minimal relational model for:
-- users/role references;
-- facilities and separate entrances;
-- private authorization-evidence metadata (not public file URLs);
-- verification reviews/audit events;
-- availability observations with source, quality, observed_at and received_at;
-- optional operator reports if needed by the first slice.
+Propose and implement a minimal relational model for users/role references, facilities and separate entrances, private authorization-evidence metadata, verification reviews/audit events, and availability observations with source, quality, observed_at and received_at. Use PostGIS geometry and spatial indexes only if the database ADR confirms it. Add constraints, indexes, migration/rollback strategy and deterministic synthetic seed fixtures. Coordinate exact field names/contracts with Agent 1 before finalizing.
 
-Use PostGIS geometry and spatial indexes if the database ADR confirms it. Add constraints/enums or lookup tables for lifecycle states, indexes, migration rollback strategy and deterministic synthetic seed fixtures. Do not store raw CCTV footage or secrets in the database. Document evidence storage boundary and retention questions. Coordinate exact field names/contracts with Agent 2 before finalizing.
-
-## Agent 4 — Maps & Parking Discovery Engineer
+## Agent 3 — Maps & Parking Discovery Engineer
 
 **Branch:** `feat/maps-discovery`
 **Owns:** `packages/maps/**` or an agreed map adapter module, map-specific tests/docs only.
 
-Evaluate and propose a map approach (MapLibre/OSM-compatible sources or alternatives) using current terms, attribution, geocoding/routing limits and free-tier constraints. Do not assume a tile server or routing API is free/unlimited. Produce an adapter contract that accepts approved facilities and entrance coordinates, supports marker/list selection and bounded search, and degrades gracefully when map tiles/network fail.
+Evaluate MapLibre/OSM-compatible sources and alternatives using current terms, attribution, geocoding/routing limits and free-tier constraints. Produce a provider-neutral adapter contract that accepts approved facilities and entrance coordinates, supports marker/list selection and bounded search, and degrades gracefully when map tiles/network fail. Coordinate the adapter contract with ChatGPT. Do not invent real parking coordinates or mark unverified places as legal; use clearly labeled synthetic fixtures.
 
-Coordinate with Agent 1 on props/events and Agent 2 on spatial query shape. Do not invent real parking coordinates or mark unverified places as legal. Use synthetic fixture coordinates clearly labeled as demo data.
-
-## Agent 5 — QA, Security & Integration Engineer
+## Agent 4 — QA, Security & Accessibility Engineer
 
 **Branch:** `test/vertical-slice-qa`
 **Owns:** `tests/**`, security/test documentation and CI changes only (coordinate before touching shared workflow files).
 
-Start with a read-only audit and create a risk-based test plan. Then add tests for:
-- verification lifecycle and public visibility;
-- role authorization and IDOR attempts;
-- stale/conflicting availability => Unknown;
-- input validation, coordinate/radius bounds and pagination;
-- private evidence access;
-- keyboard/accessibility smoke checks and responsive breakpoints;
-- API/UI integration and clean-install build.
+Create a risk-based test plan and add tests for verification lifecycle/public visibility, role authorization and IDOR, stale/conflicting availability => Unknown, input validation, coordinate/radius bounds, pagination, private evidence access, accessibility and responsive breakpoints, API/UI integration and clean-install build. Review dependencies and license compatibility. Never weaken tests to make a build green.
 
-Review dependencies for known risks and license compatibility. Never weaken tests to make a build green. Report blockers with exact reproduction steps. Coordinate CI changes with integrator.
+## Agent 5 — DevEx, CI & Documentation Engineer
+
+**Branch:** `chore/devex-ci-docs`
+**Owns:** developer tooling/configuration outside frontend-owned paths, CI workflow files (coordinate with Agent 4), setup documentation and operational runbooks.
+
+Make the Windows-first developer setup reproducible. Audit package scripts, environment variable documentation, lint/typecheck/test/build commands, CI caching and clean-checkout instructions. Document local database/API startup once architecture decisions are approved. Do not add speculative services or duplicate architecture decisions. Coordinate shared config changes with ChatGPT before editing.
 
 ---
 
-## Architect / Integrator (ChatGPT + human owner)
+## Integration and release rules
 
-- Owns architecture decisions, cross-agent contracts, integration, PR review, CI/Vercel and release gates.
-- Does not blindly accept agent code. Review diffs and tests.
-- Keep each feature behind a coherent PR.
+- ChatGPT is the frontend owner and technical integrator; the human owner retains product/release authority.
+- Keep each feature behind a coherent PR and review all diffs/tests.
+- No agent edits frontend-owned paths.
 - Do not merge PR #1 or deploy a new production release without explicit owner approval.
 - Prefer one vertical slice that works end-to-end over five disconnected demos.
