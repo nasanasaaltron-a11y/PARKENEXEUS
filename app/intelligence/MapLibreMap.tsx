@@ -17,7 +17,7 @@ type MapLibreGlobal = {
 };
 declare global { interface Window { maplibregl?: MapLibreGlobal } }
 
-export default function MapLibreMap({ showParking }: { showParking: boolean }) {
+export default function MapLibreMap({ showParking, studyArea }: { showParking: boolean; studyArea: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapInstance | null>(null);
   const [libraryReady, setLibraryReady] = useState(false);
@@ -65,6 +65,16 @@ export default function MapLibreMap({ showParking }: { showParking: boolean }) {
     map.on("error", () => setStatus("Map service reported a loading issue. Refresh to retry."));
     return () => { map.remove(); mapRef.current = null; };
   }, [libraryReady]);
+
+  useEffect(() => {
+    if (!mapReady) return;
+    const centers: Record<string, [number, number]> = {
+      "Nagpur · Citywide": [79.0882, 21.1458],
+      "Sitabuldi · Pilot proposal": [79.0785, 21.1458],
+      "Itwari · Pilot proposal": [79.1045, 21.1535],
+    };
+    mapRef.current?.flyTo({ center: centers[studyArea] ?? centers["Nagpur · Citywide"], zoom: studyArea === "Nagpur · Citywide" ? 11.4 : 14.2, essential: true });
+  }, [mapReady, studyArea]);
 
   useEffect(() => {
     if (!mapReady) return;
