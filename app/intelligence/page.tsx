@@ -74,7 +74,7 @@ export default function IntelligencePage() {
           <div className={styles.notice}><span>ⓘ</span><div><strong>Street map connected · operational data still pending</strong><p>Parking markers are community-mapped OpenStreetMap records, not field-verified facilities. Candidate rows remain UI fixtures.</p></div><b>DEMO MODE</b></div>
 
           <div className={styles.metrics}>
-            <article><div><span>OSM-MAPPED PARKING RECORDS</span><i>↗</i></div><strong>—</strong><small>Community mapped · not verified</small></article>
+            <article><div><span>OSM PARKING MAP LAYER</span><i>↗</i></div><strong>—</strong><small>OSM features · not field verified</small></article>
             <article><div><span>LAND CANDIDATES</span><i>◇</i></div><strong>—</strong><small>No imagery or parcel data connected</small></article>
             <article><div><span>PARKING GAP COVERAGE</span><i>⌁</i></div><strong>—</strong><small>Demand survey required</small></article>
             <article><div><span>DATA FRESHNESS</span><i>◷</i></div><strong>Pending</strong><small>No source observations</small></article>
@@ -98,7 +98,7 @@ export default function IntelligencePage() {
               <div className={styles.layerGroup}>INTELLIGENCE LAYERS</div>
               {layers.map((layer) => <label className={styles.layerRow} key={layer.key}><span className={styles.layerSwatch + " " + styles[layer.color]}/><span>{layer.label}{!layer.available && <small className={styles.layerPending}>SOURCE PENDING</small>}</span><input type="checkbox" checked={activeLayers.includes(layer.key)} disabled={!layer.available} onChange={() => toggleLayer(layer.key)}/><i className={!layer.available ? styles.layerDisabled : ""}/></label>)}
               <div className={styles.layerDivider}/>
-              <div className={styles.sourceStatus}><span className={styles.warningIcon}>!</span><div><strong>Map provider pending</strong><p>Connect an approved basemap and licensed data source to enable geographic layers.</p></div></div>
+              <div className={styles.sourceStatus}><span className={styles.warningIcon}>!</span><div><strong>Imagery & parcel sources pending</strong><p>Basemap is live. Satellite imagery, official parcels and municipal boundaries still need authorized sources.</p></div></div>
               <button className={styles.manageSources}>Manage data sources <span>↗</span></button>
             </aside>
           </div>
