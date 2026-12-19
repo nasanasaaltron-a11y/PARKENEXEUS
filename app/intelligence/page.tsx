@@ -2,11 +2,12 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import MapLibreMap from "./MapLibreMap";
 import styles from "./intelligence.module.css";
 
 type LayerKey = "parking" | "candidates" | "shortage" | "traffic" | "wards";
 const layers: { key: LayerKey; label: string; color: string }[] = [
-  { key: "parking", label: "Verified parking", color: "green" },
+  { key: "parking", label: "OSM-mapped parking · unverified", color: "green" },
   { key: "candidates", label: "Potential land candidates", color: "lime" },
   { key: "shortage", label: "Parking gap", color: "amber" },
   { key: "traffic", label: "Traffic observations", color: "blue" },
@@ -14,9 +15,9 @@ const layers: { key: LayerKey; label: string; color: string }[] = [
 ];
 
 const candidates = [
-  { id: "CAND-DEMO-001", name: "Candidate parcel A", area: "—", confidence: "Not assessed", status: "Awaiting source data", note: "No licensed imagery or authoritative parcel geometry is connected yet." },
-  { id: "CAND-DEMO-002", name: "Candidate parcel B", area: "—", confidence: "Not assessed", status: "Awaiting source data", note: "This is a UI fixture only. It is not a real Nagpur land parcel." },
-  { id: "CAND-DEMO-003", name: "Candidate parcel C", area: "—", confidence: "Not assessed", status: "Awaiting source data", note: "No ownership, zoning or parking permission has been inferred." },
+  { id: "CAND-DEMO-001", name: "Candidate fixture A", area: "—", confidence: "Not assessed", status: "Awaiting source data", note: "Illustrative interface fixture. No real parcel geometry is connected." },
+  { id: "CAND-DEMO-002", name: "Candidate fixture B", area: "—", confidence: "Not assessed", status: "Awaiting source data", note: "This is a UI fixture only. It is not a real Nagpur land parcel." },
+  { id: "CAND-DEMO-003", name: "Candidate fixture C", area: "—", confidence: "Not assessed", status: "Awaiting source data", note: "No ownership, zoning or parking permission has been inferred." },
 ];
 
 export default function IntelligencePage() {
@@ -70,11 +71,11 @@ export default function IntelligencePage() {
             <div className={styles.headingActions}><button className={styles.secondaryButton}>↗ Export report</button><button className={styles.primaryButton}>＋ New study area</button></div>
           </div>
 
-          <div className={styles.notice}><span>ⓘ</span><div><strong>Prototype workspace · No live Nagpur geospatial dataset connected</strong><p>Map shapes and candidate rows are interface fixtures, not real parcel boundaries, land availability, traffic observations or measured parking shortages.</p></div><b>DEMO MODE</b></div>
+          <div className={styles.notice}><span>ⓘ</span><div><strong>Street map connected · operational data still pending</strong><p>Parking markers are community-mapped OpenStreetMap records, not field-verified facilities. Candidate rows remain UI fixtures.</p></div><b>DEMO MODE</b></div>
 
           <div className={styles.metrics}>
-            <article><div><span>VERIFIED PARKING FACILITIES</span><i>↗</i></div><strong>—</strong><small>Awaiting authorized inventory</small></article>
-            <article><div><span>LAND CANDIDATES</span><i>◇</i></div><strong>—</strong><small>Imagery source not connected</small></article>
+            <article><div><span>OSM-MAPPED PARKING RECORDS</span><i>↗</i></div><strong>—</strong><small>Community mapped · not verified</small></article>
+            <article><div><span>LAND CANDIDATES</span><i>◇</i></div><strong>—</strong><small>No imagery or parcel data connected</small></article>
             <article><div><span>PARKING GAP COVERAGE</span><i>⌁</i></div><strong>—</strong><small>Demand survey required</small></article>
             <article><div><span>DATA FRESHNESS</span><i>◷</i></div><strong>Pending</strong><small>No source observations</small></article>
           </div>
@@ -82,28 +83,14 @@ export default function IntelligencePage() {
           <div className={styles.workspaceBar}>
             <div><span className={styles.liveDot}/><strong>GEOSPATIAL WORKSPACE</strong><small>STUDY VIEW</small></div>
             <label>STUDY AREA <select value={studyArea} onChange={(event) => setStudyArea(event.target.value)}><option>Nagpur · Citywide</option><option>Sitabuldi · Pilot proposal</option><option>Itwari · Pilot proposal</option></select></label>
-            <div className={styles.barRight}><span>BASEMAP: NOT CONNECTED</span><button>⤢</button></div>
+            <div className={styles.barRight}><span>BASEMAP: OPENFREEMAP</span><button>⤢</button></div>
           </div>
 
           <div className={styles.analysisGrid}>
             <section className={styles.mapCard}>
-              <div className={styles.mapToolbar}><div><strong>{studyArea}</strong><span>· CONCEPTUAL VIEW</span></div><div><button>＋</button><button>−</button><button>⌖</button><button>⤢</button></div></div>
-              <div className={styles.mapStage}>
-                <div className={styles.mapGrid}/>
-                <div className={styles.mapLabel}>NAGPUR · STUDY AREA PREVIEW</div>
-                <svg className={styles.mapDrawing} viewBox="0 0 900 570" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Abstract conceptual map preview. Shapes are not real geographic boundaries.">
-                  <path className={styles.parkShape} d="M55 65 L220 34 255 130 190 185 65 160Z"/><path className={styles.parkShape} d="M670 45 L820 75 840 185 735 205 650 145Z"/><path className={styles.parkShape} d="M75 390 L185 355 245 445 200 525 70 505Z"/>
-                  <path className={styles.road} d="M-20 260 C180 210 300 290 480 240 S760 185 930 220"/><path className={styles.road} d="M-10 345 C170 310 300 390 460 355 S720 290 930 330"/><path className={styles.road} d="M340 -30 C300 120 400 210 360 330 S400 470 365 610"/><path className={styles.road} d="M610 -20 C560 130 650 240 610 370 S670 500 635 610"/><path className={styles.minorRoad} d="M30 190 L860 440 M120 20 L760 540 M0 480 L870 80"/>
-                  <path className={styles.candidateShape} d="M425 95 L510 80 545 140 500 195 420 180Z"/><path className={styles.candidateShape} d="M685 340 L775 325 805 395 740 430 675 395Z"/><path className={styles.candidateShape} d="M275 405 L350 385 385 440 340 490 270 465Z"/>
-                  <circle className={styles.parkingPoint} cx="310" cy="235" r="9"/><circle className={styles.parkingPoint} cx="570" cy="275" r="9"/><circle className={styles.parkingPoint} cx="730" cy="235" r="9"/>
-                  <circle className={styles.focusRing} cx="470" cy="140" r="23"/><circle className={styles.focusPoint} cx="470" cy="140" r="7"/>
-                  <text x="75" y="220">CONCEPT ZONE A</text><text x="640" y="470">CONCEPT ZONE B</text><text x="370" y="545">STUDY AREA PREVIEW</text>
-                </svg>
-                <div className={styles.mapOverlayNote}>ILLUSTRATIVE GEOMETRY · NOT TO SCALE</div>
-                <div className={styles.mapCompass}>N<br/>↑</div>
-                <div className={styles.mapZoom}><button>＋</button><button>−</button></div>
-              </div>
-              <div className={styles.mapFooter}><span><i className={styles.legendParking}/> Verified facility</span><span><i className={styles.legendCandidate}/> Potential candidate</span><span><i className={styles.legendRoad}/> Road network</span><span className={styles.mapDisclaimer}>No geographic coordinates loaded</span></div>
+              <div className={styles.mapToolbar}><div><strong>{studyArea}</strong><span>· LIVE STREET MAP</span></div><div><button>＋</button><button>−</button><button>⌖</button><button>⤢</button></div></div>
+              <MapLibreMap showParking={activeLayers.includes("parking")} />
+              <div className={styles.mapFooter}><span><i className={styles.legendParking}/> Verified facility</span><span><i className={styles.legendCandidate}/> Potential candidate</span><span><i className={styles.legendRoad}/> Road network</span><span className={styles.mapDisclaimer}>© OpenStreetMap contributors</span></div>
             </section>
 
             <aside className={styles.layerPanel}>
