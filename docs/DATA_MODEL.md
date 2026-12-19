@@ -1,6 +1,6 @@
 # PARKENEXEUS — Data Model
 
-**STATUS: IMPLEMENTED under `api/` (commit `69bda44`) with independent QA and review; see `docs/QA_TEST_RESULTS.md` and `docs/CODE_REVIEW.md`.** This defines the record shape enforced by the API and consumed by the frontend.
+**STATUS: IMPLEMENTED (MVP).** The JSON store, normalization allowlist and visibility invariants are implemented in `api/src/store.js`. The latest API regression suite exercises these rules.
 
 ## Facility record
 
@@ -8,54 +8,47 @@
 | --- | --- | --- | --- |
 | `id` | string | no | Stable unique id |
 | `name` | string | no | Internal name |
-| `displayName` | string | no | Shown to users; `[DEMO DATA]` prefix required when `isDemo` |
+| `displayName` | string | no | User-facing; `[DEMO DATA]` prefix required when `isDemo` |
 | `locality` | string | no | City/district for manual filtering |
 | `address` | string | no | Street address or descriptive location |
 | `latitude` | number | no | −90..90 |
 | `longitude` | number | no | −180..180 |
 | `facilityType` | enum | no | `surface`, `garage`, `street`, `other` |
 | `operator.name` | string | no | Facility operator |
-| `operator.authorizationVerified` | boolean | no | Operator authorized parking? |
+| `operator.authorizationVerified` | boolean | no | Operator authorization flag |
 | `verification.state` | enum | no | `verified`, `unverified`, `demo` |
-| `verification.sourceRight` | boolean | no | We may publish the information |
+| `verification.sourceRight` | boolean | no | Right to publish source information |
 | `verification.operatorAuthorization` | boolean | no | Operator authorizes parking |
 | `verification.conditionsVerified` | boolean | no | Restrictions/conditions checked |
-| `verification.evidence` | array | no | `[{type, reference}]`; may be empty for demo |
-| `verification.verifiedAt` | ISO string | yes | Null unless verified/demo |
+| `verification.evidence` | array | no | `[{type, reference}]`; reference required for public verified records |
+| `verification.verifiedAt` | ISO string | yes | Required for public verified records |
 | `availability.state` | enum | no | `known`, `unknown`, `stale` |
-| `availability.spacesFree` | integer | yes | Only when state is `known` |
+| `availability.spacesFree` | integer | yes | Only when state is `known` and value is integer |
 | `availability.spacesTotal` | integer | yes | Capacity if known |
-| `availability.source` | string | yes | Where the number came from |
+| `availability.source` | string | yes | Where count came from |
 | `availability.observedAt` | ISO string | yes | When observed |
 | `conditions` | string[] | no | Human-readable restrictions |
-| `source.name` | string | no | Data source |
-| `source.url` | string | no | Source URL |
-| `source.license` | string | no | Licence identifier |
-| `source.attribution` | string | no | Attribution required by licence |
-| `source.retrievedAt` | ISO string | no | When fetched |
+| `source.name/url/license/attribution/retrievedAt` | strings | varies | Source provenance and attribution |
 | `isDemo` | boolean | no | Synthetic fixture flag |
-| `disclaimer` | string | no | "Verify current rules and signage on site…" |
+| `disclaimer` | string | no | Verify rules and signage on site |
 
-## Verification state machine
+## Verification invariant
 
-- `unverified` → cannot become public. May become `verified` only when all of `sourceRight`, `operatorAuthorization`, `conditionsVerified` are true with recorded evidence.
-- `verified` → public. Requires non-empty evidence and `verifiedAt`.
-- `demo` → synthetic only; never public; visible only with `includeDemo=true`; always labelled.
+Public records require `state === "verified"`, `isDemo === false`, all three authorization booleans true, non-empty evidence with references, and a non-empty `verifiedAt`. Any violation fails closed and is excluded.
 
-Invariant (server-enforced): `verification.state === "verified"` implies all three booleans true and `isDemo === false`. Any violation is a data error and must fail closed (excluded from public output).
+Demo records are synthetic only, never public unless `includeDemo=true`, and always labelled `[DEMO DATA]`.
 
-## Availability freshness semantics
+## Availability freshness
 
 | State | Meaning | UI |
 | --- | --- | --- |
-| `known` | Observed recently from a named source | Show `spacesFree`/`spacesTotal` + source + observedAt |
-| `stale` | Last observation too old to trust | Show "Unknown (last seen …)" — never a number as current |
-| `unknown` | Missing, unsupported, or demo | Show "Unknown" |
+| `known` | Valid integer observation from a named source | Show count + source + observedAt |
+| `stale` | Observation too old to trust | Show unknown + last observation time |
+| `unknown` | Missing, unsupported, or demo | Show unknown |
 
-Freshness threshold is configurable; default proposal: older than 60 minutes = `stale`. Never invent numbers for `unknown`/`stale`.
+A `known` value without an integer `spacesFree` is downgraded to `unknown`. Never invent numbers for stale/unknown.
 
-## Demo fixtures
+## Data files
 
-- File: `data/facilities.demo.json` (developer-owned, not yet created).
-- Every record: `isDemo: true`, `verification.state: "demo"`, obviously synthetic names (`Demo Lot A — synthetic`), mixed availability states (known/unknown/stale).
-- `data/facilities.json` for real licensed records must stay `[]` until a source's terms are verified.
+- `api/data/facilities.demo.json`: five synthetic fixtures for interface development; not real parking facilities.
+- `api/data/facilities.json`: intentionally `[]` until source terms, operator authorization and conditions are verified and recorded.

@@ -4,35 +4,43 @@ Status legend: `BLOCKED` | `IN PROGRESS` | `PENDING` | `DONE`. A task is `DONE` 
 
 ## Current state (verified 2026-12-19)
 
-- Branch `feature/mvp-foundation` pushed to origin at `69bda44`; `main` untouched at `f8b021f`.
-- Remote also holds prior work: `agent/bootstrap` (Next.js frontend + CI) and `orchestration/phase-1-plan` (+ owner docs).
-- Backend API implemented under `api/` (zero dependencies), independently re-run by the lead: `26 tests, 26 pass, 0 fail, 0 skipped`. Live checks: `/health` 200; public `/facilities` empty; `includeDemo=true` returns labelled `[DEMO DATA]` records; `bbox=bad` → 400.
+- Branch `feature/mvp-foundation` at `d94afbae15d04d0e5ad4100526a6ee5f56a56f5a`.
+- PR #3 targets `main`; GitHub previously reported it clean/mergeable.
+- Frontend preview build for `997cec8` is READY.
+- Latest backend regression suite: **59 pass, 0 fail, 0 skipped**; Vercel build for the latest branch is being checked.
+- Main remains untouched pending PR merge.
 
 ## Done
 
 | ID | Task | Owner | Evidence |
 |---|---|---|---|
-| D1 | Repo synchronized: contracts committed and pushed | Lead | `40d38de` on origin; `git ls-remote` verified |
-| D2 | Backend API vertical slice implemented | Developer | Commit `69bda44`; `npm test` 26/26 pass (re-run by lead); live endpoint checks |
-| D3 | Frontend integration contract handed off | Lead | `docs/FRONTEND_INTEGRATION.md` (TS interfaces, CORS, states) |
-| D4 | Backend work package specified | Lead | `docs/BACKEND_WORK_PACKAGE.md` |
+| D1 | Read-only API vertical slice | Backend | `api/src/**`; regression suite |
+| D2 | Authorization-first data filtering | Backend/QA | Hidden records excluded; demo records opt-in and labelled |
+| D3 | Independent adversarial API QA | Tester | `api/tests/qa/**`; QA report |
+| D4 | Responsive discovery frontend | ChatGPT | `app/page.tsx`, `app/globals.css` |
+| D5 | Next.js API integration | ChatGPT | `app/api/**` |
+| D6 | Vercel build gate includes API tests | ChatGPT | `vercel-build` runs tests before `next build` |
+| D7 | Preview build, lint and type validation | ChatGPT | Vercel preview for `997cec8`: READY |
+| D8 | API hardening and additional regression coverage | Backend/QA | `d94afba`; strict input validation and disclosure checks |
+| D9 | Implementation docs and run instructions | ChatGPT | README and docs |
 
 ## In progress
 
 | ID | Task | Owner | Acceptance |
 |---|---|---|---|
-| Q1 | Independent QA with adversarial tests | Tester (ses_d72793c81ffeTycqvKjz1iZtMJ) | `api/tests/qa/**` run with real counts; `docs/QA_TEST_RESULTS.md` |
-| R1 | Independent code review | Reviewer (ses_d72793c78fferH4M8iENkMiDYL) | `docs/CODE_REVIEW.md` findings by severity with file:line |
+| Q1 | Latest Vercel build verification | ChatGPT | Build for `d94afba` READY with 59 tests and Next build passing |
+| Q2 | Browser/API smoke test on protected preview | Owner + ChatGPT | Confirm UI, health, demo listing and detail while authenticated |
+| R1 | Frontend-specific independent review | Reviewer | Review frontend and API route integration; record findings |
 
 ## Pending / blocked
 
 | ID | Item | Owner | Status |
 |---|---|---|---|
-| P1 | Licensed external parking data source | Owner + researcher | BLOCKED — no source terms verified; demo fixtures only |
-| P2 | Frontend discovery UI | ChatGPT (external) | NOT IN THIS REPO YET — contract ready |
-| P3 | Owner reconciliation of duplicate docs (local vs orchestration/phase-1-plan) | Owner | PENDING |
-| P4 | Merge to `main` / production deploy | Owner only | NOT AUTHORIZED |
+| P1 | Licensed external parking data source | Owner + researcher | BLOCKED — source terms not verified |
+| P2 | Operator authorization and conditions evidence | Owner + operators | BLOCKED — no verified real facilities |
+| P3 | Merge PR #3 to `main` | Release | Pending latest build verification |
+| P4 | Production deployment | Release | Pending merge and production smoke test |
 
 ## Out of scope
 
-Payments, reservations, IoT sensors, CCTV, facial recognition, automated legal approval, enforcement, microservices, complex cloud.
+Payments, reservations, IoT sensors, CCTV, facial recognition, automated legal approval, enforcement, user accounts, geolocation, microservices and complex cloud infrastructure.

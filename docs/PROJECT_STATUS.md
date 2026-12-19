@@ -1,38 +1,40 @@
 # PARKENEXEUS — Project Status
 
-**STATUS: BLOCKED**
-**Last verified:** 2026-12-19 (sprint attempt)
-**Project:** PARKENEXEUS — `E:\JUNCTION 2027 HACKTHON\PARKENEXEUS`
-**Branch:** `feature/mvp-foundation` (main untouched at f8b021f)
-**Stack:** UNKNOWN in repo — no manifests or source. Contract assumes Node v24.22.1 (verified installed) with zero runtime dependencies.
+**STATUS: DISCOVERY MVP IMPLEMENTED; REAL-DATA AND PRODUCTION GATES REMAIN OPEN**
+**Last verified:** 2026-12-19
+**Repository:** `nasanasaaltron-a11y/PARKENEXEUS`
+**Working branch:** `feature/mvp-foundation`
+**Current branch commit:** `d94afbae15d04d0e5ad4100526a6ee5f56a56f5a`
 
-## Verified progress
+## Implemented
 
-- `main` remains at `f8b021f Create README.md`; no commit, merge, push or deploy was performed.
-- Branch `feature/mvp-foundation` created; only untracked files (`ROADMAP.md`, `TASKS.md`, `docs/`).
-- Contract artifacts written by the lead: `docs/API_CONTRACT.md`, `docs/DATA_MODEL.md`, `docs/DATA_AUTHORIZATION_POLICY.md`, plus earlier proposal docs.
-- Verified environment: git 2.56.0, Node v24.22.1, npm 11.19.1. Worktree creation unavailable (session root not a git repo) and not retried per directive.
+- Responsive discovery dashboard with search, locality input, facility-type filters, selectable schematic markers, facility detail, provenance, conditions and availability freshness.
+- Same-origin Next.js API routes: `/api/health`, `/api/facilities`, `/api/facilities/{id}`.
+- Standalone read-only Node API, JSON store, strict verification visibility checks and input validation.
+- Five synthetic demo fixtures; real licensed facility data remains an empty array.
+- Root scripts for lint, typecheck, tests and production build. Vercel runs API regression tests before `next build`.
+- Independent QA hardening: strict decimal bbox/locality validation, malformed request handling, no hidden-record disclosure, safe availability normalization and loopback default binding.
+- README, API contract, data model and integration documentation.
 
-## Sprint 02 update (2026-12-19)
+## Verification evidence
 
-- **VERIFIED:** remote branches discovered via fetch: `agent/bootstrap` (11d86dd: Next.js 15.5.9 frontend, CI) and `orchestration/phase-1-plan` (c5c6beb: same + owner docs incl. PRODUCT_REQUIREMENTS.md, ARCHITECTURE.md, EXECUTION_PLAN.md, OPENCODE_AGENT_BRIEFS.md). `main` remains f8b021f.
-- **VERIFIED:** local commit `725ba88` on `feature/mvp-foundation` contains this sprint's contract artifacts.
-- **BLOCKED:** push to origin fails `403` — `Permission to nasanasaaltron-a11y/PARKENEXEUS.git denied to maxtronh`; no `gh` CLI installed. Owner must grant access or provide an authorized identity.
-- **NOT VERIFIED:** frontend build/lint (dependencies not installed; no checkout of remote branches into this tree to avoid overwriting local docs).
-- New handoff documents: `docs/FRONTEND_INTEGRATION.md`, `docs/BACKEND_WORK_PACKAGE.md`, `docs/SPRINT_02_HANDOFF.md`.
+- Vercel preview for frontend commit `997cec8`: **READY**; production compilation, lint/type validation and static route generation passed.
+- Latest branch commit `d94afba` adds independent QA and API hardening; latest Vercel build is running/awaiting final confirmation.
+- Latest observed test result from the Vercel build: **59 tests, 59 pass, 0 fail, 0 skipped**.
+- Vercel preview requires SSO access; this session could not perform an authenticated browser/API smoke test.
+- PR #3 from `feature/mvp-foundation` to `main` is open and GitHub reports it clean/mergeable. It has not yet been merged in this status snapshot.
 
-## Blocked
+## Not complete / blocked
 
-- **All five sprint agents** (architect, researcher, developer, tester, reviewer) failed immediately with: `Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.` No agent output exists. Zero application code, tests, or fixtures were produced.
-- **Blocker owner: human owner** — must connect a model provider, subscribe to OpenCode Go, or switch models before any agent work can run.
-- **Git push:** blocked by repository permission (403) for the configured identity `maxtronh`.
-- **Licensed external data source** remains unverified (see `docs/DATA_AUTHORIZATION_POLICY.md`).
+- No external data source has passed licence/terms verification. No operator authorization evidence or verified conditions are loaded. Public discovery correctly returns zero real facilities.
+- Manual browser smoke testing on the protected preview remains outstanding.
+- The original independent code review covers the API-only delivery; frontend files have compile/lint/type validation but not a separate human browser review.
+- No production deployment has been made.
 
-## Not verified / limitations
+## Release gates
 
-- No API implementation, no tests, no demo fixtures, no frontend (ChatGPT-owned), no QA run, no independent review.
-- The API contract and data model are agreed documents, not working software.
-
-## Next action
-
-Owner restores agent model capacity (connect provider / subscribe / switch model), then re-run the five-agent sprint against the contract in `docs/API_CONTRACT.md`.
+1. Confirm latest Vercel build for `d94afba` is READY and PR #3 remains clean.
+2. Merge PR #3 to `main`.
+3. Promote to production only after merge and a production smoke test.
+4. Add real facilities only after documenting data-use rights, operator authorization, conditions and evidence for each record.
+5. Keep payments, reservations, IoT, CCTV, geolocation and enforcement out of this MVP.
