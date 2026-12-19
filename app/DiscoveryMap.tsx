@@ -36,11 +36,7 @@ interface MapLibreGlobal {
   Marker?: MapLibreMarkerConstructor;
 }
 
-declare global {
-  interface Window {
-    maplibregl?: MapLibreGlobal;
-  }
-}
+type WindowWithMapLibre = Window & { maplibregl?: MapLibreGlobal };
 
 const NAGPUR: [number, number] = [79.0882, 21.1458];
 
@@ -64,7 +60,7 @@ export default function DiscoveryMap({
 
   useEffect(() => {
     if (!libraryReady || !containerRef.current || mapRef.current) return;
-    const maplibregl = window.maplibregl;
+    const maplibregl = (window as WindowWithMapLibre).maplibregl;
     if (!maplibregl?.Map) return;
 
     let loaded = false;
@@ -153,7 +149,7 @@ export default function DiscoveryMap({
   }, [libraryReady, retryCount]);
 
   useEffect(() => {
-    if (!mapReady || !mapRef.current || !window.maplibregl?.Marker) return;
+    if (!mapReady || !mapRef.current || !(window as WindowWithMapLibre).maplibregl?.Marker) return;
 
     markersRef.current.forEach((marker) => marker.remove());
     markersRef.current = [];
@@ -175,7 +171,7 @@ export default function DiscoveryMap({
       element.title = facility.displayName;
       element.addEventListener("click", () => onSelect(facility.id));
 
-      const marker = new window.maplibregl.Marker({ element, anchor: "bottom" })
+      const marker = new (window as WindowWithMapLibre).maplibregl.Marker({ element, anchor: "bottom" })
         .setLngLat([facility.longitude, facility.latitude])
         .addTo(mapRef.current);
       markersRef.current.push(marker);
