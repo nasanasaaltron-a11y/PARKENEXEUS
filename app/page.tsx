@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 
 type Facility = {
   id: string; name: string; displayName: string; locality: string; address: string;
@@ -62,7 +63,7 @@ export default function Home() {
   const [error,setError] = useState("");
   const [updated,setUpdated] = useState("");
 
-  async function loadFacilities() {
+  const loadFacilities = useCallback(async () => {
     setLoading(true); setError("");
     try {
       const params = new URLSearchParams({limit:"100"});
@@ -77,9 +78,9 @@ export default function Home() {
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please retry.");
     } finally { setLoading(false); }
-  }
+  }, [locality, includeDemo]);
 
-  useEffect(()=>{ void loadFacilities(); },[locality,includeDemo]);
+  useEffect(()=>{ void loadFacilities(); },[loadFacilities]);
   useEffect(()=>{ fetch("/api/health").then(r=>r.json()).then(setHealth).catch(()=>setHealth(null)); },[]);
 
   const filtered = useMemo(()=>items.filter(item=>
@@ -90,7 +91,7 @@ export default function Home() {
 
   return <main className="app-shell">
     <header className="topbar">
-      <a className="brand" href="/" aria-label="PARKENEXEUS home"><span className="brand-symbol">P</span><span>PARKEN<span className="brand-muted">EXEUS</span></span></a>
+      <Link className="brand" href="/" aria-label="PARKENEXEUS home"><span className="brand-symbol">P</span><span>PARKEN<span className="brand-muted">EXEUS</span></span></Link>
       <nav className="top-nav"><a className="nav-active" href="#discover">Discover</a><a href="#how-it-works">How it works</a><a href="mailto:hello@parkenexeus.in">For operators ↗</a></nav>
       <div className="top-status"><span className={health?.status==="ok"?"status-dot":"status-dot offline"}/>{health?.status==="ok"?"SYSTEM ONLINE":"CONNECTING"}</div>
     </header>
@@ -142,6 +143,6 @@ export default function Home() {
     </section>
 
     <section className="how-section" id="how-it-works"><div className="how-inner"><div><div className="eyebrow"><span/> BUILT AROUND TRUST</div><h2>More than a pin<br/><em>on a map.</em></h2></div><div className="how-points"><article><b>01</b><div><h3>Clear provenance</h3><p>Understand where facility information comes from and what licence or attribution applies.</p></div></article><article><b>02</b><div><h3>Honest availability</h3><p>Fresh, stale and unknown observations are kept distinct. No made-up live counts.</p></div></article><article><b>03</b><div><h3>Authorization first</h3><p>Public discovery is reserved for records with source rights, operator authorization and verified conditions.</p></div></article></div></div></section>
-    <footer className="footer"><a className="brand" href="/"><span className="brand-symbol">P</span><span>PARKEN<span className="brand-muted">EXEUS</span></span></a><span>BUILT FOR BETTER ARRIVALS · INDIA</span><span>© 2026 PARKENEXEUS</span></footer>
+    <footer className="footer"><Link className="brand" href="/"><span className="brand-symbol">P</span><span>PARKEN<span className="brand-muted">EXEUS</span></span></Link><span>BUILT FOR BETTER ARRIVALS · INDIA</span><span>© 2026 PARKENEXEUS</span></footer>
   </main>;
 }
