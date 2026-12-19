@@ -21,11 +21,7 @@ interface MapLibreGlobal {
   NavigationControl?: MapLibreNavigationControl;
 }
 
-declare global {
-  interface Window {
-    maplibregl?: MapLibreGlobal;
-  }
-}
+type WindowWithMapLibre = Window & { maplibregl?: MapLibreGlobal };
 
 export default function MapLibreMap({ showParking, studyArea }: { showParking: boolean; studyArea: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -38,7 +34,7 @@ export default function MapLibreMap({ showParking, studyArea }: { showParking: b
 
   useEffect(() => {
     if (!libraryReady || !containerRef.current || mapRef.current) return;
-    const maplibregl = window.maplibregl;
+    const maplibregl = (window as WindowWithMapLibre).maplibregl;
     if (!maplibregl?.Map) return;
 
     let loaded = false;
