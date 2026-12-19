@@ -16,6 +16,16 @@ The first usable vertical slice is:
 4. Driver sees entrance, rules, hours, pricing and an availability state with source/freshness.
 5. Operators can manually update availability. No live sensor/AI claim in this slice.
 
+## Ownership
+
+- **ChatGPT:** owns all frontend implementation (`app/**`, `components/**`, `public/**`, styles, frontend tests), UI/API integration and final technical integration.
+- **OpenCode Agent 1:** backend/API.
+- **OpenCode Agent 2:** database/schema/migrations.
+- **OpenCode Agent 3:** map provider evaluation and adapter.
+- **OpenCode Agent 4:** QA, security and accessibility.
+- **OpenCode Agent 5:** Windows-first developer experience, CI and setup documentation.
+- **Human owner:** product decisions and explicit production/release approval.
+
 ## Delivery sequence
 
 ### Phase 0 — Align and scaffold
@@ -61,11 +71,11 @@ Recommended evaluation criteria: free-tier practicality, Windows setup simplicit
 - `agent/bootstrap`: documentation/bootstrap PR #1; review before merge.
 - `orchestration/phase-1-plan`: this execution plan and agent task briefs.
 - Each OpenCode agent works in its own worktree/branch. Suggested branches:
-  - `feat/ui-driver-shell`
   - `feat/api-facilities`
   - `feat/db-postgis-schema`
   - `feat/maps-discovery`
   - `test/vertical-slice-qa`
+  - `chore/devex-ci-docs`
 - Agents must not push to one another's branches or modify files outside their ownership without coordination.
 - Integrator reviews diffs, runs checks, resolves conflicts and opens/updates PRs.
 - No secrets in prompts, commits, logs or screenshots.
@@ -86,7 +96,7 @@ Recommended evaluation criteria: free-tier practicality, Windows setup simplicit
 ## Immediate next actions
 
 1. User starts OpenCode in the local repository and checks the five-agent orchestration support.
-2. Architect/integrator reads these briefs and creates isolated worktrees.
+2. ChatGPT owns frontend implementation; OpenCode agents use the role briefs in docs/OPENCODE_AGENT_BRIEFS.md and create isolated worktrees.
 3. Run parallel **read-only design tasks first**; agents report proposed file changes and dependencies.
 4. Approve ADRs, then let implementation agents build the first vertical slice.
 5. ChatGPT reviews repository diffs/PRs, checks CI and Vercel previews.
