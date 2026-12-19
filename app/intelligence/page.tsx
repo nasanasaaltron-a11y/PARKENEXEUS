@@ -21,7 +21,7 @@ const candidates = [
 ];
 
 export default function IntelligencePage() {
-  const [activeLayers, setActiveLayers] = useState<LayerKey[]>(["parking", "candidates", "shortage", "wards"]);
+  const [activeLayers, setActiveLayers] = useState<LayerKey[]>(["parking"]);
   const [selectedId, setSelectedId] = useState(candidates[0].id);
   const [studyArea, setStudyArea] = useState("Nagpur · Citywide");
   const [activeNav, setActiveNav] = useState("Land Intelligence");
