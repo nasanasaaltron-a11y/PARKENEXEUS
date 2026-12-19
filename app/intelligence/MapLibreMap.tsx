@@ -130,6 +130,7 @@ export default function MapLibreMap({ showParking, studyArea }: { showParking: b
   return (
     <div className="maplibre-shell">
       <Script
+        key={retryCount}
         src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"
         strategy="afterInteractive"
         onReady={() => setLibraryReady(true)}
