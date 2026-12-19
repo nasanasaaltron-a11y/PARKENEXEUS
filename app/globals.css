@@ -25,3 +25,13 @@
 .legend-osm{background:#b27b3d}
 @media(max-width:900px){.discovery-map-shell{height:280px}}
 @media(max-width:620px){.discovery-map-shell{height:235px}}
+
+
+/* Accessibility baseline: keyboard navigation, reduced motion and skip navigation. */
+.skip-link{position:fixed;top:10px;left:10px;z-index:10000;transform:translateY(-160%);padding:12px 16px;background:#17251f;color:#fff;border:2px solid #d8f27b;border-radius:6px;font:700 13px Manrope,Arial,sans-serif;text-decoration:none;box-shadow:0 4px 18px #0003}
+.skip-link:focus{transform:translateY(0);outline:3px solid #d8f27b;outline-offset:3px}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #78964e;outline-offset:3px}
+:where(button,a,input,select,textarea):disabled{cursor:not-allowed}
+#main-content:focus{outline:none}
+#main-content{scroll-margin-top:16px}
+@media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto!important}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
