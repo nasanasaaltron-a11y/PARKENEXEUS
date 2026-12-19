@@ -8,6 +8,7 @@ type MapLibreMapInstance = {
   addControl: (control: unknown, position?: string) => void;
   addLayer: (layer: Record<string, unknown>) => void;
   getSource: (id: string) => unknown;
+  getLayer: (id: string) => unknown;
   setLayoutProperty: (layer: string, property: string, value: string) => void;
   flyTo: (options: Record<string, unknown>) => void;
   remove: () => void;
@@ -130,8 +131,9 @@ export default function MapLibreMap({ showParking, studyArea }: { showParking: b
   useEffect(() => {
     if (!mapReady) return;
     const visibility = showParking ? "visible" : "none";
-    mapRef.current?.setLayoutProperty("osm-parking-areas", "visibility", visibility);
-    mapRef.current?.setLayoutProperty("osm-parking-pois", "visibility", visibility);
+    const map = mapRef.current;
+    if (map?.getLayer("osm-parking-areas")) map.setLayoutProperty("osm-parking-areas", "visibility", visibility);
+    if (map?.getLayer("osm-parking-pois")) map.setLayoutProperty("osm-parking-pois", "visibility", visibility);
   }, [mapReady, showParking]);
 
   function retryMap() {

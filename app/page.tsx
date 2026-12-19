@@ -99,7 +99,7 @@ export default function Home() {
         <div className="nav-label">INFORMATION</div>
         <nav className="nav-list" aria-label="Information navigation">
           <a className="nav-item" href="#how-it-works"><span className="nav-icon">?</span>How it works</a>
-          <a className="nav-item" href="mailto:hello@parkenexeus.in"><span className="nav-icon">✉</span>For operators</a>
+          <Link className="nav-item" href="/enterprise"><span className="nav-icon">✉</span>For operators</Link>
         </nav>
       </div>
       <div className="nav-status">
@@ -108,7 +108,7 @@ export default function Home() {
       </div>
     </aside>
     <header className="topbar">
-      <nav className="top-nav"><a className="nav-active" href="#discover">Discover</a><a href="/intelligence">Intelligence ↗</a><a href="#how-it-works">How it works</a><a href="mailto:hello@parkenexeus.in">For operators ↗</a></nav>
+      <nav className="top-nav"><a className="nav-active" href="#discover">Discover</a><a href="/intelligence">Intelligence ↗</a><a href="#how-it-works">How it works</a><Link href="/enterprise">For operators ↗</Link></nav>
       <div className="top-status"><span className={health?.status==="ok"?"status-dot":"status-dot offline"}/>{health?.status==="ok"?"SYSTEM ONLINE":"CONNECTING"}</div>
     </header>
 
