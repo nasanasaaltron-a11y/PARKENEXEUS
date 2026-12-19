@@ -17,7 +17,8 @@
 .discovery-map-status>span{width:6px;height:6px;flex:none;border-radius:50%;background:#78964e}
 .discovery-map-reset{position:absolute;right:10px;bottom:10px;z-index:2;width:30px;height:30px;border:1px solid #d7dfd3;background:#fbfcf0;color:#405541;font-size:18px}
 .discovery-map-marker{width:27px;height:32px;border:2px solid #fff;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);display:grid;place-items:center;padding:0;box-shadow:0 2px 8px #1d302b55;font:700 10px 'DM Mono',monospace}
-.discovery-map-marker::first-letter{transform:rotate(45deg)}
+.discovery-map-marker::after{content:"P";transform:rotate(45deg)}
+.discovery-map-marker.is-demo::after{content:"D"}
 .discovery-map-marker.is-verified{background:#315940;color:#fff}
 .discovery-map-marker.is-demo{background:#b27b3d;color:#fff}
 .discovery-map-marker.is-selected{outline:3px solid #d8f36b;outline-offset:3px}
