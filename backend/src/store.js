@@ -1,11 +1,11 @@
-// In-memory data store over the JSON snapshot files in api/data/.
+// In-memory data store over the JSON snapshot files in backend/data/.
 // Records are normalized through an allowlist on the way out: only contract
-// fields are ever serialized, so extra keys in a data file (for example
-// personal data) cannot leak into API responses.
-
+// fields are ever serialized, so extra keys in a data file cannot leak.
 import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import facilitiesSnapshot from '../data/facilities.json' with { type: 'json' };
+import demoFacilitiesSnapshot from '../data/facilities.demo.json' with { type: 'json' };
 
 const DATA_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'data');
 
@@ -57,10 +57,8 @@ function isServable(record) {
   return isRecord(record) && hasUsableIdentity(record) && hasUsableCoordinates(record);
 }
 
-// Public visibility rule, fail closed. The primary contract rule is
-// state === "verified" && isDemo === false; DATA_MODEL.md additionally states
-// that a verified record must have all three authorization booleans, evidence
-// and verifiedAt. Any violation is a data error and is excluded.
+// Fail closed: a public record needs source rights, operator authorization,
+// verified operating conditions, evidence, and a verification timestamp.
 function isVerifiedPublic(record) {
   const verification = isRecord(record.verification) ? record.verification : {};
   return (
@@ -103,13 +101,9 @@ function normalizeAvailability(availability) {
   const raw = isRecord(availability) ? availability : {};
   let state = AVAILABILITY_STATES.has(raw.state) ? raw.state : 'unknown';
   const spacesFree = asNullableInteger(raw.spacesFree);
-  // `known` without a usable number is a data error: downgrade rather than
-  // ever exposing a "known" state with a null count.
   if (state === 'known' && spacesFree === null) state = 'unknown';
   return {
     state,
-    // Only a `known` observation may expose a free-space count.
-    // `stale`/`unknown` never carry a number as if it were current.
     spacesFree: state === 'known' ? spacesFree : null,
     spacesTotal: asNullableInteger(raw.spacesTotal),
     source: asNullableString(raw.source),
@@ -217,7 +211,6 @@ export function createStore({ facilities = [], demoFacilities = [] } = {}) {
 
     const licensed = licensedRecords.find((record) => record.id === id);
     if (licensed !== undefined) {
-      // An unverified record answers exactly like an unknown id: 404.
       return isVerifiedPublic(licensed) && isServable(licensed) ? toPublicFacility(licensed) : null;
     }
 
@@ -246,8 +239,15 @@ function readRecords(file) {
 }
 
 export function loadStore({ dataDir = DATA_DIR } = {}) {
+  // The default snapshots are statically imported so Next.js bundles them into
+  // serverless functions. Custom data directories remain supported by tests.
+  const useBundledSnapshots = resolve(dataDir) === resolve(DATA_DIR);
   return createStore({
-    facilities: readRecords(join(dataDir, 'facilities.json')),
-    demoFacilities: readRecords(join(dataDir, 'facilities.demo.json')),
+    facilities: useBundledSnapshots
+      ? facilitiesSnapshot
+      : readRecords(join(dataDir, 'facilities.json')),
+    demoFacilities: useBundledSnapshots
+      ? demoFacilitiesSnapshot
+      : readRecords(join(dataDir, 'facilities.demo.json')),
   });
 }
