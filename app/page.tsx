@@ -85,7 +85,7 @@ export default function Home() {
   ),[items,kind,query]);
   const active = filtered.find(item=>item.id===selected) ?? filtered[0] ?? null;
 
-  return <main className="app-shell">
+  return <main className="app-shell" id="main-content" tabIndex={-1}>
     <aside className="sidebar" aria-label="Main navigation">
       <Link className="brand" href="/" aria-label="PARKENEXEUS home"><span className="brand-symbol">P</span><span>PARKEN<span className="brand-muted">EXEUS</span></span></Link>
       <div className="nav-section">
@@ -126,15 +126,15 @@ export default function Home() {
         <label className="area-field"><span>⌖</span><input value={locality} onChange={e=>setLocality(e.target.value)} placeholder="Enter city or locality" aria-label="Filter by city or locality"/></label>
         <button className="search-button" onClick={()=>void loadFacilities()} disabled={loading}>{loading?"Searching…":"Search options"} <span>↗</span></button>
       </div>
-      <div className="filter-row"><div className="filter-tabs" aria-label="Facility type filter">{(Object.keys(kindLabels) as Kind[]).map(value=><button key={value} className={kind===value?"filter-active":""} onClick={()=>setKind(value)}>{kindLabels[value]}</button>)}</div><label className="demo-toggle"><input type="checkbox" checked={includeDemo} onChange={e=>setIncludeDemo(e.target.checked)}/><span className="toggle-track"/><span>Include demo records</span></label></div>
+      <div className="filter-row"><div className="filter-tabs" role="group" aria-label="Facility type filter">{(Object.keys(kindLabels) as Kind[]).map(value=><button key={value} className={kind===value?"filter-active":""} aria-pressed={kind===value} onClick={()=>setKind(value)}>{kindLabels[value]}</button>)}</div><label className="demo-toggle"><input type="checkbox" checked={includeDemo} onChange={e=>setIncludeDemo(e.target.checked)}/><span className="toggle-track"/><span>Include demo records</span></label></div>
 
       <div className="results-layout">
         <section className="results-column" aria-label="Facility results">
           <div className="results-top"><span>FACILITIES <b>{filtered.length}</b></span><span>READ-ONLY DISCOVERY</span></div>
-          {error && <div className="error-panel"><strong>Could not load results</strong><span>{error}</span><button onClick={()=>void loadFacilities()}>Try again ↻</button></div>}
+          {error && <div className="error-panel" role="alert"><strong>Could not load results</strong><span>{error}</span><button onClick={()=>void loadFacilities()}>Try again ↻</button></div>}
           {loading && <div className="loading-state"><span className="spinner"/> Loading facility information…</div>}
           {!loading && !error && filtered.length===0 && <div className="empty-state"><div className="empty-icon">⌖</div><h3>No facilities found</h3><p>{includeDemo?"Try another area or remove a filter. Real verified inventory has not been added yet.":"There are no verified public listings in this area. Turn on demo records to explore the interface."}</p><button onClick={()=>{setQuery("");setLocality("");setKind("all");setIncludeDemo(true)}}>Reset discovery filters ↗</button></div>}
-          {!loading && !error && filtered.map((item,index)=><button key={item.id} className={`facility-card ${active?.id===item.id?"facility-selected":""}`} onClick={()=>setSelected(item.id)}>
+          {!loading && !error && filtered.map((item,index)=><button key={item.id} className={`facility-card ${active?.id===item.id?"facility-selected":""}`} aria-pressed={active?.id===item.id} onClick={()=>setSelected(item.id)}>
             <div className="facility-card-top"><span className="facility-icon">{icons[item.facilityType]}</span><span className={item.isDemo?"tag-demo":"tag-verified"}>{item.isDemo?"DEMO RECORD":"VERIFIED"}</span><span className="card-number">0{index+1}</span></div>
             <h3>{item.displayName}</h3><p className="facility-location">⌖ {item.locality} <span>·</span> {item.address}</p>
             <div className="facility-card-bottom"><span className="facility-type">{item.facilityType.toUpperCase()}</span><Availability facility={item}/><span className="card-arrow">↗</span></div>
