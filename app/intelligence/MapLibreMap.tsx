@@ -159,7 +159,7 @@ export default function MapLibreMap({ showParking, studyArea }: { showParking: b
           setStatus("Map library could not be downloaded. Check the connection and retry.");
         }}
       />
-      <div ref={containerRef} className="maplibre-canvas" aria-label="Interactive street map centred on Nagpur" />
+      <div ref={containerRef} className="maplibre-canvas" role="region" aria-label="Interactive street map centred on Nagpur" />
       {!mapReady && !mapFailed && <div className="maplibre-loading" role="status"><span className="maplibre-spinner" />{status}</div>}
       {mapFailed && (
         <div className="maplibre-error" role="alert">
