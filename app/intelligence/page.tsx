@@ -6,12 +6,12 @@ import MapLibreMap from "./MapLibreMap";
 import styles from "./intelligence.module.css";
 
 type LayerKey = "parking" | "candidates" | "shortage" | "traffic" | "wards";
-const layers: { key: LayerKey; label: string; color: string }[] = [
-  { key: "parking", label: "OSM-mapped parking · unverified", color: "green" },
-  { key: "candidates", label: "Potential land candidates", color: "lime" },
-  { key: "shortage", label: "Parking gap", color: "amber" },
-  { key: "traffic", label: "Traffic observations", color: "blue" },
-  { key: "wards", label: "Ward boundaries", color: "violet" },
+const layers: { key: LayerKey; label: string; color: string; available: boolean }[] = [
+  { key: "parking", label: "OSM-mapped parking · unverified", color: "green", available: true },
+  { key: "candidates", label: "Potential land candidates", color: "lime", available: false },
+  { key: "shortage", label: "Parking gap", color: "amber", available: false },
+  { key: "traffic", label: "Traffic observations", color: "blue", available: false },
+  { key: "wards", label: "Ward boundaries", color: "violet", available: false },
 ];
 
 const candidates = [
@@ -90,13 +90,13 @@ export default function IntelligencePage() {
             <section className={styles.mapCard}>
               <div className={styles.mapToolbar}><div><strong>{studyArea}</strong><span>· LIVE STREET MAP</span></div><div><button>＋</button><button>−</button><button>⌖</button><button>⤢</button></div></div>
               <MapLibreMap showParking={activeLayers.includes("parking")} />
-              <div className={styles.mapFooter}><span><i className={styles.legendParking}/> Verified facility</span><span><i className={styles.legendCandidate}/> Potential candidate</span><span><i className={styles.legendRoad}/> Road network</span><span className={styles.mapDisclaimer}>© OpenStreetMap contributors</span></div>
+              <div className={styles.mapFooter}><span><i className={styles.legendParking}/> OSM-mapped parking</span><span><i className={styles.legendCandidate}/> Potential candidate</span><span><i className={styles.legendRoad}/> Road network</span><span className={styles.mapDisclaimer}>© OpenStreetMap contributors</span></div>
             </section>
 
             <aside className={styles.layerPanel}>
               <div className={styles.panelTitle}><div><strong>Map layers</strong><small>CONTROL VISIBILITY</small></div><button>•••</button></div>
               <div className={styles.layerGroup}>INTELLIGENCE LAYERS</div>
-              {layers.map((layer) => <label className={styles.layerRow} key={layer.key}><span className={styles.layerSwatch + " " + styles[layer.color]}/><span>{layer.label}</span><input type="checkbox" checked={activeLayers.includes(layer.key)} onChange={() => toggleLayer(layer.key)}/><i/></label>)}
+              {layers.map((layer) => <label className={styles.layerRow} key={layer.key}><span className={styles.layerSwatch + " " + styles[layer.color]}/><span>{layer.label}{!layer.available && <small className={styles.layerPending}>SOURCE PENDING</small>}</span><input type="checkbox" checked={activeLayers.includes(layer.key)} disabled={!layer.available} onChange={() => toggleLayer(layer.key)}/><i className={!layer.available ? styles.layerDisabled : ""}/></label>)}
               <div className={styles.layerDivider}/>
               <div className={styles.sourceStatus}><span className={styles.warningIcon}>!</span><div><strong>Map provider pending</strong><p>Connect an approved basemap and licensed data source to enable geographic layers.</p></div></div>
               <button className={styles.manageSources}>Manage data sources <span>↗</span></button>
@@ -120,7 +120,7 @@ export default function IntelligencePage() {
               </div>
             </aside>
           </div>
-          <footer className={styles.footer}>PARKENEXEUS INTELLIGENCE <span>Evidence first. Decisions with context.</span><span>PROTOTYPE · NO LIVE DATA</span></footer>
+          <footer className={styles.footer}>PARKENEXEUS INTELLIGENCE <span>Evidence first. Decisions with context.</span><span>OSM BASEMAP · COMMUNITY DATA ONLY</span></footer>
         </div>
       </section>
     </main>
