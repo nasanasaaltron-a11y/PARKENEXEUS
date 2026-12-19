@@ -1,47 +1,40 @@
 # PARKENEXEUS — Project Status
 
-**STATUS: DISCOVERY MVP IMPLEMENTED; REAL-DATA AND PRODUCTION GATES REMAIN OPEN**
+**STATUS: DISCOVERY MVP DEPLOYED TO PRODUCTION**
 **Last verified:** 2026-12-19
 **Repository:** `nasanasaaltron-a11y/PARKENEXEUS`
-**Working branch:** `feature/mvp-foundation`
-**Current branch commit:** `d94afbae15d04d0e5ad4100526a6ee5f56a56f5a`
+**Main commit:** `dbc55d42360a85cae4a52cf05a76dc766fafd3e6`
+**Release PR:** #3, merged.
 
-## Implemented
+## Delivered
 
-- Responsive discovery dashboard with search, locality input, facility-type filters, selectable schematic markers, facility detail, provenance, conditions and availability freshness.
-- Same-origin Next.js API routes: `/api/health`, `/api/facilities`, `/api/facilities/{id}`.
-- Standalone read-only Node API, JSON store, strict verification visibility checks and input validation.
-- Five synthetic demo fixtures; real licensed facility data remains an empty array.
-- Root scripts for lint, typecheck, tests and production build. Vercel runs API regression tests before `next build`.
-- Independent QA hardening: strict decimal bbox/locality validation, malformed request handling, no hidden-record disclosure, safe availability normalization and loopback default binding.
-- README, API contract, data model and integration documentation.
+- Responsive discovery dashboard with search, locality and facility-type filters, selectable schematic markers, facility details, provenance, conditions and availability freshness.
+- Same-origin Next.js routes: `/api/health`, `/api/facilities`, `/api/facilities/{id}`.
+- Standalone read-only API and regression suite in `backend/` (moved out of Vercel's reserved root `api/` directory).
+- Authorization-first public filtering, strict validation, hidden-record non-disclosure and conservative availability handling.
+- Five synthetic demo fixtures. Real licensed inventory intentionally remains empty.
+- README and implementation docs updated.
 
-## Verification evidence
+## Verification
 
-- Vercel preview for frontend commit `997cec8`: **READY**; production compilation, lint/type validation and static route generation passed.
-- Latest branch commit `d94afba` adds independent QA and API hardening; latest Vercel build for `065d073` is **READY**.
-- Latest observed test result from the Vercel build: **59 tests, 59 pass, 0 fail, 0 skipped**.
-- Vercel preview requires SSO access; this session could not perform an authenticated browser/API smoke test.
-- PR #3 from `feature/mvp-foundation` to `main` is open and GitHub reports it clean/mergeable. It has not yet been merged in this status snapshot.
+- API tests: **59 passed, 0 failed, 0 skipped**.
+- Vercel production deployment for main commit `dbc55d4`: **READY**.
+- Next.js production compilation, lint/type validation and static generation passed.
+- Only three Next.js API route handlers were deployed; the Vercel Hobby 12-function limit was avoided by moving the standalone API to `backend/`.
+- Project SSO protection is enabled. An authenticated browser/API smoke test could not be completed from this session.
 
-## Not complete / blocked
+## Outstanding
 
-- No external data source has passed licence/terms verification. No operator authorization evidence or verified conditions are loaded. Public discovery correctly returns zero real facilities.
-- Manual browser smoke testing on the protected preview remains outstanding.
-- The original independent code review covers the API-only delivery; frontend files have compile/lint/type validation but not a separate human browser review.
-- No production deployment has been made.
+- No external data source has passed licence/terms verification; `backend/data/facilities.json` remains empty.
+- No operator authorization evidence or verified facility conditions are loaded. Public real-facility discovery therefore returns zero records.
+- Manual browser/API smoke test while authenticated to Vercel remains outstanding.
+- Frontend-specific independent browser review remains outstanding.
+- Do not represent synthetic demo records as real facilities or real availability.
 
-## Current verified state (lead orchestrator, Sprint 02 delivery)
+## Production
 
-- **VERIFIED:** backend API under `backend/` (zero dependencies) plus Next.js route handlers; independent QA (27 adversarial tests) and review APPROVE; combined suite 59 tests, 59 pass, 0 fail, 0 skipped.
-- **VERIFIED:** six review findings fixed (locality length, strict bbox parsing, loopback binding, malformed target 400, known-without-number downgrade, test gaps).
-- **VERIFIED:** root `npm test` fixed in this commit — `node --test "backend/tests/**/*.test.js"` works on Windows and POSIX (directory arguments fail on Windows/Node v24).
-- **VERIFIED:** `main` untouched at `f8b021f`; all work on `feature/mvp-foundation`.
+- App: https://parkenexeus-git.vercel.app
+- Health: https://parkenexeus-git.vercel.app/api/health
+- Demo listing: https://parkenexeus-git.vercel.app/api/facilities?includeDemo=true
 
-## Release gates
-
-1. Vercel preview for `065d073` is READY; confirm PR #3 remains clean.
-2. Merge PR #3 to `main`.
-3. Promote to production only after merge and a production smoke test.
-4. Add real facilities only after documenting data-use rights, operator authorization, conditions and evidence for each record.
-5. Keep payments, reservations, IoT, CCTV, geolocation and enforcement out of this MVP.
+The Vercel deployment is READY; SSO protection may require signing in before these URLs can be opened.

@@ -10,20 +10,20 @@
 
 ## Ownership refinement (documented decision)
 
-Frontend owns root `package.json`, `app/**`, `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `.github/**`. The backend lives under `api/` so the two never collide:
+Frontend owns root `package.json`, `app/**`, `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `.github/**`. The backend lives under `backend/` so the two never collide:
 
 ```
-api/package.json                  { "type": "module", "scripts": { "start": "node src/server.js", "test": "node --test" } }  (zero dependencies)
-api/src/server.js                 http.createServer, PORT env (default 3000; use 3001 beside Next dev), CORS headers
-api/src/app.js                    createApp({ store }) -> request handler (exported for tests)
-api/src/store.js                  load data/*.json, queryFacilities(filter), getFacility(id)
-api/src/validate.js               parseBbox, parseLimit, parseLocality, parseIncludeDemo -> {ok,value}|{ok:false,code}
-api/data/facilities.json          []  (licensed real records; stays empty until a source is verified)
-api/data/facilities.demo.json      synthetic fixtures: isDemo:true, verification.state:"demo", "[DEMO DATA]" displayName, mixed availability known/unknown/stale
-api/tests/api/health.test.js
-api/tests/api/facilities-list.test.js
-api/tests/api/facilities-detail.test.js
-api/tests/api/validation.test.js
+backend/package.json                  { "type": "module", "scripts": { "start": "node src/server.js", "test": "node --test" } }  (zero dependencies)
+backend/src/server.js                 http.createServer, PORT env (default 3000; use 3001 beside Next dev), CORS headers
+backend/src/app.js                    createApp({ store }) -> request handler (exported for tests)
+backend/src/store.js                  load data/*.json, queryFacilities(filter), getFacility(id)
+backend/src/validate.js               parseBbox, parseLimit, parseLocality, parseIncludeDemo -> {ok,value}|{ok:false,code}
+backend/data/facilities.json          []  (licensed real records; stays empty until a source is verified)
+backend/data/facilities.demo.json      synthetic fixtures: isDemo:true, verification.state:"demo", "[DEMO DATA]" displayName, mixed availability known/unknown/stale
+backend/tests/api/health.test.js
+backend/tests/api/facilities-list.test.js
+backend/tests/api/facilities-detail.test.js
+backend/tests/api/validation.test.js
 ```
 
 ## Contract (must match docs/API_CONTRACT.md and docs/FRONTEND_INTEGRATION.md)
@@ -50,7 +50,7 @@ api/tests/api/validation.test.js
 
 ## Acceptance criteria
 
-- `cd api; npm test` passes with real output (pass/fail/skip counts recorded).
+- `cd backend; npm test` passes with real output (pass/fail/skip counts recorded).
 - `PORT=3001 npm start` then `curl http://localhost:3001/health` and `/facilities` return the contract shapes.
 - `git status` shows only intended files; `main` untouched.
 - No dependency installed; no secret committed; demo data obviously synthetic.

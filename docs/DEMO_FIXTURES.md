@@ -2,7 +2,7 @@
 
 ## What the demo data is
 
-`api/data/facilities.demo.json` contains **five entirely synthetic parking records** used
+`backend/data/facilities.demo.json` contains **five entirely synthetic parking records** used
 only to develop and demonstrate the interface. They are not real parking facilities and
 must never be presented as ones.
 
@@ -29,7 +29,7 @@ Names, operators, addresses and availability feeds are invented placeholders
 The project's authorization policy (`docs/DATA_AUTHORIZATION_POLICY.md`) requires four
 things before any facility can be published: a documented right to use the source, operator
 authorization, verified conditions, and recorded evidence. No source has passed that test
-yet, so `api/data/facilities.json` stays `[]` and the public API intentionally returns
+yet, so `backend/data/facilities.json` stays `[]` and the public API intentionally returns
 nothing. Fabricating real-looking facilities, permissions, availability or legal status
 would bypass that policy, so demo data is the only data shipped.
 
@@ -53,7 +53,7 @@ contains a number.
 ## How to see them
 
 ```powershell
-cd api
+cd backend
 npm start
 curl.exe "http://localhost:3001/facilities?includeDemo=true"
 curl.exe "http://localhost:3001/facilities/fac_demo_002"
@@ -69,5 +69,5 @@ The frontend must show a persistent "DEMO DATA" banner whenever `meta.demoInclud
   attribution/`retrievedAt`, and the disclaimer on every record.
 - Mix availability states, but never give `unknown`/`stale` a current free-space number.
 - Do not copy real availability, permissions or legal status into a demo record.
-- Run `cd api; npm test` after any change; `api/tests/api/*.test.js` asserts the labelling,
+- Run `cd backend; npm test` after any change; `backend/tests/api/*.test.js` asserts the labelling,
   visibility and availability invariants.
