@@ -3,18 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
 
-type ParkingFeature = {
-  type: "Feature";
-  geometry: { type: "Point"; coordinates: [number, number] };
-  properties: { id: string; name: string; access: string; fee: string; capacity: string; source: string };
-};
-type ParkingCollection = { type: "FeatureCollection"; features: ParkingFeature[] };
 type MapInstance = {
   on(event: string, callback: (event?: { error?: Error }) => void): void;
   addControl(control: unknown, position?: string): void;
-  addSource(id: string, source: { type: string; data: ParkingCollection }): void;
   addLayer(layer: Record<string, unknown>): void;
-  getSource(id: string): { setData(data: ParkingCollection): void } | undefined;
   setLayoutProperty(layer: string, property: string, value: string): void;
   flyTo(options: Record<string, unknown>): void;
   remove(): void;
@@ -30,8 +22,7 @@ export default function MapLibreMap({ showParking }: { showParking: boolean }) {
   const mapRef = useRef<MapInstance | null>(null);
   const [libraryReady, setLibraryReady] = useState(false);
   const [mapReady, setMapReady] = useState(false);
-  const [status, setStatus] = useState("Loading street map…");
-  const [parkingCount, setParkingCount] = useState<number | null>(null);
+  const [status, setStatus] = useState("Loading Nagpur street map…");
 
   useEffect(() => {
     if (!libraryReady || !containerRef.current || mapRef.current || !window.maplibregl) return;
@@ -46,14 +37,21 @@ export default function MapLibreMap({ showParking }: { showParking: boolean }) {
     });
     mapRef.current = map;
     map.addControl(new window.maplibregl.NavigationControl(), "top-right");
-    map.on("load", async () => {
-      setMapReady(true);
-      setStatus("Map loaded · loading OpenStreetMap parking records…");
-      map.addSource("osm-parking", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+    map.on("load", () => {
       map.addLayer({
-        id: "osm-parking-points",
+        id: "osm-parking-areas",
+        type: "fill",
+        source: "openmaptiles",
+        "source-layer": "landuse",
+        filter: ["==", ["get", "class"], "parking"],
+        paint: { "fill-color": "#a7c36b", "fill-opacity": 0.36, "fill-outline-color": "#66854a" },
+      });
+      map.addLayer({
+        id: "osm-parking-pois",
         type: "circle",
-        source: "osm-parking",
+        source: "openmaptiles",
+        "source-layer": "poi",
+        filter: ["==", ["get", "class"], "parking"],
         paint: {
           "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 3, 15, 7],
           "circle-color": "#315940",
@@ -61,24 +59,18 @@ export default function MapLibreMap({ showParking }: { showParking: boolean }) {
           "circle-stroke-width": 1.5,
         },
       });
-      try {
-        const response = await fetch("/api/intelligence/parking", { headers: { Accept: "application/geo+json" } });
-        if (!response.ok) throw new Error("Parking data source is temporarily unavailable.");
-        const payload = await response.json() as { data: ParkingCollection; meta: { count: number; source: string } };
-        map.getSource("osm-parking")?.setData(payload.data);
-        setParkingCount(payload.meta.count);
-        setStatus(payload.meta.count ? "OpenStreetMap records loaded · not field verified" : "No mapped parking records returned for this area");
-      } catch {
-        setStatus("Street map available · parking data source unavailable");
-      }
+      setMapReady(true);
+      setStatus("OpenStreetMap features · community mapped, not field verified");
     });
-    map.on("error", () => setStatus("Map service reported a loading issue. Retry by refreshing the page."));
+    map.on("error", () => setStatus("Map service reported a loading issue. Refresh to retry."));
     return () => { map.remove(); mapRef.current = null; };
   }, [libraryReady]);
 
   useEffect(() => {
     if (!mapReady) return;
-    mapRef.current?.setLayoutProperty("osm-parking-points", "visibility", showParking ? "visible" : "none");
+    const visibility = showParking ? "visible" : "none";
+    mapRef.current?.setLayoutProperty("osm-parking-areas", "visibility", visibility);
+    mapRef.current?.setLayoutProperty("osm-parking-pois", "visibility", visibility);
   }, [mapReady, showParking]);
 
   function focusNagpur() {
@@ -93,7 +85,6 @@ export default function MapLibreMap({ showParking }: { showParking: boolean }) {
       <div className="maplibre-status">
         <span className="maplibre-status-dot" />
         <span>{status}</span>
-        {parkingCount !== null && <b>{parkingCount} mapped records</b>}
       </div>
       <button className="maplibre-reset" type="button" onClick={focusNagpur} aria-label="Reset map to Nagpur">⌖</button>
     </div>
