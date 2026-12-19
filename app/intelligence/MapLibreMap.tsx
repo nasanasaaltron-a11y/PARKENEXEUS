@@ -8,6 +8,7 @@ type MapLibreMapInstance = {
   addControl: (control: unknown, position?: string) => void;
   addLayer: (layer: Record<string, unknown>) => void;
   getSource: (id: string) => unknown;
+  getLayer: (id: string) => unknown;
   setLayoutProperty: (layer: string, property: string, value: string) => void;
   flyTo: (options: Record<string, unknown>) => void;
   remove: () => void;
@@ -21,11 +22,7 @@ interface MapLibreGlobal {
   NavigationControl?: MapLibreNavigationControl;
 }
 
-declare global {
-  interface Window {
-    maplibregl?: MapLibreGlobal;
-  }
-}
+type WindowWithMapLibre = Window & { maplibregl?: MapLibreGlobal };
 
 export default function MapLibreMap({ showParking, studyArea }: { showParking: boolean; studyArea: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -38,7 +35,7 @@ export default function MapLibreMap({ showParking, studyArea }: { showParking: b
 
   useEffect(() => {
     if (!libraryReady || !containerRef.current || mapRef.current) return;
-    const maplibregl = window.maplibregl;
+    const maplibregl = (window as WindowWithMapLibre).maplibregl;
     if (!maplibregl?.Map) return;
 
     let loaded = false;
@@ -134,8 +131,9 @@ export default function MapLibreMap({ showParking, studyArea }: { showParking: b
   useEffect(() => {
     if (!mapReady) return;
     const visibility = showParking ? "visible" : "none";
-    mapRef.current?.setLayoutProperty("osm-parking-areas", "visibility", visibility);
-    mapRef.current?.setLayoutProperty("osm-parking-pois", "visibility", visibility);
+    const map = mapRef.current;
+    if (map?.getLayer("osm-parking-areas")) map.setLayoutProperty("osm-parking-areas", "visibility", visibility);
+    if (map?.getLayer("osm-parking-pois")) map.setLayoutProperty("osm-parking-pois", "visibility", visibility);
   }, [mapReady, showParking]);
 
   function retryMap() {

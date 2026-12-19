@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import MapLibreMap from "./MapLibreMap";
 import styles from "./intelligence.module.css";
@@ -14,19 +14,11 @@ const layers: { key: LayerKey; label: string; color: string; available: boolean 
   { key: "wards", label: "Ward boundaries", color: "violet", available: false },
 ];
 
-const candidates = [
-  { id: "CAND-DEMO-001", name: "Candidate fixture A", area: "—", confidence: "Not assessed", status: "Awaiting source data", note: "Illustrative interface fixture. No real parcel geometry is connected." },
-  { id: "CAND-DEMO-002", name: "Candidate fixture B", area: "—", confidence: "Not assessed", status: "Awaiting source data", note: "This is a UI fixture only. It is not a real Nagpur land parcel." },
-  { id: "CAND-DEMO-003", name: "Candidate fixture C", area: "—", confidence: "Not assessed", status: "Awaiting source data", note: "No ownership, zoning or parking permission has been inferred." },
-];
-
 export default function IntelligencePage() {
   const [activeLayers, setActiveLayers] = useState<LayerKey[]>(["parking"]);
-  const [selectedId, setSelectedId] = useState(candidates[0].id);
   const [studyArea, setStudyArea] = useState("Nagpur · Citywide");
   const [activeNav, setActiveNav] = useState("Land Intelligence");
   const [sourcesOpen, setSourcesOpen] = useState(false);
-  const selected = useMemo(() => candidates.find((item) => item.id === selectedId) ?? candidates[0], [selectedId]);
 
   function toggleLayer(key: LayerKey) {
     setActiveLayers((current) => current.includes(key) ? current.filter((item) => item !== key) : [...current, key]);
@@ -52,6 +44,8 @@ export default function IntelligencePage() {
             </button>
           ))}
         </nav>
+        <div className={styles.navLabel}>PARTNERS</div>
+        <nav className={styles.navList} aria-label="Partner navigation"><Link href="/enterprise" className={styles.navActive}><span className={styles.navIcon}>↗</span>Enterprise</Link></nav>
         <div className={styles.navLabel}>MANAGEMENT</div>
         <nav className={styles.navList} aria-label="Management navigation">
           {["Facilities", "Review queue", "Reports"].map((item, index) => (
@@ -62,7 +56,7 @@ export default function IntelligencePage() {
         </nav>
         <div className={styles.sidebarBottom}>
           <div className={styles.connection}><span/> DATA CONNECTORS <b>NOT CONNECTED</b></div>
-          <div className={styles.profile}><div className={styles.avatar}>PA</div><div><strong>Project Admin</strong><small>Workspace owner</small></div><span>•••</span></div>
+          <div className={styles.profile}><div className={styles.avatar}>P</div><div><strong>Public preview</strong><small>No account connected</small></div></div>
         </div>
       </aside>
 
@@ -78,7 +72,7 @@ export default function IntelligencePage() {
             <div className={styles.headingActions}><button className={styles.secondaryButton} disabled title="Report export is planned for a later milestone">↗ Export report · Coming soon</button><button className={styles.primaryButton} disabled title="Study-area creation is not connected yet">＋ New study area · Coming soon</button></div>
           </div>
 
-          <div className={styles.notice}><span>ⓘ</span><div><strong>Street map connected · operational data still pending</strong><p>Parking markers are community-mapped OpenStreetMap records, not field-verified facilities. Candidate rows remain UI fixtures.</p></div><b>DEMO MODE</b></div>
+          <div className={styles.notice}><span>ⓘ</span><div><strong>Street map connected · operational data still pending</strong><p>Parking markers are community-mapped OpenStreetMap records, not field-verified facilities. No land-candidate, traffic, ward or demand datasets are connected.</p></div><b>READ ONLY</b></div>
 
           <div className={styles.metrics}>
             <article><div><span>OSM PARKING MAP LAYER</span><i>↗</i></div><strong>—</strong><small>OSM features · not field verified</small></article>
@@ -125,18 +119,14 @@ export default function IntelligencePage() {
           ) : null}
           <div className={styles.lowerGrid}>
             <section className={styles.candidatePanel} id="candidate-review">
-              <div className={styles.sectionHeader}><div><div className={styles.kicker}>AI-ASSISTED REVIEW</div><h2>Potential land candidates</h2><p>Review queue · illustrative records only</p></div><button type="button" disabled title="A full candidate queue is not connected yet">View all · Planned <span>↗</span></button></div>
-              <div className={styles.candidateTable}>
-                <div className={styles.tableHead}><span>CANDIDATE</span><span>AREA</span><span>MODEL CONFIDENCE</span><span>REVIEW STATUS</span></div>
-                {candidates.map((candidate) => <button key={candidate.id} className={selectedId === candidate.id ? styles.candidateSelected : ""} onClick={() => setSelectedId(candidate.id)}><span><b>{candidate.name}</b><small>{candidate.id}</small></span><span>{candidate.area}</span><span>{candidate.confidence}</span><span><i/> {candidate.status}</span></button>)}
-              </div>
+              <div className={styles.sectionHeader}><div><div className={styles.kicker}>AI-ASSISTED REVIEW</div><h2>Potential land candidates</h2><p>Candidate queue · awaiting authorised source data</p></div><span className={styles.fixtureTag}>NO RECORDS</span></div>
+              <div className={styles.emptyCandidate}><strong>No candidate records available</strong><p>Potential sites will appear only after licensed imagery, authoritative parcel boundaries and a documented suitability assessment are connected. A map appearance alone cannot establish vacancy, ownership, zoning or permission to operate parking.</p></div>
             </section>
             <aside className={styles.inspector}>
-              <div className={styles.panelTitle}><div><strong>Evidence inspector</strong><small>SELECTED RECORD</small></div><span className={styles.fixtureTag}>UI FIXTURE</span></div>
-              <div className={styles.inspectorBody}><div className={styles.recordId}>{selected.id}</div><h3>{selected.name}</h3><p>{selected.note}</p>
-                <div className={styles.evidenceRows}><div><span>Estimated area</span><b>{selected.area}</b></div><div><span>Model confidence</span><b>{selected.confidence}</b></div><div><span>Imagery source</span><b>Not connected</b></div><div><span>Field verification</span><b>Not started</b></div></div>
-                <div className={styles.permissionBlock}><strong>Permission checks</strong><div><span>Ownership / title</span><b>Unknown</b></div><div><span>Land-use / zoning</span><b>Unknown</b></div><div><span>Parking operation</span><b>Unknown</b></div></div>
-                <button className={styles.reviewButton} disabled>Field review actions · Coming later</button>
+              <div className={styles.panelTitle}><div><strong>Evidence inspector</strong><small>RECORD DETAILS</small></div><span className={styles.fixtureTag}>EMPTY</span></div>
+              <div className={styles.inspectorBody}><h3>Nothing selected</h3><p>The inspector will show source provenance, geometry, observation history, confidence and review decisions when an eligible record exists.</p>
+                <div className={styles.evidenceRows}><div><span>Imagery source</span><b>Not connected</b></div><div><span>Parcel authority</span><b>Not connected</b></div><div><span>Field verification</span><b>Not started</b></div></div>
+                <div className={styles.permissionBlock}><strong>Independent permission checks</strong><div><span>Ownership / title</span><b>Unknown</b></div><div><span>Land-use / zoning</span><b>Unknown</b></div><div><span>Parking operation</span><b>Unknown</b></div></div>
               </div>
             </aside>
           </div>
