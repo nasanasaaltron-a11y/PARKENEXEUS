@@ -10,7 +10,7 @@ The browser calls the same origin:
 - `GET /api/facilities?bbox=&locality=&limit=&includeDemo=true`
 - `GET /api/facilities/{id}`
 
-The handlers reuse the backend store and validators in `api/src/`. No external API base URL or CORS configuration is required for the deployed app. For the standalone API, see `docs/API_CONTRACT.md`.
+The handlers reuse the backend store and validators in `backend/src/`. No external API base URL or CORS configuration is required for the deployed app. For the standalone API, see `docs/API_CONTRACT.md`.
 
 ## UI states and behavior
 

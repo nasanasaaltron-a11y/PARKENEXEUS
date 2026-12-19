@@ -1,6 +1,6 @@
 # PARKENEXEUS — Setup and Run
 
-The backend API lives in `api/` and has **zero dependencies**: no `npm install` is needed
+The backend API lives in `backend/` and has **zero dependencies**: no `npm install` is needed
 or wanted.
 
 ## Prerequisites
@@ -11,14 +11,14 @@ or wanted.
 ## Layout
 
 ```
-api/package.json                 type: module; scripts: start, test
-api/src/server.js                HTTP entry point (PORT env, default 3000)
-api/src/app.js                   createApp({ store }) request handler
-api/src/store.js                 loads api/data/*.json, visibility + query logic
-api/src/validate.js              bbox / limit / locality / includeDemo parsing
-api/data/facilities.json         licensed real records; [] until a source is verified
-api/data/facilities.demo.json    synthetic demo fixtures (see docs/DEMO_FIXTURES.md)
-api/tests/api/*.test.js          node:test suite (no network)
+backend/package.json                 type: module; scripts: start, test
+backend/src/server.js                HTTP entry point (PORT env, default 3000)
+backend/src/app.js                   createApp({ store }) request handler
+backend/src/store.js                 loads backend/data/*.json, visibility + query logic
+backend/src/validate.js              bbox / limit / locality / includeDemo parsing
+backend/data/facilities.json         licensed real records; [] until a source is verified
+backend/data/facilities.demo.json    synthetic demo fixtures (see docs/DEMO_FIXTURES.md)
+backend/tests/api/*.test.js          node:test suite (no network)
 ```
 
 ## Run the API
@@ -26,7 +26,7 @@ api/tests/api/*.test.js          node:test suite (no network)
 From the repository root:
 
 ```powershell
-cd api
+cd backend
 npm start
 ```
 
@@ -53,7 +53,7 @@ PARKENEXEUS API listening on http://127.0.0.1:3001 (dataMode: demo)
 ## Run the tests
 
 ```powershell
-cd api
+cd backend
 npm test
 ```
 
@@ -151,4 +151,4 @@ whether a hidden record exists.
 - **Port already in use** (`EADDRINUSE`): run with `PORT=3001` (or any free port).
 - **`curl` behaves oddly in PowerShell**: use `curl.exe`.
 - **No facilities in the public list**: expected until a licensed, verified source is
-  loaded into `api/data/facilities.json`. Use `includeDemo=true` to see synthetic data.
+  loaded into `backend/data/facilities.json`. Use `includeDemo=true` to see synthetic data.

@@ -1,6 +1,6 @@
 # PARKENEXEUS — Data Model
 
-**STATUS: IMPLEMENTED (MVP).** The JSON store, normalization allowlist and visibility invariants are implemented in `api/src/store.js`. The latest API regression suite exercises these rules.
+**STATUS: IMPLEMENTED (MVP).** The JSON store, normalization allowlist and visibility invariants are implemented in `backend/src/store.js`. The latest API regression suite exercises these rules.
 
 ## Facility record
 
@@ -50,5 +50,5 @@ A `known` value without an integer `spacesFree` is downgraded to `unknown`. Neve
 
 ## Data files
 
-- `api/data/facilities.demo.json`: five synthetic fixtures for interface development; not real parking facilities.
-- `api/data/facilities.json`: intentionally `[]` until source terms, operator authorization and conditions are verified and recorded.
+- `backend/data/facilities.demo.json`: five synthetic fixtures for interface development; not real parking facilities.
+- `backend/data/facilities.json`: intentionally `[]` until source terms, operator authorization and conditions are verified and recorded.

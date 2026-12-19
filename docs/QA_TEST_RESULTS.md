@@ -28,6 +28,6 @@ The frontend commit `997cec8` separately passed Vercel production compilation, l
 ## Remaining unverified
 
 - Authenticated browser-level smoke test of the SSO-protected preview.
-- Live licensed-data ingestion; `api/data/facilities.json` is intentionally empty.
+- Live licensed-data ingestion; `backend/data/facilities.json` is intentionally empty.
 - Production deployment and production endpoint smoke test.
 - Frontend-specific independent reviewer pass. API adversarial QA is complete, but that does not replace UI review.

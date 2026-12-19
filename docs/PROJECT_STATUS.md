@@ -19,7 +19,7 @@
 ## Verification evidence
 
 - Vercel preview for frontend commit `997cec8`: **READY**; production compilation, lint/type validation and static route generation passed.
-- Latest branch commit `d94afba` adds independent QA and API hardening; latest Vercel build is running/awaiting final confirmation.
+- Latest branch commit `d94afba` adds independent QA and API hardening; latest Vercel build for `065d073` is **READY**.
 - Latest observed test result from the Vercel build: **59 tests, 59 pass, 0 fail, 0 skipped**.
 - Vercel preview requires SSO access; this session could not perform an authenticated browser/API smoke test.
 - PR #3 from `feature/mvp-foundation` to `main` is open and GitHub reports it clean/mergeable. It has not yet been merged in this status snapshot.
@@ -33,14 +33,14 @@
 
 ## Current verified state (lead orchestrator, Sprint 02 delivery)
 
-- **VERIFIED:** backend API under `api/` (zero dependencies) plus Next.js route handlers; independent QA (27 adversarial tests) and review APPROVE; combined suite 59 tests, 59 pass, 0 fail, 0 skipped.
+- **VERIFIED:** backend API under `backend/` (zero dependencies) plus Next.js route handlers; independent QA (27 adversarial tests) and review APPROVE; combined suite 59 tests, 59 pass, 0 fail, 0 skipped.
 - **VERIFIED:** six review findings fixed (locality length, strict bbox parsing, loopback binding, malformed target 400, known-without-number downgrade, test gaps).
-- **VERIFIED:** root `npm test` fixed in this commit — `node --test "api/tests/**/*.test.js"` works on Windows and POSIX (directory arguments fail on Windows/Node v24).
+- **VERIFIED:** root `npm test` fixed in this commit — `node --test "backend/tests/**/*.test.js"` works on Windows and POSIX (directory arguments fail on Windows/Node v24).
 - **VERIFIED:** `main` untouched at `f8b021f`; all work on `feature/mvp-foundation`.
 
 ## Release gates
 
-1. Confirm latest Vercel build for `d94afba` is READY and PR #3 remains clean.
+1. Vercel preview for `065d073` is READY; confirm PR #3 remains clean.
 2. Merge PR #3 to `main`.
 3. Promote to production only after merge and a production smoke test.
 4. Add real facilities only after documenting data-use rights, operator authorization, conditions and evidence for each record.

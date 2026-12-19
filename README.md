@@ -4,7 +4,7 @@ PARKENEXEUS is a verification-first parking discovery MVP. It provides a respons
 
 ## Current data status
 
-There are **no verified public parking facilities** in the repository yet. `api/data/facilities.json` intentionally remains empty until a data-use licence, operator authorization and facility conditions are evidenced. The synthetic records in `api/data/facilities.demo.json` are for interface demonstrations only and are clearly labelled `[DEMO DATA]`.
+There are **no verified public parking facilities** in the repository yet. `backend/data/facilities.json` intentionally remains empty until a data-use licence, operator authorization and facility conditions are evidenced. The synthetic records in `backend/data/facilities.demo.json` are for interface demonstrations only and are clearly labelled `[DEMO DATA]`.
 
 A map-like panel in the current MVP is a schematic UI illustration, not a geographic map or navigation service. No booking, payment, device geolocation or live occupancy feed is connected.
 
@@ -23,10 +23,10 @@ Open http://localhost:3000. The Next.js app exposes the read-only API at:
 - `GET /api/facilities?locality=<text>&limit=50&includeDemo=true`
 - `GET /api/facilities/<id>`
 
-The standalone API in `api/` can also be run independently:
+The standalone API in `backend/` can also be run independently:
 
 ```bash
-cd api
+cd backend
 PORT=3001 npm start
 npm test
 ```
@@ -37,7 +37,7 @@ npm test
 npm run lint
 npm run typecheck
 npm run build
-cd api && npm test
+cd backend && npm test
 ```
 
 ## Authorization rule

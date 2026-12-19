@@ -14,9 +14,9 @@ Status legend: `BLOCKED` | `IN PROGRESS` | `PENDING` | `DONE`. A task is `DONE` 
 
 | ID | Task | Owner | Evidence |
 |---|---|---|---|
-| D1 | Read-only API vertical slice | Backend | `api/src/**`; regression suite |
+| D1 | Read-only API vertical slice | Backend | `backend/src/**`; regression suite |
 | D2 | Authorization-first data filtering | Backend/QA | Hidden records excluded; demo records opt-in and labelled |
-| D3 | Independent adversarial API QA | Tester | `api/tests/qa/**`; QA report |
+| D3 | Independent adversarial API QA | Tester | `backend/tests/qa/**`; QA report |
 | D4 | Responsive discovery frontend | ChatGPT | `app/page.tsx`, `app/globals.css` |
 | D5 | Next.js API integration | ChatGPT | `app/api/**` |
 | D6 | Vercel build gate includes API tests | ChatGPT | `vercel-build` runs tests before `next build` |
@@ -28,7 +28,7 @@ Status legend: `BLOCKED` | `IN PROGRESS` | `PENDING` | `DONE`. A task is `DONE` 
 
 | ID | Task | Owner | Acceptance |
 |---|---|---|---|
-| Q1 | Latest Vercel build verification | ChatGPT | Build for `d94afba` READY with 59 tests and Next build passing |
+| Q1 | Latest Vercel build verification | ChatGPT | Vercel preview for `065d073` READY; 59 tests, Next build, lint and type validation pass |
 | Q2 | Browser/API smoke test on protected preview | Owner + ChatGPT | Confirm UI, health, demo listing and detail while authenticated |
 | R1 | Frontend-specific independent review | Reviewer | Review frontend and API route integration; record findings |
 

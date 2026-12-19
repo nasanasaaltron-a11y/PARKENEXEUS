@@ -7,7 +7,7 @@
 - Deployed app routes: `/api/health`, `/api/facilities`, `/api/facilities/{id}`.
 - Standalone API routes: `/health`, `/facilities`, `/facilities/{id}`.
 - Local Next.js app: `http://localhost:3000`; integrated API is same-origin.
-- Standalone API: `cd api && PORT=3001 npm start` (default port 3000).
+- Standalone API: `cd backend && PORT=3001 npm start` (default port 3000).
 - Read-only API. No authentication in the MVP. No personal data is collected or stored.
 - Timestamps are ISO 8601 UTC strings. Errors use `{ "error": { "code": string, "message": string } }`.
 
@@ -18,7 +18,7 @@ A facility appears in public discovery only if `verification.state === "verified
 - Demo records appear only with literal `includeDemo=true`, carry `isDemo: true`, and are prefixed `[DEMO DATA]`.
 - Unverified records are excluded from lists and detail; their 404 is indistinguishable from an unknown ID.
 - A location existing is never presented as legally available parking.
-- `api/data/facilities.json` intentionally remains empty until source-use rights, operator authorization and conditions have recorded evidence.
+- `backend/data/facilities.json` intentionally remains empty until source-use rights, operator authorization and conditions have recorded evidence.
 
 ## Endpoints
 
