@@ -1,0 +1,125 @@
+name: PostGIS migration validation
+
+on:
+  pull_request:
+    paths:
+      - "backend/migrations/**"
+      - ".github/workflows/postgis-migration.yml"
+  push:
+    branches:
+      - "test/postgis-migration-ci"
+    paths:
+      - "backend/migrations/**"
+      - ".github/workflows/postgis-migration.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-postgis-migration:
+    runs-on: ubuntu-latest
+    container:
+      image: postgis/postgis:16-3.4
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_DB: parkenexeus_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        options: >-
+          --health-cmd "pg_isready -U postgres -d parkenexeus_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      PGHOST: postgres
+      PGPORT: 5432
+      PGDATABASE: parkenexeus_test
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Apply migration to disposable PostGIS
+        run: psql -v ON_ERROR_STOP=1 -f backend/migrations/001_initial_postgis.sql
+
+      - name: Verify extensions, tables, and spatial indexes
+        run: |
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          DECLARE
+            expected_tables text[] := ARRAY[
+              'data_sources', 'study_areas', 'road_segments',
+              'parking_facilities', 'land_parcels', 'land_candidates',
+              'observations', 'candidate_reviews', 'audit_events'
+            ];
+            table_name text;
+          BEGIN
+            IF NOT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'postgis') THEN
+              RAISE EXCEPTION 'PostGIS extension was not installed';
+            END IF;
+            IF NOT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'pgcrypto') THEN
+              RAISE EXCEPTION 'pgcrypto extension was not installed';
+            END IF;
+            FOREACH table_name IN ARRAY expected_tables LOOP
+              IF to_regclass('public.' || table_name) IS NULL THEN
+                RAISE EXCEPTION 'Missing expected table: %', table_name;
+              END IF;
+            END LOOP;
+            IF NOT EXISTS (
+              SELECT 1 FROM pg_indexes
+              WHERE schemaname = 'public'
+                AND indexname = 'parking_facilities_geometry_gix'
+            ) THEN
+              RAISE EXCEPTION 'Missing parking facility GiST index';
+            END IF;
+          END $$;
+          SQL
+
+      - name: Verify authorization and aggregate-only constraints fail closed
+        run: |
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          INSERT INTO data_sources (provider_name, dataset_name, permitted_use)
+          VALUES ('CI fixture', 'constraint test', 'internal test only');
+
+          DO $$
+          DECLARE
+            source_uuid uuid;
+          BEGIN
+            SELECT id INTO source_uuid
+            FROM data_sources
+            WHERE provider_name = 'CI fixture'
+            LIMIT 1;
+
+            BEGIN
+              INSERT INTO parking_facilities (
+                source_id, facility_type, geometry,
+                verification_status, source_right_verified,
+                operator_authorized, conditions_verified,
+                evidence, last_verified_at
+              ) VALUES (
+                source_uuid, 'surface',
+                ST_GeomFromText('POINT(79.0882 21.1458)', 4326),
+                'verified', false, false, false, '[]'::jsonb, now()
+              );
+              RAISE EXCEPTION 'Unsafe verified facility insert unexpectedly succeeded';
+            EXCEPTION WHEN check_violation THEN
+              NULL;
+            END;
+
+            BEGIN
+              INSERT INTO observations (
+                source_id, subject_type, observation_type,
+                observed_at, aggregate_only
+              ) VALUES (
+                source_uuid, 'road_segment', 'vehicle_count',
+                now(), false
+              );
+              RAISE EXCEPTION 'Non-aggregate observation unexpectedly succeeded';
+            EXCEPTION WHEN check_violation THEN
+              NULL;
+            END;
+          END $$;
+          SQL
