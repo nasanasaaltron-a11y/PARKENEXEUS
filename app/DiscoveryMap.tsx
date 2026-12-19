@@ -220,7 +220,7 @@ export default function DiscoveryMap({
           setStatus("Map library could not be downloaded. Check the connection and retry.");
         }}
       />
-      <div ref={containerRef} className="discovery-map-canvas" aria-label="Interactive OpenStreetMap-based map centred on Nagpur" />
+      <div ref={containerRef} className="discovery-map-canvas" role="region" aria-label="Interactive OpenStreetMap-based map centred on Nagpur" />
       {!mapReady && !mapFailed && <div className="discovery-map-loading" role="status"><span className="maplibre-spinner" />{status}</div>}
       {mapFailed && (
         <div className="discovery-map-error" role="alert">

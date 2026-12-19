@@ -1,7 +1,7 @@
 # PARKENEXEUS — Task Register
 
 **Target:** finish the product build first; production deployment later.
-**Integration branch:** `fix/intelligence-tsx-and-frontend-polish`
+**Integration branch:** `fix/intelligence-tsx-and-frontend-polish` (accessibility hardening staged on `qa/accessibility-browser-hardening`)
 **Production main:** intentionally unchanged.
 
 ## Delivered
@@ -17,6 +17,7 @@
 | PostGIS foundation | Nine-table schema, geometry indexes, provenance, review and audit foundations | `backend/migrations/001_initial_postgis.sql` |
 | Migration CI | PostgreSQL 16 + PostGIS 3.4 disposable DB; extension/table/index and fail-closed constraint checks | `.github/workflows/postgis-migration.yml` |
 | Import validation | Batch validator for structure, provenance, evidence, duplicate IDs, staged/unverified and demo records | `backend/src/ingest/validate-facility-import.js` |
+| Accessibility baseline | Skip navigation, keyboard focus visibility, reduced-motion support, semantic map regions, pressed states and alert announcements | `docs/ACCESSIBILITY_QA.md` |
 | Backend regression suite | 68 passed, 0 failed, 0 skipped | GitHub Actions / Vercel preview |
 | Preview smoke | Discover, Intelligence, Enterprise and API endpoints all HTTP 200 | PR #14 Vercel preview |
 
@@ -24,7 +25,7 @@
 
 | Priority | Work item | Status | Gate |
 |---|---|---|---|
-| P0 | Independent frontend accessibility and browser review | Pending | Authenticated preview/browser QA |
+| P0 | Independent frontend accessibility and browser review | Code-level baseline delivered; manual browser/screen-reader QA pending | Authenticated preview/browser QA |
 | P0 | Select and provision persistent PostGIS provider | Blocked | Owner approval, budget and credentials |
 | P0 | Server-side authentication and organisation roles | Blocked | Auth provider choice and security design |
 | P1 | Protected operator submission endpoint and evidence storage | Blocked | Auth/RBAC, storage and partner policy |

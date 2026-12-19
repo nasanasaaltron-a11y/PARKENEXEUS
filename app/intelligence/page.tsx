@@ -25,7 +25,7 @@ export default function IntelligencePage() {
   }
 
   return (
-    <main className={styles.shell}>
+    <main className={styles.shell} id="main-content" tabIndex={-1}>
       <aside className={styles.sidebar}>
         <Link className={styles.brand} href="/"><span className={styles.brandMark}>P</span><span>PARKEN<span>EXEUS</span></span></Link>
         <div className={styles.workspaceLabel}>WORKSPACE <span>01</span></div>
