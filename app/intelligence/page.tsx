@@ -25,6 +25,7 @@ export default function IntelligencePage() {
   const [selectedId, setSelectedId] = useState(candidates[0].id);
   const [studyArea, setStudyArea] = useState("Nagpur · Citywide");
   const [activeNav, setActiveNav] = useState("Land Intelligence");
+  const [sourcesOpen, setSourcesOpen] = useState(false);
   const selected = useMemo(() => candidates.find((item) => item.id === selectedId) ?? candidates[0], [selectedId]);
 
   function toggleLayer(key: LayerKey) {
@@ -53,9 +54,9 @@ export default function IntelligencePage() {
         </nav>
         <div className={styles.navLabel}>MANAGEMENT</div>
         <nav className={styles.navList} aria-label="Management navigation">
-          {["Facilities", "Data sources", "Review queue", "Reports"].map((item, index) => (
+          {["Facilities", "Review queue", "Reports"].map((item, index) => (
             <button key={item} type="button" disabled title="This workspace module is planned but not implemented yet" aria-label={item + ", planned"}>
-              <span className={styles.navIcon}>{["▤", "◉", "☷", "↗"][index]}</span>{item}<i>PLANNED</i>
+              <span className={styles.navIcon}>{["▤", "☷", "↗"][index]}</span>{item}<i>PLANNED</i>
             </button>
           ))}
         </nav>
@@ -105,10 +106,21 @@ export default function IntelligencePage() {
               {layers.map((layer) => <label className={styles.layerRow} key={layer.key}><span className={styles.layerSwatch + " " + styles[layer.color]}/><span>{layer.label}{!layer.available && <small className={styles.layerPending}>SOURCE PENDING</small>}</span><input type="checkbox" checked={activeLayers.includes(layer.key)} disabled={!layer.available} onChange={() => toggleLayer(layer.key)}/><i className={!layer.available ? styles.layerDisabled : ""}/></label>)}
               <div className={styles.layerDivider}/>
               <div className={styles.sourceStatus}><span className={styles.warningIcon}>!</span><div><strong>Imagery & parcel sources pending</strong><p>Basemap is live. Satellite imagery, official parcels and municipal boundaries still need authorized sources.</p></div></div>
-              <button className={styles.manageSources} disabled title="Source management is not connected yet">Data-source management · Planned <span>↗</span></button>
+              <button className={styles.manageSources} type="button" aria-expanded={sourcesOpen} aria-controls="source-catalogue" onClick={() => setSourcesOpen((open) => !open)}>{sourcesOpen ? "Hide" : "View"} data-source catalogue <span>{sourcesOpen ? "−" : "+"}</span></button>
             </aside>
           </div>
 
+          {sourcesOpen && <section className={styles.sourceCatalogue} id="source-catalogue" aria-label="Data source evaluation catalogue">
+            <div className={styles.sourceCatalogueHeader}><div><strong>Data source catalogue</strong><p>Provider evaluation only. No external data feeds are connected.</p></div><span>6 PROVIDERS</span></div>
+            <div className={styles.sourceCatalogueGrid}>
+              <article><div><strong>OpenStreetMap</strong><span className={styles.sourceStatusMapped}>MAPPED BASE DATA</span></div><p>Community road and parking features. Not field verified.</p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">Data licence & attribution ↗</a></article>
+              <article><div><strong>OpenFreeMap</strong><span className={styles.sourceStatusMapped}>BASEMAP PREVIEW</span></div><p>Vector basemap tiles used by this preview. Public service has no production SLA.</p><a href="https://openfreemap.org/" target="_blank" rel="noreferrer">Provider terms ↗</a></article>
+              <article><strong>ISRO Bhuvan</strong><span className={styles.sourceStatusPending}>EVALUATION</span><p>Potential thematic maps and land-use context. Dataset terms need review.</p><a href="https://bhuvan.nrsc.gov.in/" target="_blank" rel="noreferrer">Official portal ↗</a></article>
+              <article><strong>ISRO Bhoonidhi</strong><span className={styles.sourceStatusPending}>EVALUATION</span><p>Satellite imagery discovery. Scene access and reuse rights need confirmation.</p><a href="https://bhoonidhi.nrsc.gov.in/" target="_blank" rel="noreferrer">Official portal ↗</a></article>
+              <article><strong>NMC / planning records</strong><span className={styles.sourceStatusPending}>REQUEST REQUIRED</span><p>Authoritative ward, parcel, zoning and public-asset records.</p><span className={styles.sourceNoLink}>No authorised feed connected</span></article>
+              <article><strong>Traffic Police / operators</strong><span className={styles.sourceStatusPending}>PARTNERSHIP REQUIRED</span><p>Aggregated congestion, restrictions, facility capacity and occupancy.</p><span className={styles.sourceNoLink}>No authorised feed connected</span></article>
+            </div>
+          </section>
           <div className={styles.lowerGrid}>
             <section className={styles.candidatePanel} id="candidate-review">
               <div className={styles.sectionHeader}><div><div className={styles.kicker}>AI-ASSISTED REVIEW</div><h2>Potential land candidates</h2><p>Review queue · illustrative records only</p></div><button type="button" disabled title="A full candidate queue is not connected yet">View all · Planned <span>↗</span></button></div>
