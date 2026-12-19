@@ -31,6 +31,13 @@
 - The original independent code review covers the API-only delivery; frontend files have compile/lint/type validation but not a separate human browser review.
 - No production deployment has been made.
 
+## Current verified state (lead orchestrator, Sprint 02 delivery)
+
+- **VERIFIED:** backend API under `api/` (zero dependencies) plus Next.js route handlers; independent QA (27 adversarial tests) and review APPROVE; combined suite 59 tests, 59 pass, 0 fail, 0 skipped.
+- **VERIFIED:** six review findings fixed (locality length, strict bbox parsing, loopback binding, malformed target 400, known-without-number downgrade, test gaps).
+- **VERIFIED:** root `npm test` fixed in this commit — `node --test "api/tests/**/*.test.js"` works on Windows and POSIX (directory arguments fail on Windows/Node v24).
+- **VERIFIED:** `main` untouched at `f8b021f`; all work on `feature/mvp-foundation`.
+
 ## Release gates
 
 1. Confirm latest Vercel build for `d94afba` is READY and PR #3 remains clean.
