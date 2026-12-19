@@ -5,7 +5,8 @@ No server code exists yet: the five implementation agents could not run (free us
 
 ## Conventions
 
-- Base URL (local): `http://localhost:3000`
+- Base URL (local): `http://localhost:${PORT}` with `PORT` default `3000`
+- Port note: the ChatGPT-owned Next.js dev server also defaults to `3000`; when running both, start the API with `PORT=3001` and set the frontend `NEXT_PUBLIC_API_BASE_URL=http://localhost:3001` (see docs/FRONTEND_INTEGRATION.md)
 - Content type: `application/json; charset=utf-8`
 - Read-only API. No authentication in the MVP. No personal data is collected or stored.
 - All timestamps are ISO 8601 UTC strings.
