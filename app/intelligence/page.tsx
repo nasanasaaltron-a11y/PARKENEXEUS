@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import styles from "./intelligence.module.css";
 
 type LayerKey = "parking" | "candidates" | "shortage" | "traffic" | "wards";
@@ -32,7 +33,7 @@ export default function IntelligencePage() {
   return (
     <main className={styles.shell}>
       <aside className={styles.sidebar}>
-        <a className={styles.brand} href="/"><span className={styles.brandMark}>P</span><span>PARKEN<span>EXEUS</span></span></a>
+        <Link className={styles.brand} href="/"><span className={styles.brandMark}>P</span><span>PARKEN<span>EXEUS</span></span></Link>
         <div className={styles.workspaceLabel}>WORKSPACE <span>01</span></div>
         <div className={styles.cityCard}><span className={styles.cityGlyph}>⌖</span><div><strong>Nagpur Region</strong><small>MAHARASHTRA, INDIA</small></div><span className={styles.chevron}>⌄</span></div>
         <div className={styles.navLabel}>PLATFORM</div>
