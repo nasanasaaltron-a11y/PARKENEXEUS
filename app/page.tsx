@@ -90,9 +90,29 @@ export default function Home() {
   const active = filtered.find(item=>item.id===selected) ?? filtered[0] ?? null;
 
   return <main className="app-shell">
-    <header className="topbar">
+    <aside className="sidebar" aria-label="Main navigation">
       <Link className="brand" href="/" aria-label="PARKENEXEUS home"><span className="brand-symbol">P</span><span>PARKEN<span className="brand-muted">EXEUS</span></span></Link>
-      <nav className="top-nav"><a className="nav-active" href="#discover">Discover</a><a href="#how-it-works">How it works</a><a href="mailto:hello@parkenexeus.in">For operators ↗</a></nav>
+      <div className="nav-section">
+        <div className="nav-label">PLATFORM</div>
+        <nav className="nav-list" aria-label="Platform navigation">
+          <a className="nav-item nav-active" href="#discover" aria-current="page"><span className="nav-icon">⌖</span>Discover</a>
+          <a className="nav-item" href="/intelligence"><span className="nav-icon">◇</span>Intelligence</a>
+        </nav>
+      </div>
+      <div className="nav-section">
+        <div className="nav-label">INFORMATION</div>
+        <nav className="nav-list" aria-label="Information navigation">
+          <a className="nav-item" href="#how-it-works"><span className="nav-icon">?</span>How it works</a>
+          <a className="nav-item" href="mailto:hello@parkenexeus.in"><span className="nav-icon">✉</span>For operators</a>
+        </nav>
+      </div>
+      <div className="nav-status">
+        <span className={health?.status==="ok"?"status-dot":"status-dot offline"}></span>
+        <span style={{fontSize:"10px",color:"#6c7770"}}>{health?.status==="ok"?"System online":"Connecting"}</span>
+      </div>
+    </aside>
+    <header className="topbar">
+      <nav className="top-nav"><a className="nav-active" href="#discover">Discover</a><a href="/intelligence">Intelligence ↗</a><a href="#how-it-works">How it works</a><a href="mailto:hello@parkenexeus.in">For operators ↗</a></nav>
       <div className="top-status"><span className={health?.status==="ok"?"status-dot":"status-dot offline"}/>{health?.status==="ok"?"SYSTEM ONLINE":"CONNECTING"}</div>
     </header>
 

@@ -3,23 +3,33 @@
 import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
 
-type MapInstance = {
-  on(event: string, callback: (event?: { error?: Error }) => void): void;
-  addControl(control: unknown, position?: string): void;
-  addLayer(layer: Record<string, unknown>): void;
-  setLayoutProperty(layer: string, property: string, value: string): void;
-  flyTo(options: Record<string, unknown>): void;
-  remove(): void;
+type MapLibreMapInstance = {
+  on: (event: string, callback: (event?: { error?: Error }) => void) => void;
+  addControl: (control: unknown, position?: string) => void;
+  addLayer: (layer: Record<string, unknown>) => void;
+  getSource: (id: string) => unknown;
+  setLayoutProperty: (layer: string, property: string, value: string) => void;
+  flyTo: (options: Record<string, unknown>) => void;
+  remove: () => void;
 };
-type MapLibreGlobal = {
-  Map: new (options: Record<string, unknown>) => MapInstance;
-  NavigationControl: new () => unknown;
-};
-declare global { interface Window { maplibregl?: MapLibreGlobal } }
+
+type MapLibreMapConstructor = new (options: Record<string, unknown>) => MapLibreMapInstance;
+type MapLibreNavigationControl = new () => unknown;
+
+interface MapLibreGlobal {
+  Map?: MapLibreMapConstructor;
+  NavigationControl?: MapLibreNavigationControl;
+}
+
+declare global {
+  interface Window {
+    maplibregl?: MapLibreGlobal;
+  }
+}
 
 export default function MapLibreMap({ showParking, studyArea }: { showParking: boolean; studyArea: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const mapRef = useRef<MapInstance | null>(null);
+  const mapRef = useRef<MapLibreMapInstance | null>(null);
   const [libraryReady, setLibraryReady] = useState(false);
   const [mapReady, setMapReady] = useState(false);
   const [mapFailed, setMapFailed] = useState(false);
@@ -27,10 +37,12 @@ export default function MapLibreMap({ showParking, studyArea }: { showParking: b
   const [status, setStatus] = useState("Loading Nagpur street map…");
 
   useEffect(() => {
-    if (!libraryReady || !containerRef.current || mapRef.current || !window.maplibregl) return;
+    if (!libraryReady || !containerRef.current || mapRef.current) return;
+    const maplibregl = window.maplibregl;
+    if (!maplibregl?.Map) return;
 
     let loaded = false;
-    const map = new window.maplibregl.Map({
+    const map = new maplibregl.Map({
       container: containerRef.current,
       style: "https://tiles.openfreemap.org/styles/positron",
       center: [79.0882, 21.1458],
@@ -38,9 +50,11 @@ export default function MapLibreMap({ showParking, studyArea }: { showParking: b
       minZoom: 9,
       maxZoom: 19,
       attributionControl: true,
-    });
+    } as Record<string, unknown>);
     mapRef.current = map;
-    map.addControl(new window.maplibregl.NavigationControl(), "top-right");
+    if (maplibregl.NavigationControl) {
+      map.addControl(new maplibregl.NavigationControl(), "top-right");
+    }
 
     const failureTimer = window.setTimeout(() => {
       if (!loaded) {
@@ -51,32 +65,36 @@ export default function MapLibreMap({ showParking, studyArea }: { showParking: b
 
     map.on("load", () => {
       try {
-        map.addLayer({
-          id: "osm-parking-areas",
-          type: "fill",
-          source: "openmaptiles",
-          "source-layer": "landuse",
-          filter: ["==", ["get", "class"], "parking"],
-          paint: { "fill-color": "#a7c36b", "fill-opacity": 0.36, "fill-outline-color": "#66854a" },
-        });
-        map.addLayer({
-          id: "osm-parking-pois",
-          type: "circle",
-          source: "openmaptiles",
-          "source-layer": "poi",
-          filter: ["==", ["get", "class"], "parking"],
-          paint: {
-            "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 3, 15, 7],
-            "circle-color": "#315940",
-            "circle-stroke-color": "#ffffff",
-            "circle-stroke-width": 1.5,
-          },
-        });
+        if (map.getSource("openmaptiles")) {
+          map.addLayer({
+            id: "osm-parking-areas",
+            type: "fill",
+            source: "openmaptiles",
+            "source-layer": "landuse",
+            filter: ["==", ["get", "class"], "parking"],
+            paint: { "fill-color": "#a7c36b", "fill-opacity": 0.36, "fill-outline-color": "#66854a" },
+          });
+          map.addLayer({
+            id: "osm-parking-pois",
+            type: "circle",
+            source: "openmaptiles",
+            "source-layer": "poi",
+            filter: ["==", ["get", "class"], "parking"],
+            paint: {
+              "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 3, 15, 7],
+              "circle-color": "#315940",
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-width": 1.5,
+            },
+          });
+        }
         loaded = true;
         window.clearTimeout(failureTimer);
         setMapFailed(false);
         setMapReady(true);
-        setStatus("OpenStreetMap features · community mapped, not field verified");
+        setStatus(map.getSource("openmaptiles")
+          ? "OpenStreetMap features · community mapped, not field verified"
+          : "Basemap loaded · parking overlays not available in this style");
       } catch {
         window.clearTimeout(failureTimer);
         setMapFailed(true);
@@ -84,7 +102,7 @@ export default function MapLibreMap({ showParking, studyArea }: { showParking: b
       }
     });
 
-    map.on("error", (event) => {
+    map.on("error", (event?: { error?: Error }) => {
       if (!loaded && event?.error) {
         window.clearTimeout(failureTimer);
         setMapFailed(true);
@@ -106,7 +124,11 @@ export default function MapLibreMap({ showParking, studyArea }: { showParking: b
       "Sitabuldi · Pilot proposal": [79.0785, 21.1458],
       "Itwari · Pilot proposal": [79.1045, 21.1535],
     };
-    mapRef.current?.flyTo({ center: centers[studyArea] ?? centers["Nagpur · Citywide"], zoom: studyArea === "Nagpur · Citywide" ? 11.4 : 14.2, essential: true });
+    mapRef.current?.flyTo({
+      center: centers[studyArea] ?? centers["Nagpur · Citywide"],
+      zoom: studyArea === "Nagpur · Citywide" ? 11.4 : 14.2,
+      essential: true,
+    } as Record<string, unknown>);
   }, [mapReady, studyArea]);
 
   useEffect(() => {
@@ -124,7 +146,7 @@ export default function MapLibreMap({ showParking, studyArea }: { showParking: b
   }
 
   function focusNagpur() {
-    mapRef.current?.flyTo({ center: [79.0882, 21.1458], zoom: 11.4, essential: true });
+    mapRef.current?.flyTo({ center: [79.0882, 21.1458], zoom: 11.4, essential: true } as Record<string, unknown>);
   }
 
   return (
