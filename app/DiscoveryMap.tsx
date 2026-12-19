@@ -151,7 +151,9 @@ export default function DiscoveryMap({
   }, [libraryReady, retryCount]);
 
   useEffect(() => {
-    if (!mapReady || !mapRef.current || !(window as WindowWithMapLibre).maplibregl?.Marker) return;
+    const map = mapRef.current;
+    const Marker = (window as WindowWithMapLibre).maplibregl?.Marker;
+    if (!mapReady || !map || !Marker) return;
 
     markersRef.current.forEach((marker) => marker.remove());
     markersRef.current = [];
@@ -173,9 +175,9 @@ export default function DiscoveryMap({
       element.title = facility.displayName;
       element.addEventListener("click", () => onSelect(facility.id));
 
-      const marker = new (window as WindowWithMapLibre).maplibregl.Marker({ element, anchor: "bottom" })
+      const marker = new Marker({ element, anchor: "bottom" })
         .setLngLat([facility.longitude, facility.latitude])
-        .addTo(mapRef.current);
+        .addTo(map);
       markersRef.current.push(marker);
     }
   }, [items, mapReady, onSelect, selectedId]);
