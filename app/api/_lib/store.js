@@ -1,6 +1,5 @@
-import { loadStore } from "../../../api/src/store.js";
+import { loadStore } from "../../../backend/src/store.js";
 
-// One immutable in-memory snapshot per server process. The source files contain
-// no public licensed records yet; synthetic records are opt-in only.
+// One immutable in-memory snapshot per server process. Synthetic records are opt-in.
 const store = loadStore();
 export { store };

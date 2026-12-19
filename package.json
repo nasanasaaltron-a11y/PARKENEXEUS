@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --test \"api/tests/**/*.test.js\""
+    "test": "node --test \"backend/tests/**/*.test.js\""
   },
   "dependencies": {
     "next": "15.5.9",

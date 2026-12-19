@@ -1,5 +1,5 @@
 import { store } from "../_lib/store.js";
-import { parseBbox, parseIncludeDemo, parseLimit, parseLocality } from "../../../api/src/validate.js";
+import { parseBbox, parseIncludeDemo, parseLimit, parseLocality } from "../../../backend/src/validate.js";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
