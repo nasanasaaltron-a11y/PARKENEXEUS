@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { startTestServer, requestJson } from './helpers.js';
+import { createFixtureStore, demoRecord, requestJson, startTestServer, verifiedRecord } from './helpers.js';
 
 test('GET /health returns 200 with the required fields', async (t) => {
   const baseUrl = await startTestServer(t);
@@ -20,4 +20,20 @@ test('GET /health returns 200 with the required fields', async (t) => {
   assert.equal(body.version, '0.1.0');
   assert.ok(!Number.isNaN(Date.parse(body.timestamp)), 'timestamp must be ISO 8601');
   assert.ok(['demo', 'licensed'].includes(body.dataMode));
+});
+
+test('dataMode is licensed with a verified licensed record and demo otherwise', async (t) => {
+  const licensedUrl = await startTestServer(
+    t,
+    createFixtureStore({ facilities: [verifiedRecord()] }),
+  );
+  const licensed = await requestJson(licensedUrl, '/health');
+  assert.equal(licensed.body.dataMode, 'licensed');
+
+  const demoUrl = await startTestServer(
+    t,
+    createFixtureStore({ facilities: [], demoFacilities: [demoRecord()] }),
+  );
+  const demo = await requestJson(demoUrl, '/health');
+  assert.equal(demo.body.dataMode, 'demo');
 });

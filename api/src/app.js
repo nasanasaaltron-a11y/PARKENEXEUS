@@ -84,6 +84,16 @@ function handleFacilityDetail(res, rawId, store) {
   sendJson(res, 200, facility);
 }
 
+function parseRequestUrl(rawUrl) {
+  try {
+    return new URL(rawUrl ?? '/', 'http://localhost');
+  } catch {
+    // Node's HTTP parser accepts absolute-form targets that `URL` rejects
+    // (e.g. `GET http://[ HTTP/1.1`); that is a client error, not a server one.
+    return null;
+  }
+}
+
 function dispatch(req, res, store) {
   if (req.method === 'OPTIONS') {
     res.writeHead(204);
@@ -96,7 +106,11 @@ function dispatch(req, res, store) {
     return;
   }
 
-  const url = new URL(req.url ?? '/', 'http://localhost');
+  const url = parseRequestUrl(req.url);
+  if (url === null) {
+    sendError(res, 400, 'INVALID_REQUEST', 'Malformed request target');
+    return;
+  }
   const { pathname } = url;
 
   if (pathname === '/health') {

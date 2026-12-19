@@ -1,6 +1,6 @@
 # PARKENEXEUS — Data Model
 
-**STATUS: PROPOSED MODEL (CTO-fixed contract) — not yet implemented.** No backend exists yet (agents blocked by free usage limit). This defines the record shape for the API contract and future implementation.
+**STATUS: IMPLEMENTED under `api/` (commit `69bda44`) with independent QA and review; see `docs/QA_TEST_RESULTS.md` and `docs/CODE_REVIEW.md`.** This defines the record shape enforced by the API and consumed by the frontend.
 
 ## Facility record
 

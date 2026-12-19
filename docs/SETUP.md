@@ -30,11 +30,13 @@ cd api
 npm start
 ```
 
-Default port is `3000`. The Next.js dev server also uses `3000`, so when running both:
+Default port is `3000` and the default bind address is `127.0.0.1` (loopback only). Override
+with `PORT` and `HOST`:
 
 ```powershell
 # PowerShell
 $env:PORT=3001; npm start
+$env:HOST='0.0.0.0'; npm start   # only if you deliberately want all interfaces
 ```
 
 ```bash
@@ -42,10 +44,10 @@ $env:PORT=3001; npm start
 PORT=3001 npm start
 ```
 
-Expected startup line:
+Expected startup line (the effective URL is logged):
 
 ```text
-PARKENEXEUS API listening on http://localhost:3001 (dataMode: demo)
+PARKENEXEUS API listening on http://127.0.0.1:3001 (dataMode: demo)
 ```
 
 ## Run the tests
@@ -134,7 +136,9 @@ whether a hidden record exists.
 
 ### Error behavior
 
-- `400` `INVALID_BBOX` / `INVALID_LIMIT` for malformed query parameters.
+- `400` `INVALID_BBOX` / `INVALID_LIMIT` / `INVALID_LOCALITY` for malformed query parameters
+  (locality is capped at 100 characters).
+- `400` `INVALID_REQUEST` for a malformed request target.
 - `404` `NOT_FOUND` for unknown routes or facility ids.
 - `405` `METHOD_NOT_ALLOWED` for any method other than `GET` (and `OPTIONS`).
 - `500` `INTERNAL` for unexpected server errors; no stack traces or internal paths leak.

@@ -101,12 +101,16 @@ function normalizeVerification(verification) {
 
 function normalizeAvailability(availability) {
   const raw = isRecord(availability) ? availability : {};
-  const state = AVAILABILITY_STATES.has(raw.state) ? raw.state : 'unknown';
+  let state = AVAILABILITY_STATES.has(raw.state) ? raw.state : 'unknown';
+  const spacesFree = asNullableInteger(raw.spacesFree);
+  // `known` without a usable number is a data error: downgrade rather than
+  // ever exposing a "known" state with a null count.
+  if (state === 'known' && spacesFree === null) state = 'unknown';
   return {
     state,
     // Only a `known` observation may expose a free-space count.
     // `stale`/`unknown` never carry a number as if it were current.
-    spacesFree: state === 'known' ? asNullableInteger(raw.spacesFree) : null,
+    spacesFree: state === 'known' ? spacesFree : null,
     spacesTotal: asNullableInteger(raw.spacesTotal),
     source: asNullableString(raw.source),
     observedAt: asNullableString(raw.observedAt),

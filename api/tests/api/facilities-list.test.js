@@ -268,6 +268,51 @@ test('locality matches case-insensitively and limit caps items but not meta.tota
   assert.equal(emptyLocality.body.items.length, 2);
 });
 
+test('a verified-state record flagged isDemo is never public', async (t) => {
+  const store = createStore({
+    facilities: [verifiedRecord({ id: 'fac_verified_but_demo', isDemo: true })],
+  });
+  const baseUrl = await startTestServer(t, store);
+
+  const { response, body } = await requestJson(baseUrl, '/facilities');
+  assert.equal(response.status, 200);
+  assert.deepEqual(body.items, []);
+});
+
+test('known availability without an integer spacesFree is downgraded to unknown', async (t) => {
+  const observedAt = '2026-12-19T13:45:00.000Z';
+  const knownRecord = (id, spacesFree) =>
+    demoRecord({
+      id,
+      availability: {
+        state: 'known',
+        spacesFree,
+        spacesTotal: 10,
+        source: 'Sensor',
+        observedAt,
+      },
+    });
+  const store = createStore({
+    demoFacilities: [
+      knownRecord('fac_demo_known_null', null),
+      knownRecord('fac_demo_known_float', 1.5),
+      knownRecord('fac_demo_known_string', '7'),
+      knownRecord('fac_demo_known_valid', 0),
+    ],
+  });
+  const baseUrl = await startTestServer(t, store);
+
+  const { body } = await requestJson(baseUrl, '/facilities?includeDemo=true');
+  const byId = new Map(body.items.map((item) => [item.id, item]));
+
+  for (const id of ['fac_demo_known_null', 'fac_demo_known_float', 'fac_demo_known_string']) {
+    assert.equal(byId.get(id).availability.state, 'unknown', id);
+    assert.equal(byId.get(id).availability.spacesFree, null, id);
+  }
+  assert.equal(byId.get('fac_demo_known_valid').availability.state, 'known');
+  assert.equal(byId.get('fac_demo_known_valid').availability.spacesFree, 0);
+});
+
 test('demo records always get the [DEMO DATA] label even if the file omits it', async (t) => {
   const store = createStore({
     demoFacilities: [demoRecord({ id: 'fac_demo_unlabelled', displayName: 'Unprefixed synthetic lot' })],

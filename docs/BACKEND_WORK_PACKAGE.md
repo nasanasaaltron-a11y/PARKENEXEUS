@@ -1,6 +1,6 @@
 # PARKENEXEUS — Backend Work Package (code-ready)
 
-**STATUS: PLANNED — NOT IMPLEMENTED.** The five OpenCode agents could not run in Sprint 01 (free usage limit). This is the exact implementation spec so a developer agent can execute it without further design work.
+**STATUS: IMPLEMENTED at commit `69bda44` (all items below delivered and independently tested; remaining minor findings tracked in `docs/CODE_REVIEW.md`).**
 
 ## Verified environment
 

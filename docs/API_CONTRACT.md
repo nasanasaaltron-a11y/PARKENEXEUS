@@ -1,7 +1,7 @@
 # PARKENEXEUS — API Contract
 
-**STATUS: AGREED CONTRACT (CTO-fixed this sprint) — not yet implemented.**
-No server code exists yet: the five implementation agents could not run (free usage limit reached). This contract is the integration source of truth for the ChatGPT-owned frontend and for the backend when agent capacity returns. Do not present it as a working API.
+**STATUS: IMPLEMENTED (api/) at commit `69bda44`, QA and review complete on `feature/mvp-foundation`.**
+The zero-dependency Node API under `api/` implements this contract and passes 53 tests (developer 26 + independent QA 27), 0 failed, 0 skipped. This document remains the integration source of truth for the ChatGPT-owned frontend.
 
 ## Conventions
 
@@ -43,8 +43,8 @@ Query parameters:
 
 | Param | Type | Rules |
 | --- | --- | --- |
-| `bbox` | string | `minLon,minLat,maxLon,maxLat`. Four finite numbers; `-180 ≤ minLon ≤ maxLon ≤ 180`; `-90 ≤ minLat ≤ maxLat ≤ 90`. Otherwise `400 INVALID_BBOX`. |
-| `locality` | string | Case-insensitive substring match, max 100 chars. Empty/absent = no filter. |
+| `bbox` | string | `minLon,minLat,maxLon,maxLat`. Four plain decimal numbers; `-180 ≤ minLon ≤ maxLon ≤ 180`; `-90 ≤ minLat ≤ maxLat ≤ 90`. Otherwise `400 INVALID_BBOX`. |
+| `locality` | string | Case-insensitive substring match, max 100 chars (longer → `400 INVALID_LOCALITY`). Empty/absent = no filter. |
 | `includeDemo` | boolean | Literal `true` includes demo records. Anything else excludes them. |
 | `limit` | integer | Optional 1–200, default 50. Otherwise `400 INVALID_LIMIT`. |
 
@@ -113,6 +113,7 @@ Never disclose whether a hidden/unverified record exists.
 | --- | --- | --- |
 | 400 | `INVALID_BBOX` | Malformed or out-of-range bbox |
 | 400 | `INVALID_LIMIT` | limit not an integer in 1–200 |
+| 400 | `INVALID_LOCALITY` | locality longer than 100 characters |
 | 404 | `NOT_FOUND` | Unknown facility id |
 | 405 | `METHOD_NOT_ALLOWED` | Non-GET method |
 | 500 | `INTERNAL` | Unexpected server error (no stack traces to clients) |

@@ -18,6 +18,10 @@ const invalidBboxes = [
   '0,-91,10,10', // latitude out of range
   '0,0,10,91',
   'Infinity,0,10,10',
+  '0x10,0,1,1', // hex literal
+  '1e2,0,1,1', // exponent literal
+  '.5,0,1,1', // no leading digit
+  '1.,0,1,1', // trailing dot
 ];
 
 test('invalid bbox values return 400 INVALID_BBOX', async (t) => {
@@ -58,6 +62,24 @@ test('invalid limit values return 400 INVALID_LIMIT', async (t) => {
   }
 });
 
+test('locality longer than 100 characters returns 400 INVALID_LOCALITY', async (t) => {
+  const baseUrl = await startTestServer(t);
+  const atMax = 'X'.repeat(100);
+  const overMax = 'X'.repeat(101);
+
+  const accepted = await requestJson(baseUrl, `/facilities?locality=${atMax}`);
+  assert.equal(accepted.response.status, 200);
+
+  const { response, body } = await requestJson(baseUrl, `/facilities?locality=${overMax}`);
+  assert.equal(response.status, 400);
+  assert.deepEqual(body, {
+    error: {
+      code: 'INVALID_LOCALITY',
+      message: 'locality must be at most 100 characters',
+    },
+  });
+});
+
 test('boundary limit values 1 and 200 are accepted', async (t) => {
   const baseUrl = await startTestServer(t);
   for (const limit of ['1', '200']) {
@@ -90,6 +112,10 @@ test('parsers: locality and includeDemo', () => {
   assert.deepEqual(parseLocality(null), { ok: true, value: null });
   assert.deepEqual(parseLocality('  '), { ok: true, value: null });
   assert.deepEqual(parseLocality(' Berlin '), { ok: true, value: 'Berlin' });
+  assert.deepEqual(parseLocality('X'.repeat(100)), { ok: true, value: 'X'.repeat(100) });
+  const tooLong = parseLocality('X'.repeat(101));
+  assert.equal(tooLong.ok, false);
+  assert.equal(tooLong.code, 'INVALID_LOCALITY');
   assert.deepEqual(parseIncludeDemo('true'), { ok: true, value: true });
   assert.deepEqual(parseIncludeDemo('TRUE'), { ok: true, value: false });
   assert.deepEqual(parseIncludeDemo(undefined), { ok: true, value: false });
