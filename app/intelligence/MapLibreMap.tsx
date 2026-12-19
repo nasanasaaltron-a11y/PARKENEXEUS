@@ -22,10 +22,14 @@ export default function MapLibreMap({ showParking, studyArea }: { showParking: b
   const mapRef = useRef<MapInstance | null>(null);
   const [libraryReady, setLibraryReady] = useState(false);
   const [mapReady, setMapReady] = useState(false);
+  const [mapFailed, setMapFailed] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
   const [status, setStatus] = useState("Loading Nagpur street map…");
 
   useEffect(() => {
     if (!libraryReady || !containerRef.current || mapRef.current || !window.maplibregl) return;
+
+    let loaded = false;
     const map = new window.maplibregl.Map({
       container: containerRef.current,
       style: "https://tiles.openfreemap.org/styles/positron",
@@ -37,34 +41,63 @@ export default function MapLibreMap({ showParking, studyArea }: { showParking: b
     });
     mapRef.current = map;
     map.addControl(new window.maplibregl.NavigationControl(), "top-right");
+
+    const failureTimer = window.setTimeout(() => {
+      if (!loaded) {
+        setMapFailed(true);
+        setStatus("The map is taking too long to load. Check the connection and retry.");
+      }
+    }, 18000);
+
     map.on("load", () => {
-      map.addLayer({
-        id: "osm-parking-areas",
-        type: "fill",
-        source: "openmaptiles",
-        "source-layer": "landuse",
-        filter: ["==", ["get", "class"], "parking"],
-        paint: { "fill-color": "#a7c36b", "fill-opacity": 0.36, "fill-outline-color": "#66854a" },
-      });
-      map.addLayer({
-        id: "osm-parking-pois",
-        type: "circle",
-        source: "openmaptiles",
-        "source-layer": "poi",
-        filter: ["==", ["get", "class"], "parking"],
-        paint: {
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 3, 15, 7],
-          "circle-color": "#315940",
-          "circle-stroke-color": "#ffffff",
-          "circle-stroke-width": 1.5,
-        },
-      });
-      setMapReady(true);
-      setStatus("OpenStreetMap features · community mapped, not field verified");
+      try {
+        map.addLayer({
+          id: "osm-parking-areas",
+          type: "fill",
+          source: "openmaptiles",
+          "source-layer": "landuse",
+          filter: ["==", ["get", "class"], "parking"],
+          paint: { "fill-color": "#a7c36b", "fill-opacity": 0.36, "fill-outline-color": "#66854a" },
+        });
+        map.addLayer({
+          id: "osm-parking-pois",
+          type: "circle",
+          source: "openmaptiles",
+          "source-layer": "poi",
+          filter: ["==", ["get", "class"], "parking"],
+          paint: {
+            "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 3, 15, 7],
+            "circle-color": "#315940",
+            "circle-stroke-color": "#ffffff",
+            "circle-stroke-width": 1.5,
+          },
+        });
+        loaded = true;
+        window.clearTimeout(failureTimer);
+        setMapFailed(false);
+        setMapReady(true);
+        setStatus("OpenStreetMap features · community mapped, not field verified");
+      } catch {
+        window.clearTimeout(failureTimer);
+        setMapFailed(true);
+        setStatus("The basemap loaded, but the parking layer could not be added.");
+      }
     });
-    map.on("error", () => setStatus("Map service reported a loading issue. Refresh to retry."));
-    return () => { map.remove(); mapRef.current = null; };
-  }, [libraryReady]);
+
+    map.on("error", (event) => {
+      if (!loaded && event?.error) {
+        window.clearTimeout(failureTimer);
+        setMapFailed(true);
+        setStatus("Map tiles could not be loaded. Check the connection and retry.");
+      }
+    });
+
+    return () => {
+      window.clearTimeout(failureTimer);
+      map.remove();
+      mapRef.current = null;
+    };
+  }, [libraryReady, retryCount]);
 
   useEffect(() => {
     if (!mapReady) return;
@@ -83,16 +116,38 @@ export default function MapLibreMap({ showParking, studyArea }: { showParking: b
     mapRef.current?.setLayoutProperty("osm-parking-pois", "visibility", visibility);
   }, [mapReady, showParking]);
 
+  function retryMap() {
+    setMapReady(false);
+    setMapFailed(false);
+    setStatus("Retrying Nagpur street map…");
+    setRetryCount((count) => count + 1);
+  }
+
   function focusNagpur() {
     mapRef.current?.flyTo({ center: [79.0882, 21.1458], zoom: 11.4, essential: true });
   }
 
   return (
     <div className="maplibre-shell">
-      <Script src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js" strategy="afterInteractive" onReady={() => setLibraryReady(true)} />
+      <Script
+        src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"
+        strategy="afterInteractive"
+        onReady={() => setLibraryReady(true)}
+        onError={() => {
+          setMapFailed(true);
+          setStatus("Map library could not be downloaded. Check the connection and retry.");
+        }}
+      />
       <div ref={containerRef} className="maplibre-canvas" aria-label="Interactive street map centred on Nagpur" />
-      {!mapReady && <div className="maplibre-loading"><span className="maplibre-spinner" />{status}</div>}
-      <div className="maplibre-status">
+      {!mapReady && !mapFailed && <div className="maplibre-loading" role="status"><span className="maplibre-spinner" />{status}</div>}
+      {mapFailed && (
+        <div className="maplibre-error" role="alert">
+          <strong>Map unavailable</strong>
+          <span>{status}</span>
+          <button type="button" onClick={retryMap}>Retry map</button>
+        </div>
+      )}
+      <div className="maplibre-status" aria-live="polite">
         <span className="maplibre-status-dot" />
         <span>{status}</span>
       </div>
