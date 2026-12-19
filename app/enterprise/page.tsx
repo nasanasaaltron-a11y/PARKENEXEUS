@@ -16,7 +16,7 @@ const workflow = [
 
 export default function EnterprisePage() {
   return (
-    <main className={styles.page}>
+    <main className={styles.page} id="main-content" tabIndex={-1}>
       <header className={styles.header}>
         <Link className={styles.brand} href="/"><span className={styles.mark}>P</span>PARKEN<span>EXEUS</span></Link>
         <nav aria-label="Enterprise navigation"><Link href="/">Discover</Link><Link href="/intelligence">Intelligence</Link><a href="#partners">For partners</a></nav>
