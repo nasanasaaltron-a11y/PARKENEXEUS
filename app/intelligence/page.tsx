@@ -39,8 +39,14 @@ export default function IntelligencePage() {
         <div className={styles.cityCard}><span className={styles.cityGlyph}>⌖</span><div><strong>Nagpur Region</strong><small>MAHARASHTRA, INDIA</small></div><span className={styles.chevron}>⌄</span></div>
         <div className={styles.navLabel}>PLATFORM</div>
         <nav className={styles.navList} aria-label="Main navigation">
-          {["Overview", "Live Map", "Land Intelligence", "Parking Supply", "Traffic Insights"].map((item, index) => (
-            <button key={item} className={activeNav === item ? styles.navActive : ""} onClick={() => setActiveNav(item)}>
+          {[
+            { item: "Overview", target: "workspace-overview" },
+            { item: "Live Map", target: "map-workspace" },
+            { item: "Land Intelligence", target: "candidate-review" },
+            { item: "Parking Supply", target: "map-layers" },
+            { item: "Traffic Insights", target: "map-layers" },
+          ].map(({ item, target }, index) => (
+            <button key={item} className={activeNav === item ? styles.navActive : ""} aria-current={activeNav === item ? "page" : undefined} onClick={() => { setActiveNav(item); document.getElementById(target)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>
               <span className={styles.navIcon}>{["◫", "⌖", "◇", "▦", "⌁"][index]}</span>{item}{item === "Land Intelligence" && <i>NEW</i>}
             </button>
           ))}
@@ -48,8 +54,8 @@ export default function IntelligencePage() {
         <div className={styles.navLabel}>MANAGEMENT</div>
         <nav className={styles.navList} aria-label="Management navigation">
           {["Facilities", "Data sources", "Review queue", "Reports"].map((item, index) => (
-            <button key={item} className={activeNav === item ? styles.navActive : ""} onClick={() => setActiveNav(item)}>
-              <span className={styles.navIcon}>{["▤", "◉", "☷", "↗"][index]}</span>{item}
+            <button key={item} type="button" disabled title="This workspace module is planned but not implemented yet" aria-label={item + ", planned"}>
+              <span className={styles.navIcon}>{["▤", "◉", "☷", "↗"][index]}</span>{item}<i>PLANNED</i>
             </button>
           ))}
         </nav>
@@ -62,10 +68,10 @@ export default function IntelligencePage() {
       <section className={styles.main}>
         <header className={styles.topbar}>
           <div className={styles.breadcrumb}>PARKENEXEUS <span>/</span> INTELLIGENCE <span>/</span> <b>{activeNav.toUpperCase()}</b></div>
-          <div className={styles.topActions}><span className={styles.readOnly}><i/> PREVIEW WORKSPACE</span><button aria-label="Notifications">♧</button><div className={styles.topAvatar}>PA</div></div>
+          <div className={styles.topActions}><span className={styles.readOnly}><i/> PREVIEW WORKSPACE</span><button type="button" aria-label="Notifications unavailable in preview" disabled title="Notifications are not connected yet">♧</button><div className={styles.topAvatar}>PA</div></div>
         </header>
 
-        <div className={styles.content}>
+        <div className={styles.content} id="workspace-overview">
           <div className={styles.pageHeading}>
             <div><div className={styles.kicker}><span/> URBAN MOBILITY INTELLIGENCE</div><h1>Land Intelligence</h1><p>Understand parking gaps. Investigate potential sites. Keep every decision evidence-led.</p></div>
             <div className={styles.headingActions}><button className={styles.secondaryButton} disabled title="Report export is planned for a later milestone">↗ Export report · Coming soon</button><button className={styles.primaryButton} disabled title="Study-area creation is not connected yet">＋ New study area · Coming soon</button></div>
@@ -80,10 +86,10 @@ export default function IntelligencePage() {
             <article><div><span>DATA FRESHNESS</span><i>◷</i></div><strong>Pending</strong><small>No source observations</small></article>
           </div>
 
-          <div className={styles.workspaceBar}>
+          <div className={styles.workspaceBar} id="map-workspace">
             <div><span className={styles.liveDot}/><strong>GEOSPATIAL WORKSPACE</strong><small>STUDY VIEW</small></div>
             <label>STUDY AREA <select value={studyArea} onChange={(event) => setStudyArea(event.target.value)}><option>Nagpur · Citywide</option><option>Sitabuldi · Pilot proposal</option><option>Itwari · Pilot proposal</option></select></label>
-            <div className={styles.barRight}><span>BASEMAP: OPENFREEMAP</span><button>⤢</button></div>
+            <div className={styles.barRight}><span>BASEMAP: OPENFREEMAP</span><button type="button" disabled aria-label="Expand map, planned" title="Map expansion is planned">⤢</button></div>
           </div>
 
           <div className={styles.analysisGrid}>
@@ -93,8 +99,8 @@ export default function IntelligencePage() {
               <div className={styles.mapFooter}><span><i className={styles.legendParking}/> OSM-mapped parking</span><span><i className={styles.legendCandidate}/> Potential candidate</span><span><i className={styles.legendRoad}/> Road network</span><span className={styles.mapDisclaimer}>© OpenStreetMap contributors</span></div>
             </section>
 
-            <aside className={styles.layerPanel}>
-              <div className={styles.panelTitle}><div><strong>Map layers</strong><small>CONTROL VISIBILITY</small></div><button>•••</button></div>
+            <aside className={styles.layerPanel} id="map-layers">
+              <div className={styles.panelTitle}><div><strong>Map layers</strong><small>CONTROL VISIBILITY</small></div><button type="button" disabled aria-label="Layer options, planned" title="Layer options are planned">•••</button></div>
               <div className={styles.layerGroup}>INTELLIGENCE LAYERS</div>
               {layers.map((layer) => <label className={styles.layerRow} key={layer.key}><span className={styles.layerSwatch + " " + styles[layer.color]}/><span>{layer.label}{!layer.available && <small className={styles.layerPending}>SOURCE PENDING</small>}</span><input type="checkbox" checked={activeLayers.includes(layer.key)} disabled={!layer.available} onChange={() => toggleLayer(layer.key)}/><i className={!layer.available ? styles.layerDisabled : ""}/></label>)}
               <div className={styles.layerDivider}/>
@@ -104,8 +110,8 @@ export default function IntelligencePage() {
           </div>
 
           <div className={styles.lowerGrid}>
-            <section className={styles.candidatePanel}>
-              <div className={styles.sectionHeader}><div><div className={styles.kicker}>AI-ASSISTED REVIEW</div><h2>Potential land candidates</h2><p>Review queue · illustrative records only</p></div><button>View all <span>↗</span></button></div>
+            <section className={styles.candidatePanel} id="candidate-review">
+              <div className={styles.sectionHeader}><div><div className={styles.kicker}>AI-ASSISTED REVIEW</div><h2>Potential land candidates</h2><p>Review queue · illustrative records only</p></div><button type="button" disabled title="A full candidate queue is not connected yet">View all · Planned <span>↗</span></button></div>
               <div className={styles.candidateTable}>
                 <div className={styles.tableHead}><span>CANDIDATE</span><span>AREA</span><span>MODEL CONFIDENCE</span><span>REVIEW STATUS</span></div>
                 {candidates.map((candidate) => <button key={candidate.id} className={selectedId === candidate.id ? styles.candidateSelected : ""} onClick={() => setSelectedId(candidate.id)}><span><b>{candidate.name}</b><small>{candidate.id}</small></span><span>{candidate.area}</span><span>{candidate.confidence}</span><span><i/> {candidate.status}</span></button>)}
