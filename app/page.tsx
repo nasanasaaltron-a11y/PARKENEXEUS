@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import DiscoveryMap from "./DiscoveryMap";
 
 type Facility = {
   id: string; name: string; displayName: string; locality: string; address: string;
@@ -26,20 +27,15 @@ function formatTime(value: string | null) {
   return date.toLocaleString(undefined, { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" });
 }
 
-function MapPanel({ items, selected, onSelect }: { items:Facility[]; selected:string|null; onSelect:(id:string)=>void }) {
-  const positions = [[22,30],[66,22],[48,62],[78,72],[25,78]];
+function MapPanel({ items, selected, focusSelected, onSelect }: { items:Facility[]; selected:string|null; focusSelected:boolean; onSelect:(id:string)=>void }) {
   return <div className="map-panel">
-    <div className="map-toolbar"><div><span className="map-live-dot"/> DISCOVERY MAP</div><span>SCHEMATIC VIEW · NOT TO SCALE</span></div>
-    <div className="map-canvas" role="img" aria-label="Schematic map illustration with selectable facility markers">
-      <div className="map-gridlines"/>
-      <div className="map-park park-a"/><div className="map-park park-b"/><div className="map-park park-c"/>
-      <div className="map-road road-horizontal road-one"/><div className="map-road road-horizontal road-two"/><div className="map-road road-vertical road-three"/><div className="map-road road-diagonal"/>
-      <span className="map-place place-a">CENTRAL DISTRICT</span><span className="map-place place-b">RIVER WALK</span><span className="map-place place-c">MARKET QUARTER</span>
-      {items.map((item,index)=><button key={item.id} className={`map-pin ${selected===item.id?"active":""}`} style={{left:`${positions[index%positions.length][0]}%`,top:`${positions[index%positions.length][1]}%`}} onClick={()=>onSelect(item.id)} aria-label={`Select ${item.displayName}`} title={item.displayName}><span>{icons[item.facilityType] || "⌖"}</span></button>)}
-      {items.length===0 && <div className="map-empty">No facilities to plot yet</div>}
-      <div className="map-scale-note">Illustrative layout. Markers are not navigational coordinates.</div>
+    <div className="map-toolbar"><div><span className="map-live-dot"/> DISCOVERY MAP</div><span>REAL COORDINATES · OPENFREEMAP</span></div>
+    <DiscoveryMap items={items} selectedId={selected} focusSelected={focusSelected} onSelect={onSelect}/>
+    <div className="map-legend">
+      <span><i className="legend-verified"/> Verified facility</span>
+      <span><i className="legend-demo"/> Synthetic demo</span>
+      <span><i className="legend-osm"/> OSM mapped · unverified</span>
     </div>
-    <div className="map-legend"><span><i className="legend-verified"/> Verified listing</span><span><i className="legend-demo"/> Demo fixture</span><span><i className="legend-selected"/> Selected</span></div>
   </div>;
 }
 
@@ -57,7 +53,7 @@ export default function Home() {
   const [locality,setLocality] = useState("");
   const [query,setQuery] = useState("");
   const [kind,setKind] = useState<Kind>("all");
-  const [includeDemo,setIncludeDemo] = useState(true);
+  const [includeDemo,setIncludeDemo] = useState(false);
   const [selected,setSelected] = useState<string|null>(null);
   const [loading,setLoading] = useState(true);
   const [error,setError] = useState("");
@@ -74,7 +70,7 @@ export default function Home() {
       if (!response.ok) throw new Error(data?.error?.message || "Could not load facilities.");
       const result = data as ApiResponse;
       setItems(result.items); setUpdated(result.meta.generatedAt);
-      setSelected(current=>current && result.items.some(item=>item.id===current)?current:(result.items[0]?.id ?? null));
+      setSelected(current=>current && result.items.some(item=>item.id===current)?current:null);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please retry.");
     } finally { setLoading(false); }
@@ -89,10 +85,30 @@ export default function Home() {
   ),[items,kind,query]);
   const active = filtered.find(item=>item.id===selected) ?? filtered[0] ?? null;
 
-  return <main className="app-shell">
-    <header className="topbar">
+  return <main className="app-shell" id="main-content" tabIndex={-1}>
+    <aside className="sidebar" aria-label="Main navigation">
       <Link className="brand" href="/" aria-label="PARKENEXEUS home"><span className="brand-symbol">P</span><span>PARKEN<span className="brand-muted">EXEUS</span></span></Link>
-      <nav className="top-nav"><a className="nav-active" href="#discover">Discover</a><a href="#how-it-works">How it works</a><a href="mailto:hello@parkenexeus.in">For operators ↗</a></nav>
+      <div className="nav-section">
+        <div className="nav-label">PLATFORM</div>
+        <nav className="nav-list" aria-label="Platform navigation">
+          <a className="nav-item nav-active" href="#discover" aria-current="page"><span className="nav-icon">⌖</span>Discover</a>
+          <a className="nav-item" href="/intelligence"><span className="nav-icon">◇</span>Intelligence</a>
+        </nav>
+      </div>
+      <div className="nav-section">
+        <div className="nav-label">INFORMATION</div>
+        <nav className="nav-list" aria-label="Information navigation">
+          <a className="nav-item" href="#how-it-works"><span className="nav-icon">?</span>How it works</a>
+          <Link className="nav-item" href="/enterprise"><span className="nav-icon">✉</span>For operators</Link>
+        </nav>
+      </div>
+      <div className="nav-status">
+        <span className={health?.status==="ok"?"status-dot":"status-dot offline"}></span>
+        <span style={{fontSize:"10px",color:"#6c7770"}}>{health?.status==="ok"?"System online":"Connecting"}</span>
+      </div>
+    </aside>
+    <header className="topbar">
+      <nav className="top-nav"><a className="nav-active" href="#discover">Discover</a><a href="/intelligence">Intelligence ↗</a><a href="#how-it-works">How it works</a><Link href="/enterprise">For operators ↗</Link></nav>
       <div className="top-status"><span className={health?.status==="ok"?"status-dot":"status-dot offline"}/>{health?.status==="ok"?"SYSTEM ONLINE":"CONNECTING"}</div>
     </header>
 
@@ -110,15 +126,15 @@ export default function Home() {
         <label className="area-field"><span>⌖</span><input value={locality} onChange={e=>setLocality(e.target.value)} placeholder="Enter city or locality" aria-label="Filter by city or locality"/></label>
         <button className="search-button" onClick={()=>void loadFacilities()} disabled={loading}>{loading?"Searching…":"Search options"} <span>↗</span></button>
       </div>
-      <div className="filter-row"><div className="filter-tabs" aria-label="Facility type filter">{(Object.keys(kindLabels) as Kind[]).map(value=><button key={value} className={kind===value?"filter-active":""} onClick={()=>setKind(value)}>{kindLabels[value]}</button>)}</div><label className="demo-toggle"><input type="checkbox" checked={includeDemo} onChange={e=>setIncludeDemo(e.target.checked)}/><span className="toggle-track"/><span>Include demo records</span></label></div>
+      <div className="filter-row"><div className="filter-tabs" role="group" aria-label="Facility type filter">{(Object.keys(kindLabels) as Kind[]).map(value=><button key={value} className={kind===value?"filter-active":""} aria-pressed={kind===value} onClick={()=>setKind(value)}>{kindLabels[value]}</button>)}</div><label className="demo-toggle"><input type="checkbox" checked={includeDemo} onChange={e=>setIncludeDemo(e.target.checked)}/><span className="toggle-track"/><span>Include demo records</span></label></div>
 
       <div className="results-layout">
         <section className="results-column" aria-label="Facility results">
           <div className="results-top"><span>FACILITIES <b>{filtered.length}</b></span><span>READ-ONLY DISCOVERY</span></div>
-          {error && <div className="error-panel"><strong>Could not load results</strong><span>{error}</span><button onClick={()=>void loadFacilities()}>Try again ↻</button></div>}
+          {error && <div className="error-panel" role="alert"><strong>Could not load results</strong><span>{error}</span><button onClick={()=>void loadFacilities()}>Try again ↻</button></div>}
           {loading && <div className="loading-state"><span className="spinner"/> Loading facility information…</div>}
           {!loading && !error && filtered.length===0 && <div className="empty-state"><div className="empty-icon">⌖</div><h3>No facilities found</h3><p>{includeDemo?"Try another area or remove a filter. Real verified inventory has not been added yet.":"There are no verified public listings in this area. Turn on demo records to explore the interface."}</p><button onClick={()=>{setQuery("");setLocality("");setKind("all");setIncludeDemo(true)}}>Reset discovery filters ↗</button></div>}
-          {!loading && !error && filtered.map((item,index)=><button key={item.id} className={`facility-card ${active?.id===item.id?"facility-selected":""}`} onClick={()=>setSelected(item.id)}>
+          {!loading && !error && filtered.map((item,index)=><button key={item.id} className={`facility-card ${active?.id===item.id?"facility-selected":""}`} aria-pressed={active?.id===item.id} onClick={()=>setSelected(item.id)}>
             <div className="facility-card-top"><span className="facility-icon">{icons[item.facilityType]}</span><span className={item.isDemo?"tag-demo":"tag-verified"}>{item.isDemo?"DEMO RECORD":"VERIFIED"}</span><span className="card-number">0{index+1}</span></div>
             <h3>{item.displayName}</h3><p className="facility-location">⌖ {item.locality} <span>·</span> {item.address}</p>
             <div className="facility-card-bottom"><span className="facility-type">{item.facilityType.toUpperCase()}</span><Availability facility={item}/><span className="card-arrow">↗</span></div>
@@ -127,7 +143,7 @@ export default function Home() {
         </section>
 
         <section className="map-column" aria-label="Map and facility details">
-          <MapPanel items={filtered} selected={active?.id ?? null} onSelect={setSelected}/>
+          <MapPanel items={filtered} selected={active?.id ?? null} focusSelected={selected !== null && filtered.some(item=>item.id===selected)} onSelect={setSelected}/>
           {active ? <article className="detail-panel">
             <div className="detail-head"><div><div className="eyebrow"><span/> SELECTED FACILITY</div><h3>{active.displayName}</h3><p>{active.locality} · {active.address}</p></div><span className={active.isDemo?"tag-demo":"tag-verified"}>{active.isDemo?"DEMO":"VERIFIED"}</span></div>
             <div className="detail-stats"><div><span>FACILITY TYPE</span><strong>{active.facilityType}</strong></div><div><span>AVAILABILITY</span><strong>{active.availability.state==="known" && active.availability.spacesFree!==null?active.availability.spacesFree+" spaces":"Unknown"}</strong></div><div><span>OPERATOR</span><strong>{active.operator.name}</strong></div></div>

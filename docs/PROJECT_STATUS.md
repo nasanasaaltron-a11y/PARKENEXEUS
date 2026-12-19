@@ -1,40 +1,48 @@
 # PARKENEXEUS — Project Status
 
-**STATUS: DISCOVERY MVP DEPLOYED TO PRODUCTION**
-**Last verified:** 2026-12-19
+**Status:** Feature build in progress; production release intentionally deferred.
+**Last updated:** 2026-12-19
 **Repository:** `nasanasaaltron-a11y/PARKENEXEUS`
-**Main commit:** `dbc55d42360a85cae4a52cf05a76dc766fafd3e6`
-**Release PR:** #3, merged.
+**Integration branch:** `fix/intelligence-tsx-and-frontend-polish`
 
-## Delivered
+## Delivered feature scope
 
-- Responsive discovery dashboard with search, locality and facility-type filters, selectable schematic markers, facility details, provenance, conditions and availability freshness.
-- Same-origin Next.js routes: `/api/health`, `/api/facilities`, `/api/facilities/{id}`.
-- Standalone read-only API and regression suite in `backend/` (moved out of Vercel's reserved root `api/` directory).
-- Authorization-first public filtering, strict validation, hidden-record non-disclosure and conservative availability handling.
-- Five synthetic demo fixtures. Real licensed inventory intentionally remains empty.
-- README and implementation docs updated.
+- **Discover:** responsive parking discovery, filters, facility details, provenance and coordinate-backed MapLibre map centred on Nagpur.
+- **Intelligence:** read-only geospatial workspace, OpenFreeMap basemap, OSM-derived context labelled community-mapped/unverified, source catalogue and study-area map focus.
+- **Enterprise:** informational partner page for operators, institutions and municipal/planning stakeholders.
+- **Read-only API:** same-origin health, facility list and detail routes backed by static JSON snapshots.
+- **Public data governance:** fail-closed visibility. Source-use rights, operator authorization, verified conditions, evidence and verification timestamp are required for public facility records.
+- **PostGIS foundation:** nine-table migration for sources, study areas, roads, facilities, parcels, potential land candidates, aggregate observations, reviews and audit events.
+- **Import validation:** deterministic batch validator rejects malformed records, stages incomplete evidence, separates demo rows and marks complete rows eligible for human review only. It never auto-approves or publishes.
 
-## Verification
+## Verification evidence
 
-- API tests: **59 passed, 0 failed, 0 skipped**.
-- Vercel production deployment for main commit `dbc55d4`: **READY**.
+- PostgreSQL 16 + PostGIS 3.4 disposable CI migration passed.
+- PostGIS + pgcrypto extensions, all nine tables and parking geometry GiST index verified.
+- Fail-closed constraints verified for facility authorization and aggregate-only observations.
+- Backend regression suite: **68 passed, 0 failed, 0 skipped**.
+- Vercel feature preview: **READY**.
 - Next.js production compilation, lint/type validation and static generation passed.
-- Only three Next.js API route handlers were deployed; the Vercel Hobby 12-function limit was avoided by moving the standalone API to `backend/`.
-- Project SSO protection is enabled. An authenticated browser/API smoke test could not be completed from this session.
+- Preview routes `/`, `/intelligence`, `/enterprise`, `/api/health`, `/api/facilities` and `/api/facilities?includeDemo=true`: HTTP 200.
 
-## Outstanding
+## Data and infrastructure status
 
-- No external data source has passed licence/terms verification; `backend/data/facilities.json` remains empty.
-- No operator authorization evidence or verified facility conditions are loaded. Public real-facility discovery therefore returns zero records.
-- Manual browser/API smoke test while authenticated to Vercel remains outstanding.
-- Frontend-specific independent browser review remains outstanding.
-- Do not represent synthetic demo records as real facilities or real availability.
+- `backend/data/facilities.json` remains empty by design. No real Nagpur parking facility has been verified for publication.
+- Five synthetic fixtures are opt-in and labelled `[DEMO DATA]`.
+- The PostGIS migration is authored and CI-tested against a disposable database, but has **not** been applied to a persistent database.
+- No database provider, persistent credentials, authentication provider, organisation roles or evidence-file storage are configured.
+- No real operator submissions, review queue, public approval workflow or audit-event persistence is connected.
+- No licensed municipal/parcel data, satellite imagery, traffic observations, occupancy feeds or AI land-detection model are connected.
 
-## Production
+## Remaining release gates
 
-- App: https://parkenexeus-git.vercel.app
-- Health: https://parkenexeus-git.vercel.app/api/health
-- Demo listing: https://parkenexeus-git.vercel.app/api/facilities?includeDemo=true
+1. Complete independent frontend browser, responsive and accessibility review.
+2. Owner approves database/auth providers and budget; provision persistent PostGIS with least-privilege credentials.
+3. Implement authenticated organisation roles, protected submission and review endpoints, evidence storage and audit persistence.
+4. Verify source licensing and obtain operator/municipal permissions before loading real data.
+5. Validate all operational, legal, privacy, security, backup and monitoring requirements.
+6. Obtain explicit owner approval before production release.
 
-The Vercel deployment is READY; SSO protection may require signing in before these URLs can be opened.
+## Production boundary
+
+Production `main` remains separate from this feature integration branch. Vercel preview deployments are not production releases. Do not promote or deploy the current feature build to production without explicit owner authorization.
