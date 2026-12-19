@@ -3,13 +3,13 @@ name: PostGIS migration validation
 on:
   pull_request:
     paths:
-      - "backend/migrations/**"
+      - "backend/**"
       - ".github/workflows/postgis-migration.yml"
   push:
     branches:
       - "test/postgis-migration-ci"
     paths:
-      - "backend/migrations/**"
+      - "backend/**"
       - ".github/workflows/postgis-migration.yml"
 
 permissions:
@@ -123,3 +123,20 @@ jobs:
             END;
           END $$;
           SQL
+
+
+  test-backend:
+    name: Backend regression tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Run backend regression suite
+        working-directory: backend
+        run: npm test
