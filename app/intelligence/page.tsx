@@ -44,6 +44,8 @@ export default function IntelligencePage() {
             </button>
           ))}
         </nav>
+        <div className={styles.navLabel}>PARTNERS</div>
+        <nav className={styles.navList} aria-label="Partner navigation"><Link href="/enterprise" className={styles.navActive}><span className={styles.navIcon}>↗</span>Enterprise</Link></nav>
         <div className={styles.navLabel}>MANAGEMENT</div>
         <nav className={styles.navList} aria-label="Management navigation">
           {["Facilities", "Review queue", "Reports"].map((item, index) => (
