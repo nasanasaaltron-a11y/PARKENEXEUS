@@ -68,7 +68,7 @@ export default function IntelligencePage() {
         <div className={styles.content}>
           <div className={styles.pageHeading}>
             <div><div className={styles.kicker}><span/> URBAN MOBILITY INTELLIGENCE</div><h1>Land Intelligence</h1><p>Understand parking gaps. Investigate potential sites. Keep every decision evidence-led.</p></div>
-            <div className={styles.headingActions}><button className={styles.secondaryButton}>↗ Export report</button><button className={styles.primaryButton}>＋ New study area</button></div>
+            <div className={styles.headingActions}><button className={styles.secondaryButton} disabled title="Report export is planned for a later milestone">↗ Export report · Coming soon</button><button className={styles.primaryButton} disabled title="Study-area creation is not connected yet">＋ New study area · Coming soon</button></div>
           </div>
 
           <div className={styles.notice}><span>ⓘ</span><div><strong>Street map connected · operational data still pending</strong><p>Parking markers are community-mapped OpenStreetMap records, not field-verified facilities. Candidate rows remain UI fixtures.</p></div><b>DEMO MODE</b></div>
@@ -88,7 +88,7 @@ export default function IntelligencePage() {
 
           <div className={styles.analysisGrid}>
             <section className={styles.mapCard}>
-              <div className={styles.mapToolbar}><div><strong>{studyArea}</strong><span>· LIVE STREET MAP</span></div><div><button>＋</button><button>−</button><button>⌖</button><button>⤢</button></div></div>
+              <div className={styles.mapToolbar}><div><strong>{studyArea}</strong><span>· INTERACTIVE STREET MAP</span></div><span className={styles.mapSourceLabel}>OPENFREEMAP BASEMAP</span></div>
               <MapLibreMap showParking={activeLayers.includes("parking")} studyArea={studyArea} />
               <div className={styles.mapFooter}><span><i className={styles.legendParking}/> OSM-mapped parking</span><span><i className={styles.legendCandidate}/> Potential candidate</span><span><i className={styles.legendRoad}/> Road network</span><span className={styles.mapDisclaimer}>© OpenStreetMap contributors</span></div>
             </section>
@@ -99,7 +99,7 @@ export default function IntelligencePage() {
               {layers.map((layer) => <label className={styles.layerRow} key={layer.key}><span className={styles.layerSwatch + " " + styles[layer.color]}/><span>{layer.label}{!layer.available && <small className={styles.layerPending}>SOURCE PENDING</small>}</span><input type="checkbox" checked={activeLayers.includes(layer.key)} disabled={!layer.available} onChange={() => toggleLayer(layer.key)}/><i className={!layer.available ? styles.layerDisabled : ""}/></label>)}
               <div className={styles.layerDivider}/>
               <div className={styles.sourceStatus}><span className={styles.warningIcon}>!</span><div><strong>Imagery & parcel sources pending</strong><p>Basemap is live. Satellite imagery, official parcels and municipal boundaries still need authorized sources.</p></div></div>
-              <button className={styles.manageSources}>Manage data sources <span>↗</span></button>
+              <button className={styles.manageSources} disabled title="Source management is not connected yet">Data-source management · Planned <span>↗</span></button>
             </aside>
           </div>
 
