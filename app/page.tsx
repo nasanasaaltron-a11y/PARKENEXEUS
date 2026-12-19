@@ -27,10 +27,10 @@ function formatTime(value: string | null) {
   return date.toLocaleString(undefined, { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" });
 }
 
-function MapPanel({ items, selected, onSelect }: { items:Facility[]; selected:string|null; onSelect:(id:string)=>void }) {
+function MapPanel({ items, selected, focusSelected, onSelect }: { items:Facility[]; selected:string|null; focusSelected:boolean; onSelect:(id:string)=>void }) {
   return <div className="map-panel">
     <div className="map-toolbar"><div><span className="map-live-dot"/> DISCOVERY MAP</div><span>REAL COORDINATES · OPENFREEMAP</span></div>
-    <DiscoveryMap items={items} selectedId={selected} onSelect={onSelect}/>
+    <DiscoveryMap items={items} selectedId={selected} focusSelected={focusSelected} onSelect={onSelect}/>
     <div className="map-legend">
       <span><i className="legend-verified"/> Verified facility</span>
       <span><i className="legend-demo"/> Synthetic demo</span>
@@ -143,7 +143,7 @@ export default function Home() {
         </section>
 
         <section className="map-column" aria-label="Map and facility details">
-          <MapPanel items={filtered} selected={selected} onSelect={setSelected}/>
+          <MapPanel items={filtered} selected={active?.id ?? null} focusSelected={selected !== null && filtered.some(item=>item.id===selected)} onSelect={setSelected}/>
           {active ? <article className="detail-panel">
             <div className="detail-head"><div><div className="eyebrow"><span/> SELECTED FACILITY</div><h3>{active.displayName}</h3><p>{active.locality} · {active.address}</p></div><span className={active.isDemo?"tag-demo":"tag-verified"}>{active.isDemo?"DEMO":"VERIFIED"}</span></div>
             <div className="detail-stats"><div><span>FACILITY TYPE</span><strong>{active.facilityType}</strong></div><div><span>AVAILABILITY</span><strong>{active.availability.state==="known" && active.availability.spacesFree!==null?active.availability.spacesFree+" spaces":"Unknown"}</strong></div><div><span>OPERATOR</span><strong>{active.operator.name}</strong></div></div>
