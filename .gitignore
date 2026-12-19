@@ -11,6 +11,8 @@ out/
 dist/
 coverage/
 .npm/
+next-env.d.ts
+*.tsbuildinfo
 
 # Python
 __pycache__/
