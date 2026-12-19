@@ -43,10 +43,12 @@ const NAGPUR: [number, number] = [79.0882, 21.1458];
 export default function DiscoveryMap({
   items,
   selectedId,
+  focusSelected,
   onSelect,
 }: {
   items: Facility[];
   selectedId: string | null;
+  focusSelected: boolean;
   onSelect: (id: string) => void;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -179,7 +181,7 @@ export default function DiscoveryMap({
   }, [items, mapReady, onSelect, selectedId]);
 
   useEffect(() => {
-    if (!mapReady || !selectedId) return;
+    if (!mapReady || !selectedId || !focusSelected) return;
     const selected = items.find((item) => item.id === selectedId);
     if (!selected || !Number.isFinite(selected.latitude) || !Number.isFinite(selected.longitude)) return;
     mapRef.current?.flyTo({
@@ -187,7 +189,7 @@ export default function DiscoveryMap({
       zoom: 14.5,
       essential: true,
     });
-  }, [items, mapReady, selectedId]);
+  }, [items, mapReady, selectedId, focusSelected]);
 
   function retryMap() {
     markersRef.current.forEach((marker) => marker.remove());
