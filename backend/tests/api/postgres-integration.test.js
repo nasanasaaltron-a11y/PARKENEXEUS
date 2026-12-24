@@ -298,6 +298,23 @@ test(
       (e) => e.status === 403 && e.code === 'RLS_OR_ROLE_DENIED',
     );
 
+    // Lock privileges must not be broadened merely to make allowed workflow queries pass.
+    await assert.rejects(
+      () => repoA.withSessionTx({ orgId: 'org_cur', role: 'curator', userId: 'usr_cur_1' },
+        (c) => c.query('SELECT facility_id FROM facility_registry FOR UPDATE')),
+      (e) => e.status === 403 && e.code === 'RLS_OR_ROLE_DENIED',
+    );
+    await assert.rejects(
+      () => repoA.withSessionTx({ orgId: 'org_a', role: 'operator', userId: 'usr_op_a' },
+        (c) => c.query('SELECT auth_id FROM curator_authorizations FOR UPDATE')),
+      (e) => e.status === 403 && e.code === 'RLS_OR_ROLE_DENIED',
+    );
+    await assert.rejects(
+      () => repoA.withSessionTx({ orgId: 'org_a', role: 'operator', userId: 'usr_op_a' },
+        (c) => c.query('SELECT submission_id FROM facility_submissions FOR UPDATE')),
+      (e) => e.status === 403 && e.code === 'RLS_OR_ROLE_DENIED',
+    );
+
     // 6. Submit rev-1 as Operator A -> hidden in public store while pending_review & hidden from Org B RLS
     const facId = `fac_pg_${randomUUID().slice(0, 8)}`;
     const sub1 = await svcA.createOrReviseSubmission(
@@ -386,6 +403,22 @@ test(
     assert.equal(race.filter((r) => r.status === 'rejected').length, 1);
 
     const winner = race.find((r) => r.status === 'fulfilled').value;
+    // A superseded submission may not be approved and no occupancy may be accepted
+    // using an approval bound to the previous revision.
+    await assert.rejects(
+      () => svcA.decideSubmission(authCur.actor, sub1.submissionId, {
+        decision: 'approved', sourceRight: true, operatorAuthorization: true,
+        conditionsVerified: true, expectedRevision: 1,
+      }, `nonce-pg-cur-stale-${randomUUID()}`),
+      (e) => e.status === 409 && e.code === 'CONFLICT',
+    );
+    await assert.rejects(
+      () => svcA.recordAggregateOccupancy(authA.actor, {
+        facilityId: facId, spacesFree: 13, spacesTotal: 60, source: 'Gate',
+        observedAt: new Date(nowMs).toISOString(),
+      }, `nonce-pg-occ-stale-${randomUUID()}`),
+      (e) => e.status === 409 && e.code === 'APPROVAL_REVISION_MISMATCH',
+    );
     await svcA.decideSubmission(
       authCur.actor,
       winner.submissionId,
@@ -405,6 +438,20 @@ test(
     const publicRows = await repoA.queryPublicVerified();
     assert.equal(publicRows.length, 1);
     assert.equal(Object.hasOwn(publicRows[0], 'reviewed_by'), false);
+
+    // Revocation must remove the public facility and reject subsequent occupancy,
+    // despite the operator's read-only authorization lookup.
+    await svcA.decideSubmission(authCur.actor, winner.submissionId, {
+      decision: 'revoked', expectedRevision: 2,
+    }, `nonce-pg-revoke-${randomUUID()}`);
+    assert.equal((await svcA.buildPublicStore()).queryFacilities().items.length, 0);
+    await assert.rejects(
+      () => svcA.recordAggregateOccupancy(authA.actor, {
+        facilityId: facId, spacesFree: 12, spacesTotal: 60, source: 'Gate',
+        observedAt: new Date(nowMs).toISOString(),
+      }, `nonce-pg-occ-revoked-${randomUUID()}`),
+      (e) => e.status === 409 && e.code === 'FACILITY_NOT_APPROVED',
+    );
 
     // Even admin owner cannot UPDATE audit_log (trg_audit_log_immutable)
     await assert.rejects(() => adminDbPool.query("UPDATE audit_log SET event_type = 'TAMPERED'"));

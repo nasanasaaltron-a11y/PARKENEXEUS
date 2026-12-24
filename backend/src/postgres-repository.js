@@ -560,12 +560,13 @@ export function createPostgresRepository({ pool, now = () => Date.now() }) {
       async (client) => {
         await consumeNonceTx(client, actor.userId, nonce, nowMs);
 
+        // Lock only the submission: the curator role intentionally cannot UPDATE the registry.
         const subRes = await client.query(
           `SELECT s.*, r.current_revision_number
            FROM facility_submissions s
            JOIN facility_registry r ON r.facility_id = s.facility_id
            WHERE s.submission_id = $1
-           FOR UPDATE`,
+           FOR UPDATE OF s`,
           [submissionId],
         );
         const sub = subRes.rows?.[0];
@@ -758,6 +759,7 @@ export function createPostgresRepository({ pool, now = () => Date.now() }) {
       async (client) => {
         await consumeNonceTx(client, actor.userId, nonce, nowMs);
 
+        // Operators may lock their registry row, but cannot UPDATE curator-reviewed submissions.
         const subRes = await client.query(
           `SELECT s.*
            FROM facility_registry r
@@ -765,7 +767,7 @@ export function createPostgresRepository({ pool, now = () => Date.now() }) {
              ON s.facility_id = r.facility_id
             AND s.revision_number = r.current_revision_number
            WHERE r.facility_id = $1
-           FOR UPDATE`,
+           FOR UPDATE OF r`,
           [facilityId],
         );
         const subRow = subRes.rows?.[0];
@@ -780,13 +782,13 @@ export function createPostgresRepository({ pool, now = () => Date.now() }) {
           );
         }
 
+        // Read approvals within the SERIALIZABLE snapshot; operators cannot UPDATE approval rows.
         const authRes = await client.query(
           `SELECT *
            FROM curator_authorizations
            WHERE facility_id = $1
              AND revoked_at IS NULL
-             AND superseded_at IS NULL
-           FOR UPDATE`,
+             AND superseded_at IS NULL`,
           [facilityId],
         );
         if (authRes.rows.length === 0) {
