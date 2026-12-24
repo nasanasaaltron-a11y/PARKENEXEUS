@@ -43,10 +43,10 @@ jobs:
       - name: Test (real-PostgreSQL suite skips without a test DSN)
         run: npm test
 
-      - name: Test Vercel production-environment route fixtures
+      - name: Test Vercel production-environment parity
         env:
           NODE_ENV: production
-        run: node --test backend/tests/api/next-routes.test.js
+        run: npm test
 
       - name: Build
         run: npm run build

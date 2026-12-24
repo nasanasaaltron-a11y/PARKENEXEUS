@@ -319,18 +319,26 @@ test('end-to-end commercial onboarding, isolation, signing, occupancy, recommend
   assert.equal(afterRevokeStore.getFacility('fac_ngp_sitabuldi'), null);
 });
 
-import {
-  GET as getOperatorSubmissions,
-  POST as postOperatorSubmission,
-} from '../../../app/api/workflow/operator/submissions/route.js';
-import { POST as postOperatorOccupancy } from '../../../app/api/workflow/operator/occupancy/route.js';
-import {
-  GET as getCuratorReviews,
-  POST as postCuratorReview,
-} from '../../../app/api/workflow/curator/reviews/route.js';
-import { GET as getPublicFacilitiesRoute } from '../../../app/api/facilities/route.js';
+// Route integration fixtures run inside node --test's isolated test child.
+// Never connect to an inherited deployment database/file when testing auth.
+process.env.NODE_ENV = 'test';
+for (const name of [
+  'DATABASE_URL', 'PARKENEXEUS_WORKFLOW_DB', 'PARKENEXEUS_SINGLE_INSTANCE_DEV',
+  'CURATOR_SIGNING_SECRET',
+]) delete process.env[name];
 
-test('Next.js workflow route handlers fail closed on unauthenticated requests and preserve empty production API', async () => {
+const {
+  GET: getOperatorSubmissions,
+  POST: postOperatorSubmission,
+} = await import('../../../app/api/workflow/operator/submissions/route.js');
+const { POST: postOperatorOccupancy } = await import('../../../app/api/workflow/operator/occupancy/route.js');
+const {
+  GET: getCuratorReviews,
+  POST: postCuratorReview,
+} = await import('../../../app/api/workflow/curator/reviews/route.js');
+const { GET: getPublicFacilitiesRoute } = await import('../../../app/api/facilities/route.js');
+
+test('Next.js workflow route handlers fail closed on unauthenticated requests and preserve empty default discovery', async () => {
   for (const handler of [
     () => getOperatorSubmissions(new Request('http://localhost/api/workflow/operator/submissions')),
     () =>
