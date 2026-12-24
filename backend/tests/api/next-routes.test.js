@@ -1,21 +1,34 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { GET as getHealth } from '../../../app/api/health/route.js';
-import { GET as getFacilities } from '../../../app/api/facilities/route.js';
-import { GET as getFacilityById } from '../../../app/api/facilities/[id]/route.js';
-import {
-  GET as getIncidents,
-  POST as postIncidents,
-} from '../../../app/api/workflow/incidents/route.js';
-import { GET as getIncidentById } from '../../../app/api/workflow/incidents/[reportId]/route.js';
-import * as occupancyRoute from '../../../app/api/workflow/operator/occupancy/route.js';
-import { GET as getIncidentPhoto } from '../../../app/api/workflow/incidents/[reportId]/photos/[photoId]/route.js';
-import { GET as getCuratorIncidents } from '../../../app/api/workflow/curator/incidents/route.js';
-import { GET as getIncidentClusters } from '../../../app/api/workflow/curator/incidents/clusters/route.js';
-import { POST as postIncidentReview } from '../../../app/api/workflow/curator/incidents/[reportId]/review/route.js';
-import { POST as postIncidentRedactions } from '../../../app/api/workflow/curator/incidents/[reportId]/redactions/route.js';
-import { POST as postIncidentExport } from '../../../app/api/workflow/curator/incidents/[reportId]/export/route.js';
+import { execFileSync } from 'node:child_process';
+
+// node --test isolates this file in its own child process. Vercel injects
+// NODE_ENV=production and may expose a real DATABASE_URL during its build;
+// these route fixtures must never import modules with that configuration.
+process.env.NODE_ENV = 'test';
+for (const name of [
+  'DATABASE_URL', 'PARKENEXEUS_WORKFLOW_DB', 'PARKENEXEUS_SINGLE_INSTANCE_DEV',
+  'CURATOR_SIGNING_SECRET', 'PARKENEXEUS_EVIDENCE_STORAGE_DRIVER',
+  'PARKENEXEUS_EVIDENCE_STORAGE_ROOT', 'PARKENEXEUS_EVIDENCE_STORAGE_LOCAL_ONLY',
+  'PARKENEXEUS_DEPLOYMENT_TARGET',
+]) delete process.env[name];
+
+const { GET: getHealth } = await import('../../../app/api/health/route.js');
+const { GET: getFacilities } = await import('../../../app/api/facilities/route.js');
+const { GET: getFacilityById } = await import('../../../app/api/facilities/[id]/route.js');
+const {
+  GET: getIncidents,
+  POST: postIncidents,
+} = await import('../../../app/api/workflow/incidents/route.js');
+const { GET: getIncidentById } = await import('../../../app/api/workflow/incidents/[reportId]/route.js');
+const occupancyRoute = await import('../../../app/api/workflow/operator/occupancy/route.js');
+const { GET: getIncidentPhoto } = await import('../../../app/api/workflow/incidents/[reportId]/photos/[photoId]/route.js');
+const { GET: getCuratorIncidents } = await import('../../../app/api/workflow/curator/incidents/route.js');
+const { GET: getIncidentClusters } = await import('../../../app/api/workflow/curator/incidents/clusters/route.js');
+const { POST: postIncidentReview } = await import('../../../app/api/workflow/curator/incidents/[reportId]/review/route.js');
+const { POST: postIncidentRedactions } = await import('../../../app/api/workflow/curator/incidents/[reportId]/redactions/route.js');
+const { POST: postIncidentExport } = await import('../../../app/api/workflow/curator/incidents/[reportId]/export/route.js');
 
 test('operator occupancy GET fails closed unauthenticated and exposes only GET/POST', async () => {
   const res = await occupancyRoute.GET(
@@ -214,4 +227,39 @@ test('Next.js /api/facilities/[id] returns labelled demo record and 404 for unkn
   assert.equal(badRes.status, 404);
   const badBody = await badRes.json();
   assert.equal(badBody.error.code, 'NOT_FOUND');
+});
+
+test('production route child keeps demo disabled and denies workflow when DB is absent', () => {
+  const script = `
+    import assert from 'node:assert/strict';
+    import { GET as facilities } from './app/api/facilities/route.js';
+    import { GET as detail } from './app/api/facilities/[id]/route.js';
+    import { GET as occupancy } from './app/api/workflow/operator/occupancy/route.js';
+    import { GET as incidents } from './app/api/workflow/incidents/route.js';
+    import { GET as photo } from './app/api/workflow/incidents/[reportId]/photos/[photoId]/route.js';
+    assert.equal(process.env.NODE_ENV, 'production');
+    const listRes = await facilities(new Request('http://localhost/api/facilities?includeDemo=true'));
+    assert.equal(listRes.status, 200);
+    const list = await listRes.json();
+    assert.equal(list.items.length, 0);
+    assert.equal(list.meta.demoIncluded, false);
+    const detailRes = await detail(new Request('http://localhost/api/facilities/fac_demo_002'),
+      { params: Promise.resolve({ id: 'fac_demo_002' }) });
+    assert.equal(detailRes.status, 404);
+    for (const response of [
+      await occupancy(new Request('http://localhost/api/workflow/operator/occupancy')),
+      await incidents(new Request('http://localhost/api/workflow/incidents')),
+      await photo(new Request('http://localhost/api/workflow/incidents/inc/photos/pho'),
+        { params: Promise.resolve({ reportId: 'inc', photoId: 'pho' }) }),
+    ]) {
+      assert.equal(response.status, 503);
+      assert.equal(response.headers.get('cache-control'), 'no-store');
+      assert.equal((await response.json()).error.code, 'PRODUCTION_DB_NOT_CONFIGURED');
+    }
+  `;
+  execFileSync(process.execPath, ['--input-type=module', '-e', script], {
+    cwd: process.cwd(),
+    env: { ...process.env, NODE_ENV: 'production', DATABASE_URL: '', PARKENEXEUS_SINGLE_INSTANCE_DEV: '' },
+    stdio: 'pipe',
+  });
 });
