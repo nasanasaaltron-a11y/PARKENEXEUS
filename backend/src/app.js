@@ -1,7 +1,7 @@
 // Request handler for the read-only API. Exported separately from server.js so
 // tests can mount it on an ephemeral port without touching real HTTP clients.
 
-import { parseBbox, parseIncludeDemo, parseLimit, parseLocality } from './validate.js';
+import { parseBbox, parseIncludeDemo, parseLimit, parseLocality, parseRefPoint } from './validate.js';
 
 // Required by docs/FRONTEND_INTEGRATION.md. No Access-Control-Allow-Credentials:
 // the API uses no cookies or credentials.
@@ -55,12 +55,18 @@ function handleFacilitiesList(res, searchParams, store) {
   }
 
   const includeDemo = parseIncludeDemo(searchParams.get('includeDemo'));
+  const refPoint = parseRefPoint(searchParams.get('refLat'), searchParams.get('refLon'));
+  if (!refPoint.ok) {
+    sendError(res, 400, refPoint.code, refPoint.message);
+    return;
+  }
 
   const { items, meta } = store.queryFacilities({
     bbox: bbox.value,
     locality: locality.value,
     limit: limit.value,
     includeDemo: includeDemo.value,
+    refPoint: refPoint.value,
   });
   sendJson(res, 200, { items, meta });
 }

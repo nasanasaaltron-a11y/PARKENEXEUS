@@ -1,0 +1,1178 @@
+/* ===========================================================================
+   Map-first dashboard theme: dark navy + white + electric blue.
+   Loaded after globals.css. All overrides are scoped to .app-shell so the
+   base stylesheet keeps working for anything rendered outside it.
+   =========================================================================== */
+
+:root {
+  --ink: #f3f7ff;
+  --muted: #a9b8d8;
+  --paper: #050b18;
+  --white: #0b1630;
+  --lime: #7fd0ff;
+  --green: #1f5eff;
+  --line: #223256;
+  --soft: #101d3d;
+  --orange: #ffb36b;
+
+  --surface: #0b1630;
+  --surface-2: #101d3d;
+  --surface-3: #16264c;
+  --surface-4: #1c2f5c;
+  --accent: #1f5eff;
+  --accent-soft: #8ec5ff;
+  --ok: #7ee2a8;
+  --warn: #ffb36b;
+  --danger: #ff8a8a;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.app-shell {
+  color: var(--ink);
+  background:
+    radial-gradient(1100px 560px at 12% -10%, #10224a 0%, transparent 62%),
+    radial-gradient(900px 480px at 100% 10%, #0b1c3d 0%, transparent 58%),
+    var(--paper);
+}
+
+.app-shell :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #9ed0ff;
+  outline-offset: 2px;
+}
+
+/* ------------------------------ chrome ---------------------------------- */
+
+.app-shell .topbar {
+  background: rgba(5, 11, 24, 0.94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+
+.app-shell .brand,
+.app-shell .top-nav .nav-active {
+  color: #ffffff;
+}
+
+.app-shell .brand-symbol {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.app-shell .brand-muted {
+  color: var(--accent-soft);
+}
+
+.app-shell .top-nav,
+.app-shell .top-nav a,
+.app-shell .top-status {
+  color: var(--muted);
+}
+
+.app-shell .top-nav a:hover {
+  color: #ffffff;
+}
+
+.app-shell .status-dot {
+  background: var(--ok);
+}
+
+.app-shell .status-dot.offline {
+  background: var(--danger);
+}
+
+.app-shell .map-live-dot {
+  background: var(--ok);
+}
+
+.app-shell .map-live-dot.connecting {
+  background: var(--warn);
+}
+
+.app-shell .demo-banner-icon {
+  color: #ffd28a;
+}
+
+.app-shell .empty-icon {
+  color: var(--accent-soft);
+}
+
+.app-shell .how-points b {
+  color: var(--accent-soft);
+}
+
+.app-shell .map-ref-cross {
+  background: var(--surface);
+  border-color: var(--accent-soft);
+  color: var(--accent-soft);
+}
+
+.app-shell .welcome-band {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding-top: 34px;
+  padding-bottom: 28px;
+}
+
+.app-shell .welcome-band h1 em,
+.app-shell .how-section h2 em {
+  color: var(--accent-soft);
+}
+
+.app-shell .welcome-band > div:first-child > p,
+.app-shell .welcome-aside span,
+.app-shell .eyebrow {
+  color: var(--muted);
+}
+
+.app-shell .eyebrow > span {
+  background: var(--accent);
+}
+
+.app-shell .aside-icon {
+  border-color: var(--line);
+  color: var(--accent-soft);
+}
+
+/* ------------------------------ surfaces -------------------------------- */
+
+.app-shell .search-panel-wrap,
+.app-shell .facility-card,
+.app-shell .map-panel,
+.app-shell .detail-panel,
+.app-shell .assistant-panel,
+.app-shell .empty-state,
+.app-shell .loading-state,
+.app-shell .portal-auth-bar,
+.app-shell .portal-card,
+.app-shell .incident-card,
+.app-shell .incident-photo-block {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.app-shell .error-panel {
+  background: rgba(255, 138, 138, 0.07);
+  border-color: #6b2f2f;
+  color: var(--ink);
+}
+
+.app-shell .error-panel strong {
+  color: #ffb4b4;
+}
+
+.app-shell .error-panel span {
+  color: #e6b9b9;
+}
+
+.app-shell .how-section {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+.app-shell .footer {
+  background: #03081a;
+  border-top: 1px solid var(--line);
+  color: #dfe8ff;
+}
+
+.app-shell .footer .brand-muted {
+  color: var(--accent-soft);
+}
+
+.app-shell .footer > span {
+  color: var(--muted);
+}
+
+/* ------------------------------ text ------------------------------------ */
+
+.app-shell .workspace-heading p,
+.app-shell .detail-head p,
+.app-shell .facility-location,
+.app-shell .facility-type,
+.app-shell .list-footnote,
+.app-shell .assistant-head span,
+.app-shell .portal-hint,
+.app-shell .portal-subhead,
+.app-shell .incident-facts dt,
+.app-shell .map-toolbar,
+.app-shell .map-legend,
+.app-shell .map-attribution-bar,
+.app-shell .map-coord-bounds,
+.app-shell .results-top,
+.app-shell .record-count span,
+.app-shell .detail-stats span,
+.app-shell .detail-section h4,
+.app-shell .provenance p strong,
+.app-shell .empty-state p,
+.app-shell .loading-state,
+.app-shell .last-updated,
+.app-shell .card-number,
+.app-shell .card-arrow,
+.app-shell .availability small,
+.app-shell .bbox-field span,
+.app-shell .candidate-meta-pill,
+.app-shell .candidates-locked-note,
+.app-shell .incident-photo-loading,
+.app-shell .redaction-numeric label span,
+.app-shell .incident-timeline code,
+.app-shell .rail-hint,
+.app-shell .rail-facts dt {
+  color: var(--muted);
+}
+
+.app-shell h1,
+.app-shell h2,
+.app-shell h3,
+.app-shell h4,
+.app-shell .workspace-heading h2,
+.app-shell .detail-stats strong,
+.app-shell .detail-section p,
+.app-shell .assistant-head strong,
+.app-shell .map-toolbar > div,
+.app-shell .results-top b,
+.app-shell .record-count strong,
+.app-shell .map-3d-telemetry strong {
+  color: #ffffff;
+}
+
+.app-shell .provenance-link,
+.app-shell .map-attribution-bar a,
+.app-shell .bbox-toggle,
+.app-shell .incident-link {
+  color: var(--accent-soft);
+}
+
+/* ------------------------------ inputs ---------------------------------- */
+
+.app-shell input,
+.app-shell select,
+.app-shell textarea,
+.app-shell .bbox-field input,
+.app-shell .assistant-form input,
+.app-shell .portal-auth-bar input,
+.app-shell .portal-fields input,
+.app-shell .portal-fields select,
+.app-shell .portal-fields textarea,
+.app-shell .portal-reason input,
+.app-shell .redaction-numeric input {
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.app-shell input::placeholder,
+.app-shell textarea::placeholder {
+  color: #7d8db0;
+}
+
+.app-shell .search-field,
+.app-shell .area-field {
+  background: var(--surface-2);
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.app-shell .search-field input,
+.app-shell .area-field input {
+  background: transparent;
+}
+
+.app-shell .search-field:focus-within,
+.app-shell .area-field:focus-within,
+.app-shell .bbox-field input:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(31, 94, 255, 0.35);
+}
+
+/* ------------------------------ buttons --------------------------------- */
+
+.app-shell .search-button,
+.app-shell .assistant-form button,
+.app-shell .portal-auth-bar button,
+.app-shell .portal-submit,
+.app-shell .curator-actions button,
+.app-shell .map-mode-group button.mode-active,
+.app-shell .map-controls button.mode-active,
+.app-shell .catalog-switcher button.catalog-active,
+.app-shell .empty-state .primary-empty-btn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.app-shell .search-button span {
+  color: #cfe4ff;
+}
+
+.app-shell .map-controls button,
+.app-shell .map-neighbourhood-select,
+.app-shell .bbox-preset,
+.app-shell .bbox-clear,
+.app-shell .catalog-switcher button,
+.app-shell .empty-state button,
+.app-shell .error-panel button,
+.app-shell .redaction-numeric button,
+.app-shell .redaction-regions button,
+.app-shell .incident-secondary,
+.app-shell .incident-download {
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.app-shell .map-controls button:hover,
+.app-shell .bbox-preset:hover,
+.app-shell .bbox-clear:hover,
+.app-shell .catalog-switcher button:hover,
+.app-shell .empty-state button:hover,
+.app-shell .incident-secondary:hover {
+  background: var(--surface-3);
+  border-color: var(--accent);
+}
+
+.app-shell .map-mode-group {
+  border-color: var(--line);
+}
+
+.app-shell .filter-tabs button {
+  color: var(--muted);
+}
+
+.app-shell .filter-tabs button.filter-active {
+  background: rgba(31, 94, 255, 0.2);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.app-shell .toggle-track {
+  background: #33456b;
+}
+
+.app-shell .toggle-track:after {
+  background: #eaf2ff;
+}
+
+.app-shell .demo-toggle input:checked + .toggle-track {
+  background: var(--accent);
+}
+
+/* ------------------------------ cards / tags ---------------------------- */
+
+.app-shell .facility-card:hover,
+.app-shell .facility-selected {
+  background: var(--surface-3);
+  border-color: var(--accent);
+}
+
+.app-shell .facility-selected {
+  box-shadow: inset 4px 0 var(--accent);
+}
+
+.app-shell .facility-icon {
+  background: var(--surface-3);
+  color: var(--accent-soft);
+}
+
+.app-shell .tag-verified {
+  background: rgba(126, 226, 168, 0.14);
+  color: #8ceab3;
+  border-color: #2f6b4a;
+}
+
+.app-shell .tag-demo {
+  background: rgba(255, 179, 107, 0.14);
+  color: #ffc98a;
+  border-color: #6b4f1d;
+}
+
+.app-shell .tag-candidate {
+  background: rgba(143, 197, 255, 0.14);
+  color: #9fd0ff;
+  border-color: #234a73;
+}
+
+.app-shell .distance-pill {
+  background: rgba(31, 94, 255, 0.18);
+  color: #a9cdff;
+}
+
+.app-shell .availability {
+  color: var(--ink);
+}
+
+.app-shell .availability-dot {
+  background: var(--muted);
+}
+
+.app-shell .availability.known .availability-dot {
+  background: var(--ok);
+}
+
+.app-shell .availability.stale .availability-dot {
+  background: var(--warn);
+}
+
+/* ------------------------------ banners / status ------------------------ */
+
+.app-shell .demo-banner,
+.app-shell .fallback-banner {
+  background: #2a1f0b;
+  border-color: #6b4f1d;
+}
+
+.app-shell .demo-banner strong,
+.app-shell .fallback-banner strong {
+  color: #ffd28a;
+}
+
+.app-shell .demo-banner div span,
+.app-shell .fallback-banner span {
+  color: #e8cfa2;
+}
+
+.app-shell .demo-banner button,
+.app-shell .fallback-banner button {
+  background: #3a2a0f;
+  color: #ffe1a8;
+  border-color: #6b4f1d;
+}
+
+.app-shell .candidate-banner {
+  background: #0e2036;
+  border-color: #234a73;
+}
+
+.app-shell .candidate-banner strong {
+  color: #9fd0ff;
+}
+
+.app-shell .candidate-banner div span {
+  color: #bcd7f2;
+}
+
+.app-shell .candidate-banner button {
+  background: #12294a;
+  color: #cfe6ff;
+  border-color: #234a73;
+}
+
+.app-shell .portal-actor {
+  background: rgba(31, 94, 255, 0.14);
+  border-color: #2b4a86;
+  color: #dbe8ff;
+}
+
+.app-shell .portal-status {
+  background: rgba(126, 226, 168, 0.1);
+  border-color: #2f6b4a;
+  color: #b8f0cd;
+}
+
+.app-shell .portal-list li,
+.app-shell .incident-select-list button,
+.app-shell .redaction-regions li,
+.app-shell .cluster-card,
+.app-shell .incident-export-preview {
+  background: var(--surface-2);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.app-shell .portal-badge,
+.app-shell .incident-status {
+  background: rgba(169, 184, 216, 0.12);
+  color: #c5d2ea;
+}
+
+.app-shell .incident-select-list button.is-selected {
+  background: var(--surface-3);
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 var(--accent);
+}
+
+.app-shell .assistant-reply {
+  background: var(--surface-2);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.app-shell .assistant-error {
+  color: #ff9b9b;
+}
+
+.app-shell .disclaimer,
+.app-shell .data-footnote,
+.app-shell .candidates-locked-note {
+  background: var(--surface-2);
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.app-shell .detail-placeholder {
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.app-shell .spinner {
+  border-color: var(--line);
+  border-top-color: var(--accent);
+}
+
+/* ------------------------------ map ------------------------------------- */
+
+.app-shell .map-canvas {
+  background: radial-gradient(circle at 50% 35%, #0f1c38 0%, #070f22 100%);
+  border-color: var(--line);
+}
+
+.app-shell .map-3d-base {
+  background: #0a1428;
+  border-color: #1d2f55;
+  box-shadow: 0 24px 36px rgba(0, 0, 0, 0.55);
+}
+
+.app-shell .map-road {
+  background: #1a2a4d;
+  border-color: #2a3f6b;
+}
+
+.app-shell .map-park {
+  background: #0f2a26;
+  border-color: #1f4a3d;
+}
+
+.app-shell .block-top {
+  background: #16264c;
+  border-color: #2a3f6b;
+}
+
+.app-shell .block-front {
+  background: #122040;
+  border-color: #22345c;
+}
+
+.app-shell .block-side {
+  background: #0f1b35;
+  border-color: #1d2f55;
+}
+
+.app-shell .map-place {
+  color: #a9b8d8;
+}
+
+.app-shell .map-axis {
+  background: rgba(142, 197, 255, 0.14);
+}
+
+.app-shell .map-gridlines {
+  background-image:
+    linear-gradient(rgba(142, 197, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(142, 197, 255, 0.07) 1px, transparent 1px);
+}
+
+.app-shell .map-locality-label {
+  color: #cfe0ff;
+  text-shadow: 0 0 3px #050b18, 0 0 3px #050b18;
+}
+
+.app-shell .map-street-label {
+  color: #9fb3d8;
+  text-shadow: 0 0 3px #050b18, 0 0 3px #050b18;
+}
+
+.app-shell .map-street-label.is-trunk {
+  color: #ffd28a;
+}
+
+.app-shell .map-street-label.is-primary {
+  color: #cfe0ff;
+}
+
+.app-shell .map-locality-label.landmark-transit,
+.app-shell .map-locality-label.landmark-hospital,
+.app-shell .map-locality-label.landmark-market,
+.app-shell .map-locality-label.landmark-government {
+  background: rgba(5, 11, 24, 0.82);
+}
+
+.app-shell .map-3d-telemetry {
+  background: var(--surface-2);
+  border-color: var(--line);
+  color: #c5d2ea;
+}
+
+.app-shell .map-height-state {
+  color: #c5d2ea;
+}
+
+.app-shell .building-height-tip {
+  color: #eaf1ff;
+}
+
+.app-shell .building-height-tip span {
+  color: #b8c8e6;
+}
+
+.app-shell .maplibregl-popup-content {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+.app-shell .maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
+  border-top-color: var(--surface);
+}
+
+.app-shell .maplibregl-popup-anchor-top .maplibregl-popup-tip {
+  border-bottom-color: var(--surface);
+}
+
+.app-shell .maplibregl-popup-anchor-left .maplibregl-popup-tip {
+  border-right-color: var(--surface);
+}
+
+.app-shell .maplibregl-popup-anchor-right .maplibregl-popup-tip {
+  border-left-color: var(--surface);
+}
+
+.app-shell .map-empty,
+.app-shell .map-scale-note,
+.app-shell .map-north-arrow,
+.app-shell .map-ref-label,
+.app-shell .map-scale-bar,
+.app-shell .map-loading-overlay {
+  background: rgba(11, 22, 48, 0.92);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.app-shell .map-loading-overlay {
+  color: var(--muted);
+}
+
+.app-shell .map-pin-3d {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.app-shell .map-pin-3d.is-candidate {
+  background: #2f5573;
+  color: #eef5fb;
+}
+
+.app-shell .map-pin-3d.is-demo {
+  background: #9a6021;
+  color: #fff6e6;
+}
+
+.app-shell .map-pin-3d.active {
+  background: var(--lime);
+  color: #06122a;
+  border-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(127, 208, 255, 0.45), 0 8px 18px rgba(0, 0, 0, 0.45);
+}
+
+.app-shell .map-3d-stem {
+  background: #355a85;
+}
+
+.app-shell .map-3d-marker-anchor.active .map-3d-stem {
+  background: #4d8fc4;
+}
+
+.app-shell .map-3d-callout {
+  background: rgba(5, 11, 24, 0.95);
+  border-color: var(--lime);
+  color: #f3f7ff;
+}
+
+.app-shell .map-3d-callout span {
+  color: #b8c8e6;
+}
+
+.app-shell .legend-verified,
+.app-shell .ml-pin.is-verified {
+  background: var(--accent);
+}
+
+.app-shell .legend-candidate,
+.app-shell .ml-pin.is-candidate {
+  background: #2f5573;
+}
+
+.app-shell .legend-demo,
+.app-shell .ml-pin.is-demo {
+  background: #9a6021;
+}
+
+.app-shell .legend-selected,
+.app-shell .ml-pin.is-selected {
+  background: var(--lime);
+  color: #06122a;
+}
+
+.app-shell .legend-ref {
+  background: transparent;
+  border: 2px solid var(--accent-soft);
+}
+
+.app-shell .ml-ref-marker span {
+  background: var(--surface);
+  border-color: var(--accent-soft);
+  color: var(--accent-soft);
+}
+
+.app-shell .ml-ref-marker small {
+  background: rgba(11, 22, 48, 0.92);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+/* ------------------------------ incident widgets ------------------------ */
+
+.app-shell .fallback-map-wrap .map-scale-note,
+.app-shell .map-scale-note {
+  background: rgba(11, 22, 48, 0.92);
+}
+
+.app-shell .incident-fieldset {
+  border-color: var(--line);
+}
+
+.app-shell .incident-dedup {
+  background: rgba(143, 197, 255, 0.08);
+  border-color: #234a73;
+}
+
+.app-shell .incident-description {
+  background: var(--surface-2);
+  border-left-color: var(--accent);
+}
+
+.app-shell .incident-photo-img {
+  border-color: var(--line);
+}
+
+.app-shell .redaction-stage {
+  background: #03081a;
+  border-color: var(--line);
+}
+
+.app-shell .redaction-box {
+  border-color: #ffd400;
+  background: rgba(255, 212, 0, 0.18);
+}
+
+.app-shell .freshness-pill.is-fresh {
+  background: rgba(126, 226, 168, 0.14);
+  border-color: #2f6b4a;
+  color: #8ceab3;
+}
+
+.app-shell .freshness-pill.is-stale {
+  background: rgba(255, 179, 107, 0.14);
+  border-color: #6b4f1d;
+  color: #ffc98a;
+}
+
+.app-shell .freshness-pill.is-unknown {
+  background: rgba(169, 184, 216, 0.12);
+  border-color: #3a4c74;
+  color: #c5d2ea;
+}
+
+.app-shell .incident-status.is-approved {
+  background: rgba(126, 226, 168, 0.14);
+  color: #8ceab3;
+}
+
+.app-shell .incident-status.is-rejected {
+  background: rgba(255, 138, 138, 0.14);
+  color: #ffb4b4;
+}
+
+.app-shell .incident-status.is-duplicate {
+  background: rgba(143, 197, 255, 0.14);
+  color: #9fd0ff;
+}
+
+.app-shell .cluster-state {
+  background: rgba(169, 184, 216, 0.12);
+  color: #c5d2ea;
+}
+
+.app-shell .cluster-state.is-active_fresh {
+  background: rgba(126, 226, 168, 0.14);
+  color: #8ceab3;
+}
+
+.app-shell .cluster-state.is-historical {
+  background: rgba(255, 179, 107, 0.14);
+  color: #ffc98a;
+}
+
+.app-shell .cluster-state.is-unknown {
+  background: rgba(169, 184, 216, 0.12);
+  color: #c5d2ea;
+}
+
+/* ===========================================================================
+   Dashboard layout
+   =========================================================================== */
+
+.dashboard-hero {
+  width: min(1180px, calc(100% - 64px));
+  margin: 0 auto;
+  padding-top: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 2.05fr) minmax(330px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.dashboard-map {
+  min-width: 0;
+}
+
+.dashboard-map .map-canvas {
+  height: 520px;
+}
+
+.dashboard-rail {
+  position: sticky;
+  top: 14px;
+  align-self: start;
+  max-height: calc(100vh - 28px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-right: 2px;
+}
+
+.rail-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 14px;
+}
+
+.rail-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.rail-head h2 {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.rail-index {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  color: var(--accent-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 7px;
+}
+
+.rail-facts {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.rail-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 6px;
+}
+
+.rail-facts dt {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.rail-facts dd {
+  margin: 0;
+  font-size: 12.5px;
+  text-align: right;
+  font-weight: 600;
+  max-width: 62%;
+}
+
+.rail-hint {
+  font-size: 11.5px;
+  margin: 8px 0 0;
+}
+
+.rail-hotspots {
+  margin-top: 14px;
+}
+
+.rail-hotspots h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0 0 8px;
+  color: #ffffff;
+}
+
+.hotspot-states {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hotspot-state {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 11.5px;
+  background: var(--surface-2);
+}
+
+.hotspot-state strong {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+.hotspot-state.is-active_fresh {
+  border-left: 3px solid var(--ok);
+}
+
+.hotspot-state.is-historical {
+  border-left: 3px solid var(--warn);
+}
+
+.hotspot-state.is-unknown {
+  border-left: 3px solid var(--muted);
+}
+
+.rail-assistant {
+  margin-top: 14px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.rail-recommendations {
+  margin-top: 14px;
+}
+
+.rail-recommendations h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0 0 8px;
+  color: #ffffff;
+}
+
+.rail-recommendations ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rail-recommendation {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 8px 10px;
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rail-rec-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rail-rec-head strong {
+  font-size: 12px;
+  flex: 1;
+  min-width: 100px;
+}
+
+.rail-rec-head button {
+  min-height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 11px;
+}
+
+.rail-recommendation ul {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.rail-assistant .assistant-form input {
+  min-width: 0;
+}
+
+.task-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.task-card {
+  min-height: 44px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.task-card:hover {
+  border-color: var(--accent);
+  background: var(--surface-3);
+}
+
+.task-card strong {
+  font-size: 12.5px;
+}
+
+.task-card span {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.task-card em {
+  font-style: normal;
+  font-size: 10.5px;
+  color: var(--accent-soft);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.detail-column {
+  min-width: 0;
+}
+
+/* ===========================================================================
+   Responsive
+   =========================================================================== */
+
+@media (max-width: 900px) {
+  .dashboard-hero {
+    grid-template-columns: 1fr;
+    width: calc(100% - 48px);
+  }
+
+  .dashboard-map {
+    order: -1;
+  }
+
+  .dashboard-map .map-canvas {
+    height: 380px;
+  }
+
+  .dashboard-rail {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-hero {
+    width: calc(100% - 32px);
+    padding-top: 14px;
+  }
+
+  .dashboard-map .map-canvas {
+    height: 300px;
+  }
+
+  .rail-card {
+    padding: 12px;
+  }
+
+  .rail-facts div {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .rail-facts dd {
+    max-width: 100%;
+    text-align: left;
+  }
+
+  /* Touch targets >= 44px for interactive controls. */
+  .app-shell button,
+  .app-shell .incident-download,
+  .app-shell .catalog-switcher button,
+  .app-shell .map-controls button,
+  .app-shell .filter-tabs button,
+  .app-shell .map-mode-group button,
+  .app-shell .task-card,
+  .app-shell .redaction-regions button,
+  .app-shell .redaction-numeric button,
+  .app-shell .bbox-preset,
+  .app-shell .bbox-clear {
+    min-height: 44px;
+  }
+
+  .app-shell .ml-pin {
+    width: 44px;
+    height: 44px;
+  }
+
+  .app-shell .incident-radio,
+  .app-shell .incident-checkbox {
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .app-shell .welcome-band {
+    padding-top: 24px;
+    padding-bottom: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell *,
+  .app-shell *::before,
+  .app-shell *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

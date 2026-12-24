@@ -1,0 +1,1121 @@
+{
+  "metadata": {
+    "sourceName": "OpenStreetMap Overpass API",
+    "sourceUrl": "https://www.openstreetmap.org/copyright",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+    "derivativeTerms": "Derivative databases made from this extract must be shared under ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1.0/).",
+    "query": "[out:json][timeout:25];(node[\"amenity\"=\"parking\"](21.11,79.04,21.18,79.13);way[\"amenity\"=\"parking\"](21.11,79.04,21.18,79.13);relation[\"amenity\"=\"parking\"](21.11,79.04,21.18,79.13););out body center;",
+    "bbox": [
+      79.04,
+      21.11,
+      79.13,
+      21.18
+    ],
+    "retrievedAt": "2026-12-23T13:47:16.206Z",
+    "rawFile": "backend/data/raw/nagpur-osm-parking.overpass.json",
+    "rawBytes": 10751,
+    "rawSha256": "87fab60b34a1275499e7f9e1665267361c4988fef7c2e59deefc94f812de3323",
+    "rawElementCount": 35,
+    "candidateCount": 35
+  },
+  "candidates": [
+    {
+      "id": "osm_node_3143169178",
+      "osmType": "node",
+      "osmId": 3143169178,
+      "name": "Wahan Thikana",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.160908,
+      "longitude": 79.0912979,
+      "facilityType": "other",
+      "osmTags": {
+        "amenity": "parking",
+        "name": "Wahan Thikana"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/node/3143169178",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_node_3201880900",
+      "osmType": "node",
+      "osmId": 3201880900,
+      "name": "Unnamed OSM parking (node/3201880900)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1291305,
+      "longitude": 79.0677933,
+      "facilityType": "other",
+      "osmTags": {
+        "amenity": "parking"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/node/3201880900",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_node_10238293576",
+      "osmType": "node",
+      "osmId": 10238293576,
+      "name": "Unnamed OSM parking (node/10238293576)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1767595,
+      "longitude": 79.0616622,
+      "facilityType": "garage",
+      "osmTags": {
+        "access": "permit",
+        "amenity": "parking",
+        "operator": "RCOEM office parking",
+        "parking": "underground"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/node/10238293576",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_node_11911714409",
+      "osmType": "node",
+      "osmId": 11911714409,
+      "name": "Unnamed OSM parking (node/11911714409)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1446347,
+      "longitude": 79.1159677,
+      "facilityType": "other",
+      "osmTags": {
+        "amenity": "parking",
+        "surface": "asphalt"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/node/11911714409",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_27112505",
+      "osmType": "way",
+      "osmId": 27112505,
+      "name": "Unnamed OSM parking (way/27112505)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1332726,
+      "longitude": 79.0465285,
+      "facilityType": "other",
+      "osmTags": {
+        "amenity": "parking",
+        "toilets:wheelchair": "no",
+        "wheelchair": "limited"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/27112505",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_189373919",
+      "osmType": "way",
+      "osmId": 189373919,
+      "name": "Unnamed OSM parking (way/189373919)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1206736,
+      "longitude": 79.1143673,
+      "facilityType": "other",
+      "osmTags": {
+        "access": "yes",
+        "amenity": "parking",
+        "park_ride": "yes"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/189373919",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_327124901",
+      "osmType": "way",
+      "osmId": 327124901,
+      "name": "Unnamed OSM parking (way/327124901)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1640025,
+      "longitude": 79.0611874,
+      "facilityType": "other",
+      "osmTags": {
+        "amenity": "parking"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/327124901",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_387468043",
+      "osmType": "way",
+      "osmId": 387468043,
+      "name": "Unnamed OSM parking (way/387468043)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1245981,
+      "longitude": 79.0904307,
+      "facilityType": "other",
+      "osmTags": {
+        "amenity": "parking"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/387468043",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_463130899",
+      "osmType": "way",
+      "osmId": 463130899,
+      "name": "Unnamed OSM parking (way/463130899)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1713528,
+      "longitude": 79.0811661,
+      "facilityType": "surface",
+      "osmTags": {
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/463130899",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_554219926",
+      "osmType": "way",
+      "osmId": 554219926,
+      "name": "Unnamed OSM parking (way/554219926)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1231546,
+      "longitude": 79.0704839,
+      "facilityType": "other",
+      "osmTags": {
+        "amenity": "parking",
+        "building": "parking"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/554219926",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_616867312",
+      "osmType": "way",
+      "osmId": 616867312,
+      "name": "Unnamed OSM parking (way/616867312)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1714086,
+      "longitude": 79.0795803,
+      "facilityType": "other",
+      "osmTags": {
+        "amenity": "parking"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/616867312",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_657136115",
+      "osmType": "way",
+      "osmId": 657136115,
+      "name": "Unnamed OSM parking (way/657136115)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1247523,
+      "longitude": 79.0905015,
+      "facilityType": "other",
+      "osmTags": {
+        "amenity": "parking",
+        "parking": "sheds"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/657136115",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_1059541305",
+      "osmType": "way",
+      "osmId": 1059541305,
+      "name": "Unnamed OSM parking (way/1059541305)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1225527,
+      "longitude": 79.0511484,
+      "facilityType": "street",
+      "osmTags": {
+        "access": "yes",
+        "amenity": "parking",
+        "fee": "no",
+        "operator": "Visitor's Parking",
+        "parking": "street_side"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/1059541305",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_1059541308",
+      "osmType": "way",
+      "osmId": 1059541308,
+      "name": "Unnamed OSM parking (way/1059541308)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1228209,
+      "longitude": 79.0519905,
+      "facilityType": "street",
+      "osmTags": {
+        "access": "private",
+        "amenity": "parking",
+        "parking": "street_side"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/1059541308",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_1059541309",
+      "osmType": "way",
+      "osmId": 1059541309,
+      "name": "Unnamed OSM parking (way/1059541309)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.122374,
+      "longitude": 79.0528178,
+      "facilityType": "street",
+      "osmTags": {
+        "access": "private",
+        "amenity": "parking",
+        "parking": "street_side"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/1059541309",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_1059541310",
+      "osmType": "way",
+      "osmId": 1059541310,
+      "name": "Unnamed OSM parking (way/1059541310)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1222345,
+      "longitude": 79.0528212,
+      "facilityType": "street",
+      "osmTags": {
+        "access": "private",
+        "amenity": "parking",
+        "parking": "street_side"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/1059541310",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_1059541313",
+      "osmType": "way",
+      "osmId": 1059541313,
+      "name": "Unnamed OSM parking (way/1059541313)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1216158,
+      "longitude": 79.0518447,
+      "facilityType": "surface",
+      "osmTags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/1059541313",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_1119416843",
+      "osmType": "way",
+      "osmId": 1119416843,
+      "name": "Unnamed OSM parking (way/1119416843)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1775605,
+      "longitude": 79.0614934,
+      "facilityType": "surface",
+      "osmTags": {
+        "access": "private",
+        "amenity": "parking",
+        "parking": "surface"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/1119416843",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_1119416859",
+      "osmType": "way",
+      "osmId": 1119416859,
+      "name": "Unnamed OSM parking (way/1119416859)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1753193,
+      "longitude": 79.0604895,
+      "facilityType": "other",
+      "osmTags": {
+        "amenity": "parking",
+        "operator": "RCOEM"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/1119416859",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_1119416874",
+      "osmType": "way",
+      "osmId": 1119416874,
+      "name": "Unnamed OSM parking (way/1119416874)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1778776,
+      "longitude": 79.0614718,
+      "facilityType": "street",
+      "osmTags": {
+        "amenity": "parking",
+        "parking": "street_side"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/1119416874",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_1150930048",
+      "osmType": "way",
+      "osmId": 1150930048,
+      "name": "Unnamed OSM parking (way/1150930048)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1237785,
+      "longitude": 79.0510183,
+      "facilityType": "surface",
+      "osmTags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/1150930048",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_1150930049",
+      "osmType": "way",
+      "osmId": 1150930049,
+      "name": "Unnamed OSM parking (way/1150930049)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1243946,
+      "longitude": 79.0514821,
+      "facilityType": "surface",
+      "osmTags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/1150930049",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_1150930052",
+      "osmType": "way",
+      "osmId": 1150930052,
+      "name": "Unnamed OSM parking (way/1150930052)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.123101,
+      "longitude": 79.0504507,
+      "facilityType": "surface",
+      "osmTags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/1150930052",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_1225840506",
+      "osmType": "way",
+      "osmId": 1225840506,
+      "name": "Unnamed OSM parking (way/1225840506)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.150168,
+      "longitude": 79.0806943,
+      "facilityType": "other",
+      "osmTags": {
+        "amenity": "parking"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/1225840506",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_1251505028",
+      "osmType": "way",
+      "osmId": 1251505028,
+      "name": "Unnamed OSM parking (way/1251505028)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.136731,
+      "longitude": 79.0919139,
+      "facilityType": "other",
+      "osmTags": {
+        "amenity": "parking"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/1251505028",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_1258972331",
+      "osmType": "way",
+      "osmId": 1258972331,
+      "name": "Unnamed OSM parking (way/1258972331)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1421786,
+      "longitude": 79.1128715,
+      "facilityType": "other",
+      "osmTags": {
+        "amenity": "parking"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/1258972331",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_1259069949",
+      "osmType": "way",
+      "osmId": 1259069949,
+      "name": "Unnamed OSM parking (way/1259069949)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1497132,
+      "longitude": 79.1027998,
+      "facilityType": "other",
+      "osmTags": {
+        "amenity": "parking"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/1259069949",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_1259598638",
+      "osmType": "way",
+      "osmId": 1259598638,
+      "name": "Unnamed OSM parking (way/1259598638)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1462613,
+      "longitude": 79.1096195,
+      "facilityType": "other",
+      "osmTags": {
+        "amenity": "parking"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/1259598638",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_1259656572",
+      "osmType": "way",
+      "osmId": 1259656572,
+      "name": "Unnamed OSM parking (way/1259656572)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1365806,
+      "longitude": 79.0967011,
+      "facilityType": "other",
+      "osmTags": {
+        "amenity": "parking"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/1259656572",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_1265412240",
+      "osmType": "way",
+      "osmId": 1265412240,
+      "name": "Unnamed OSM parking (way/1265412240)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1365251,
+      "longitude": 79.0951738,
+      "facilityType": "other",
+      "osmTags": {
+        "access": "private",
+        "amenity": "parking"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/1265412240",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_1270373616",
+      "osmType": "way",
+      "osmId": 1270373616,
+      "name": "Unnamed OSM parking (way/1270373616)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1481279,
+      "longitude": 79.0983298,
+      "facilityType": "other",
+      "osmTags": {
+        "amenity": "parking"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/1270373616",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_1274369299",
+      "osmType": "way",
+      "osmId": 1274369299,
+      "name": "Unnamed OSM parking (way/1274369299)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1365861,
+      "longitude": 79.0902703,
+      "facilityType": "other",
+      "osmTags": {
+        "amenity": "parking"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/1274369299",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_1283616552",
+      "osmType": "way",
+      "osmId": 1283616552,
+      "name": "Unnamed OSM parking (way/1283616552)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1398555,
+      "longitude": 79.0931945,
+      "facilityType": "street",
+      "osmTags": {
+        "access": "yes",
+        "amenity": "parking",
+        "parking": "lane",
+        "surface": "asphalt"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/1283616552",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_way_1311698052",
+      "osmType": "way",
+      "osmId": 1311698052,
+      "name": "Unnamed OSM parking (way/1311698052)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1529661,
+      "longitude": 79.0877091,
+      "facilityType": "other",
+      "osmTags": {
+        "amenity": "parking"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/way/1311698052",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    },
+    {
+      "id": "osm_relation_15552144",
+      "osmType": "relation",
+      "osmId": 15552144,
+      "name": "Unnamed OSM parking (relation/15552144)",
+      "locality": "Nagpur (OSM bbox)",
+      "address": "Address not tagged in OSM",
+      "latitude": 21.1249493,
+      "longitude": 79.0520432,
+      "facilityType": "surface",
+      "osmTags": {
+        "access": "customers",
+        "amenity": "parking",
+        "fee": "no",
+        "parking": "surface",
+        "type": "multipolygon"
+      },
+      "status": "candidate_unverified",
+      "operatorVerified": false,
+      "availability": {
+        "state": "unknown",
+        "spacesFree": null,
+        "spacesTotal": null,
+        "source": null,
+        "observedAt": null
+      },
+      "source": {
+        "name": "OpenStreetMap Overpass API",
+        "url": "https://www.openstreetmap.org/relation/15552144",
+        "license": "ODbL-1.0",
+        "attribution": "© OpenStreetMap contributors — Available under ODbL 1.0",
+        "retrievedAt": "2026-12-23T13:47:16.206Z"
+      }
+    }
+  ]
+}

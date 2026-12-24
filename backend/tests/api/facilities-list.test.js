@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createStore } from '../../src/store.js';
 import {
+  OBSERVED_AT,
   createFixtureStore,
+  curatorAuthFor,
   demoRecord,
   requestJson,
   startTestServer,
@@ -102,8 +104,11 @@ test('valid bbox filters by coordinates, inclusive of the edges', async (t) => {
 });
 
 test('unknown and stale availability never expose a current spacesFree', async (t) => {
+  const v = verifiedRecord();
   const store = createStore({
-    facilities: [verifiedRecord()],
+    facilities: [v],
+    authorizations: [curatorAuthFor(v)],
+    now: () => Date.parse(OBSERVED_AT) + 60_000,
     demoFacilities: [
       demoRecord({
         id: 'fac_demo_stale',

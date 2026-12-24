@@ -3,6 +3,7 @@
 
 import http from 'node:http';
 import { createApp } from '../../src/app.js';
+import { computeApprovedRecordDigest } from '../../src/ingest.js';
 import { createStore } from '../../src/store.js';
 
 export const RETRIEVED_AT = '2026-12-19T14:00:00.000Z';
@@ -37,7 +38,9 @@ function baseRecord(overrides = {}) {
       observedAt: null,
     },
     conditions: ['Test fixture'],
+    sourceRevision: 'rev-test-1',
     source: {
+      id: 'src_test_fixtures',
       name: 'PARKENEXEUS test fixtures',
       url: 'local://tests/fixtures',
       license: 'test-only',
@@ -105,20 +108,38 @@ export function demoRecord(overrides = {}) {
   });
 }
 
-export function createFixtureStore({ facilities, demoFacilities } = {}) {
+export function curatorAuthFor(record) {
+  const v = record.verification ?? {};
+  return {
+    facilityId: record.id,
+    sourceId: record.source?.id ?? record.source?.name ?? 'src_test_fixtures',
+    sourceRevision: record.sourceRevision ?? 'rev-test-1',
+    approvedDigest: computeApprovedRecordDigest(record, v),
+    decision: v.state === 'verified' ? 'approved' : 'rejected',
+    sourceRight: v.sourceRight === true,
+    operatorAuthorization: v.operatorAuthorization === true,
+    conditionsVerified: v.conditionsVerified === true,
+    evidence: v.evidence ?? [],
+    verifiedAt: v.verifiedAt ?? null,
+    reviewedBy: 'test-curator',
+  };
+}
+
+export function createFixtureStore({ facilities, demoFacilities, authorizations, now } = {}) {
+  const resolvedFacilities = facilities ?? [
+    verifiedRecord(),
+    verifiedRecord({
+      id: 'fac_verified_munich',
+      name: 'Verified Munich Lot',
+      displayName: 'Verified Munich Lot',
+      locality: 'Munich',
+      latitude: 48.1372,
+      longitude: 11.5756,
+    }),
+    unverifiedRecord(),
+  ];
   return createStore({
-    facilities: facilities ?? [
-      verifiedRecord(),
-      verifiedRecord({
-        id: 'fac_verified_munich',
-        name: 'Verified Munich Lot',
-        displayName: 'Verified Munich Lot',
-        locality: 'Munich',
-        latitude: 48.1372,
-        longitude: 11.5756,
-      }),
-      unverifiedRecord(),
-    ],
+    facilities: resolvedFacilities,
     demoFacilities: demoFacilities ?? [
       demoRecord(),
       demoRecord({
@@ -130,6 +151,10 @@ export function createFixtureStore({ facilities, demoFacilities } = {}) {
         longitude: -122.4194,
       }),
     ],
+    authorizations:
+      authorizations ??
+      resolvedFacilities.filter((f) => f.verification?.state === 'verified').map(curatorAuthFor),
+    now: now ?? (() => Date.parse(OBSERVED_AT) + 60_000),
   });
 }
 

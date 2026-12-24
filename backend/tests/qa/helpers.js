@@ -6,6 +6,7 @@
 
 import http from 'node:http';
 import { createApp } from '../../src/app.js';
+import { computeApprovedRecordDigest } from '../../src/ingest.js';
 import { createStore } from '../../src/store.js';
 
 export const RETRIEVED_AT = '2026-12-19T14:00:00.000Z';
@@ -40,7 +41,9 @@ function baseRecord(overrides = {}) {
       observedAt: null,
     },
     conditions: ['QA fixture'],
+    sourceRevision: 'rev-qa-1',
     source: {
+      id: 'src_qa_fixtures',
       name: 'PARKENEXEUS QA fixtures',
       url: 'local://tests/qa',
       license: 'test-only',
@@ -99,8 +102,32 @@ export function demoRecord(overrides = {}) {
   });
 }
 
-export function createQaStore({ facilities = [], demoFacilities = [] } = {}) {
-  return createStore({ facilities, demoFacilities });
+function curatorAuthFor(record) {
+  const v = record.verification ?? {};
+  return {
+    facilityId: record.id,
+    sourceId: record.source?.id ?? record.source?.name ?? 'src_qa_fixtures',
+    sourceRevision: record.sourceRevision ?? 'rev-qa-1',
+    approvedDigest: computeApprovedRecordDigest(record, v),
+    decision: v.state === 'verified' ? 'approved' : 'rejected',
+    sourceRight: v.sourceRight === true,
+    operatorAuthorization: v.operatorAuthorization === true,
+    conditionsVerified: v.conditionsVerified === true,
+    evidence: v.evidence ?? [],
+    verifiedAt: v.verifiedAt ?? null,
+    reviewedBy: 'qa-curator',
+  };
+}
+
+export function createQaStore({ facilities = [], demoFacilities = [], authorizations, now } = {}) {
+  return createStore({
+    facilities,
+    demoFacilities,
+    authorizations:
+      authorizations ??
+      facilities.filter((f) => f.verification?.state === 'verified').map(curatorAuthFor),
+    now: now ?? (() => Date.parse(OBSERVED_AT) + 60_000),
+  });
 }
 
 export async function startServer(t, store = createQaStore()) {

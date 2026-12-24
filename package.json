@@ -9,20 +9,24 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --test \"backend/tests/**/*.test.js\""
+    "test": "node --test \"backend/tests/**/*.test.js\"",
+    "evidence:reconcile": "node backend/scripts/evidence-reconcile.js"
   },
   "dependencies": {
+    "maplibre-gl": "^6.23.1",
     "next": "15.5.9",
+    "pg": "8.23.1",
     "react": "19.1.1",
-    "react-dom": "19.1.1"
+    "react-dom": "19.1.1",
+    "sharp": "0.34.5"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
     "@types/node": "^22.15.30",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.7",
     "eslint": "^9.30.1",
     "eslint-config-next": "15.5.9",
-    "typescript": "^5.8.3",
-    "@eslint/eslintrc": "^3.3.1"
+    "typescript": "^5.8.3"
   }
 }

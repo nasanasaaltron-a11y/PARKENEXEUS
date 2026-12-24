@@ -71,3 +71,33 @@ export function parseIncludeDemo(raw) {
   // Contract: the literal string "true" includes demo records; anything else excludes them.
   return ok(raw === 'true');
 }
+
+export function parseRefPoint(rawLat, rawLon) {
+  const latEmpty = rawLat === null || rawLat === undefined || String(rawLat).trim() === '';
+  const lonEmpty = rawLon === null || rawLon === undefined || String(rawLon).trim() === '';
+  if (latEmpty && lonEmpty) return ok(null);
+  if (latEmpty || lonEmpty) {
+    return fail('INVALID_REF_POINT', 'Both refLat and refLon must be provided together');
+  }
+
+  const latText = String(rawLat).trim();
+  const lonText = String(rawLon).trim();
+  if (!DECIMAL_NUMBER.test(latText) || !DECIMAL_NUMBER.test(lonText)) {
+    return fail('INVALID_REF_POINT', 'refLat and refLon must be plain decimal coordinates');
+  }
+
+  const latitude = Number(latText);
+  const longitude = Number(lonText);
+  if (
+    !Number.isFinite(latitude) ||
+    !Number.isFinite(longitude) ||
+    latitude < -90 ||
+    latitude > 90 ||
+    longitude < -180 ||
+    longitude > 180
+  ) {
+    return fail('INVALID_REF_POINT', 'refLat must be -90..90 and refLon must be -180..180');
+  }
+
+  return ok({ latitude, longitude });
+}

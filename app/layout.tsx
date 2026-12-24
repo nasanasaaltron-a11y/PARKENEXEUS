@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./dashboard.css";
 
 export const metadata: Metadata = {
-  title: "PARKENEXEUS | Find the parking others miss",
-  description: "Discover verified parking options and make every arrival simpler. A smart parking discovery concept for Nagpur.",
+  title: "PARKENEXEUS | Verification-First Parking Discovery",
+  description:
+    "Read-only parking discovery MVP with transparent source provenance, operator authorization checks, and honest availability freshness.",
   applicationName: "PARKENEXEUS",
-  metadataBase: new URL("https://parkenexeus.vercel.app"),
   openGraph: {
     title: "PARKENEXEUS",
-    description: "Find the parking others miss.",
+    description: "Verification-first parking discovery with transparent provenance and honest availability.",
     type: "website",
   },
 };

@@ -1,40 +1,81 @@
 # PARKENEXEUS — Project Status
 
-**STATUS: DISCOVERY MVP DEPLOYED TO PRODUCTION**
-**Last verified:** 2026-12-19
+**STATUS: COMMERCIAL HARDENING ON FEATURE BRANCH (NOT DEPLOYED FROM THIS BRANCH)**
+**Last measured:** 2026-12-24 (local environment, Windows)
+**Branch:** `feature/commercial-hardening` (local checkpoint; not pushed or deployed)
+**Base commit:** `a1fbf86` (evidence release-gate fix applied on top and committed locally)
 **Repository:** `nasanasaaltron-a11y/PARKENEXEUS`
-**Main commit:** `dbc55d42360a85cae4a52cf05a76dc766fafd3e6`
-**Release PR:** #3, merged.
 
-## Delivered
+## Measured verification (this branch, this machine)
 
-- Responsive discovery dashboard with search, locality and facility-type filters, selectable schematic markers, facility details, provenance, conditions and availability freshness.
-- Same-origin Next.js routes: `/api/health`, `/api/facilities`, `/api/facilities/{id}`.
-- Standalone read-only API and regression suite in `backend/` (moved out of Vercel's reserved root `api/` directory).
-- Authorization-first public filtering, strict validation, hidden-record non-disclosure and conservative availability handling.
-- Five synthetic demo fixtures. Real licensed inventory intentionally remains empty.
-- README and implementation docs updated.
+| Command | Result |
+|---|---|
+| `npm run lint` | pass |
+| `npm run typecheck` | pass |
+| `npm test` | **171 tests, 170 pass, 0 fail, 1 skip** |
+| `npm run build` | pass |
 
-## Verification
+The single skip is the mandatory real-PostgreSQL integration suite
+(`backend/tests/api/postgres-integration.test.js`), which requires
+`PARKENEXEUS_TEST_ADMIN_DATABASE_URL`. **Locally BLOCKED: no PostgreSQL server is available
+in this environment** (no `psql`/`pg_ctl`/`postgres`/`initdb`, no `docker`/`podman`, no
+Postgres service or listener on 5432/5433, no test DSN env, no WSL distro), so **no real SQL
+was executed locally. A skip is not a pass and the database suite is NOT locally verified.**
+The CI workflow provides a mandatory ephemeral `postgres:16` job with a corrected TAP gate
+that fails on real skips/todos/failures, but that job has not been run from this local branch.
 
-- API tests: **59 passed, 0 failed, 0 skipped**.
-- Vercel production deployment for main commit `dbc55d4`: **READY**.
-- Next.js production compilation, lint/type validation and static generation passed.
-- Only three Next.js API route handlers were deployed; the Vercel Hobby 12-function limit was avoided by moving the standalone API to `backend/`.
-- Project SSO protection is enabled. An authenticated browser/API smoke test could not be completed from this session.
+## Implemented
+
+- Next.js 15 App Router + React 19 discovery UI with MapLibre GL map and same-origin API routes.
+- Zero-dependency Node backend under `backend/` (standalone API server + shared modules).
+- PostgreSQL transactional kernel (`backend/migrations/001_commercial_schema.sql`,
+  `backend/src/postgres-repository.js`): SERIALIZABLE transactions, FORCE RLS keyed on
+  `current_user`, separate migration-owner vs non-owner `NOINHERIT NOBYPASSRLS` runtime roles,
+  append-only hash-chained audit log, replay nonces, revision/approval/capacity integrity.
+- Signed curator authorization workflow with separation of duties.
+- Nagpur map/ingest pipeline with provenance and licence checks.
+- AI assistant/candidate/forecast modules with candidate endpoints disabled by default in production.
+- P0 release gates: fail-closed production DB configuration, secret hygiene, error sanitization.
+- Parking-problem incident evidence workflow (C2a, backend only): private geotagged photos,
+  magic-byte validation + EXIF stripping, reviewer redaction/dedup, reviewed-only clustering,
+  audit-logged curator draft export (`docs/INCIDENT_EVIDENCE_WORKFLOW.md`).
+- Incident workflow UI (C2b): reporter intake, curator queue/detail, redaction editor,
+  reviewed-only clusters, draft export preview/download; no send/contact control.
+- Opt-in disposable-PostgreSQL integration suite guarded against shared/production targets.
+- Evidence release-gate hardening on top of `a1fbf86`: durable staging manifest with
+  crash-recoverable commit-before-DB promotion; rollback never deletes committed objects;
+  grace-period reconciliation; promotion through DB commit shares PostgreSQL advisory lock
+  `88002` (or local transaction queue) with reconciliation; hosted local storage always fails closed;
+  non-hosted production local-only mode requires `PARKENEXEUS_EVIDENCE_STORAGE_LOCAL_ONLY=true`;
+  CI PostgreSQL TAP gate fails on real skip/todo/failure output.
+- CI workflow `.github/workflows/ci.yml` (Node 22: `npm ci`, lint, typecheck, test, build;
+  mandatory ephemeral `postgres:16` integration job with no remote admin secret).
+  **Not yet executed on GitHub.**
+
+## Browser verification (PM, independent)
+
+Measured against the production server on `http://localhost:3000`:
+
+- Incident reporter and curator views render honest fail-closed states: `DATABASE_URL` and
+  `CURATOR_SIGNING_SECRET` are absent, submit is disabled, and queues are empty.
+- 23 network requests, 0 failed; no console errors.
+- The live 3D map loaded 9 OpenMapTiles building batches: 1 provider-rendered height >5 m
+  (max 8 m, unverified raw OSM tags), 8 at the 5 m provider default estimate, 0 with no
+  height data.
+- **Mobile 375 px live emulation was unavailable** (no viewport tool;
+  screenshot/lighthouse/DOM-injection denied). CSS media queries for `<=480 px` exist and
+  were reviewed statically only. **Mobile layout is not claimed as visually verified.**
 
 ## Outstanding
 
-- No external data source has passed licence/terms verification; `backend/data/facilities.json` remains empty.
-- No operator authorization evidence or verified facility conditions are loaded. Public real-facility discovery therefore returns zero records.
-- Manual browser/API smoke test while authenticated to Vercel remains outstanding.
-- Frontend-specific independent browser review remains outstanding.
-- Do not represent synthetic demo records as real facilities or real availability.
+- Real-PostgreSQL execution of the migration and integration suite on an isolated disposable
+  cluster: **locally BLOCKED** (no server); unverified `SECURITY DEFINER`/view behavior under
+  a non-superuser owner and the reconciliation lock/RLS path under real SQL.
+- No genuinely shared durable hosted evidence-storage driver is implemented; hosted/production
+  evidence remains fail-closed unless explicit single-instance local-only mode is acknowledged.
+- Local checkpoint commit is not pushed, reviewed remotely, or deployed.
+- Authenticated browser/API smoke test and independent frontend review.
+- Licensed external parking-data source; operator authorization evidence and verified conditions.
+- Production cutover and deployment verification (not authorized in this branch).
 
-## Production
-
-- App: https://parkenexeus-git.vercel.app
-- Health: https://parkenexeus-git.vercel.app/api/health
-- Demo listing: https://parkenexeus-git.vercel.app/api/facilities?includeDemo=true
-
-The Vercel deployment is READY; SSO protection may require signing in before these URLs can be opened.
+Earlier main-branch deployment notes are historical and were not re-verified in this session.
